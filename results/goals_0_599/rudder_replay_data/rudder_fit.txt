@@ -1,0 +1,2 @@
+89688 trajectories, 93951 unique steps, final-score mismatches: 0
+89688 training trajectories, 600 goals, 5 folds; 2400 scored, held-out MSE of the final prediction 0.0192 vs predicting the training mean 0.2877

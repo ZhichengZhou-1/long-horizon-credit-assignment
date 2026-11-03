@@ -17,7 +17,8 @@ Next: use replay credit in RL training.
   action is almost never the last one (2 / 108). Most decisive mistakes are early: the wrong product
   (60) or the wrong search query (31).
 - **Cheap credit methods do not find that step.** HCAPO-style hindsight scores and policy confidence
-  are at chance level; a RUDDER-style learned return decomposition is only slightly above chance.
+  are at chance level; a RUDDER-style learned return decomposition is only slightly above chance,
+  and gets worse, not better, when trained on all 90k replay continuations.
 - **Replay does,** at ~2,000 continuation calls per failed run, or ~700 with adaptive sampling
   (one try per alternative, three more only for the ones that succeed) at the same accuracy.
 
@@ -97,6 +98,7 @@ goals, 102 of them have a flip under the re-estimate.
 | HCAPO-style hindsight ratio (4 variants) | ~9 forward passes | 1-16 / 102 | 13-19 / 102 | -0.14 to 0.14 |
 | policy's least confident step | ~9 forward passes | 1-9 / 102 | 14-18 / 102 | -0.08 to 0.14 |
 | RUDDER-style return decomposition | 0 after training | 22 / 102 | 33 / 102 | 0.04 |
+| RUDDER-style, trained on runs + all replay continuations | 0 after training | 12 / 102 | 21 / 102 | 0.11 |
 | replay, M=4 | ~2,000 LLM calls | 75 / 102 | 82 / 102 | 0.66 |
 | replay, adaptive (1 try, 3 more on success) | ~700 LLM calls | 78 / 102 | 87 / 102 | 0.58 |
 | replay, M=1 | ~500 LLM calls | 64 / 102 | 67 / 102 | 0.49 |
@@ -111,6 +113,11 @@ goals, 102 of them have a flip under the re-estimate.
   blamed. Trained on 2,590 runs, cross-fitted over goals (5 folds; no run is scored by a model that
   saw its goal). It does learn to predict the outcome (held-out MSE 0.038 vs 0.072 for the mean),
   but not where the outcome was decided.
+- **RUDDER-style with replay data:** to rule out a lack of data, the same model was retrained on the
+  2,590 runs plus every replay continuation (89,688 trajectories, each one replayed to recover the
+  pages the agent saw; `experiments/rudder_replay_data.sh`). It predicts the outcome much better
+  (held-out MSE 0.019 vs 0.288 for the mean) yet blames the right step less often (12 vs 22 / 102).
+  Replay's advantage is the counterfactual comparison at a fixed state, not the amount of data.
 - **Winner's curse:** picking the best of ~12 alternatives at M=4 overestimates. The re-estimate
   lowers mean regret from 0.278 to 0.219 (0.542 to 0.421 at steps that looked decisive).
 
@@ -145,7 +152,8 @@ credit/        core: WebShop env (webshop_env.py), agent prompt + action parsing
                batched LLM rollouts (rollout.py), replay branching (branch_llm.py),
                independent re-estimate (reeval.py), HCAPO-style scoring (hcapo_score.py),
                goal score ceilings (goal_ceiling.py), env-var config (config.py),
-               RUDDER inputs: step texts (dump_steps.py) and step embeddings (step_features.py)
+               RUDDER inputs: step texts (dump_steps.py; dump_branch_steps.py also replays the
+               continuations) and step embeddings (step_features.py)
 checks/        correctness checks without a GPU: prefix-replay determinism, scripted branching,
                restore of logged LLM episodes, a mock LLM server, a data walkthrough
 analysis/      stdlib-only reports: premise_check.py (Phase 1), cheap_replay_sim.py,
@@ -169,6 +177,8 @@ results/       reports and run summaries: goals_0_599/ (current), goals_0_99/ (f
    More goals: `GOALS=100-349 bash experiments/scale_up.sh` runs the whole pipeline for one goal
    range on one GPU (~6-10 h on an A100 40 GB), then `experiments/scale_analysis.sh` (CPU) merges
    the ranges, trains the RUDDER-style baseline and writes all reports.
+   `experiments/rudder_replay_data.sh` (one GPU, ~1.5 h) retrains that baseline on the replay
+   continuations as well.
 5. For unattended runs: `cluster/submit_hold.sh` for the allocation, `cluster/watch_and_run.sh` to
    start a script when it begins, `cluster/notify_when_done.sh` / `cluster/cancel_after_session.sh`.
 

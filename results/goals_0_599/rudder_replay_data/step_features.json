@@ -1,0 +1,9 @@
+{
+  "model": "langfeng01/GiGPO-Qwen2.5-7B-Instruct-WebShop",
+  "max_len": 768,
+  "steps": "$CREDIT_RUNS/rudder_replay_data/all.texts.jsonl",
+  "n": 93951,
+  "dim": 3584,
+  "tokens": 30435177,
+  "wall_s": 2042.3
+}

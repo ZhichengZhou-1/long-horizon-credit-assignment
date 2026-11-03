@@ -16,6 +16,7 @@ below are the defaults of the scripts in this folder; `results/` keeps the summa
 | 2026-10-19 | `analysis.sh` | Phase 2 v1 comparison | `compare_credit.txt` | see README |
 | 2026-10-28 | `scale_up.sh` with `GOALS=100-349`, `350-599` (two A100 40 GB, in parallel) | rollouts, replay branching, HCAPO-style scores, step embeddings, M=16 re-estimate | `scale_100_349/`, `scale_350_599/` | 78% and 80% success; 40,336 + 31,508 branches (replay + re-estimate); 9.8 h and 7.5 h |
 | 2026-10-29 | `scale_analysis.sh` | merge goals 0-599, RUDDER-style baseline, all reports | `results/goals_0_599/` | see README |
+| 2026-11-03 | `rudder_replay_data.sh` with `EXTRA_EPISODES` = the goals 0-99 T=0.4 runs (one A100 40 GB) | RUDDER-style baseline on runs + all replay continuations | `rudder_replay_data/` | 89,688 trajectories, 93,951 unique steps, 0 score mismatches; first flip 12/102 (was 22); 1 h 22 min |
 
 Notes
 - The first base-model run (2026-10-17) used vLLM's default sampling, which applies Qwen's

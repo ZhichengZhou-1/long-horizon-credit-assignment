@@ -4,6 +4,7 @@
 #   2. branching (restore s_t, take a', continue) is reproducible and leaks no state
 #   3. LLM rollouts against a mock server, then restore every logged step (env + prompt)
 #   4. a tiny replay-branching run with the mock policy
+#   5. the independent re-estimate of every candidate on it (reeval_all.py), including resume
 set -o pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 : "${CREDIT_RUNS:?}"
@@ -33,4 +34,17 @@ stage "4. replay branching with the mock policy"
 $PY "$REPO/credit/branch_llm.py" --model mock --base-url http://127.0.0.1:$PORT/v1 \
     --source "$OUT/mock_rollout/episodes.jsonl" --n-fail 1 --n-mixed 0 --n-success 0 --m 1 --max-cands 3 \
     --search-samples 1 --batch 8 --out "$OUT/mock_branch" | grep -E "decision points|state_ok_branches"
+
+stage "5. independent re-estimate of every candidate (reeval_all.py), with resume"
+$PY "$REPO/credit/goal_ceiling.py" $(seq 0 5) | grep '^idx' > "$OUT/mock_ceiling.txt"
+$PY "$REPO/credit/reeval.py" --model mock --base-url http://127.0.0.1:$PORT/v1 --run "$OUT/mock_branch" \
+    --source "$OUT/mock_rollout/episodes.jsonl" --ceiling "$OUT/mock_ceiling.txt" --m 2 --batch 8 \
+    --out "$OUT/mock_reeval" | grep -E '"branches"'
+ALL=(--model mock --base-url http://127.0.0.1:$PORT/v1 --run "$OUT/mock_branch" --reeval "$OUT/mock_reeval"
+     --source "$OUT/mock_rollout/episodes.jsonl" --ceiling "$OUT/mock_ceiling.txt" --n-flip 1 --n-noflip 1
+     --n-success 0 --new-queries 1 --m 2 --batch 8 --out "$OUT/mock_reeval_all")
+rm -rf "$OUT/mock_reeval_all"
+$PY "$REPO/credit/reeval_all.py" "${ALL[@]}" --plan-only | grep 'pairs'
+$PY "$REPO/credit/reeval_all.py" "${ALL[@]}" | grep -E 'pairs|to run|"branches"|state_ok_branches'
+$PY "$REPO/credit/reeval_all.py" "${ALL[@]}" | grep -E 'to run'  # resume: nothing left to run
 stage "done"

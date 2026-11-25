@@ -2,6 +2,7 @@
 
 Ground truth (GT16): the independent M=16 re-estimate (reeval.py) of the original action, the best-Q
 candidate and the best-success candidate at every step of the failed trajectories on solvable goals.
+REEVAL_DIR can also be a reeval_all.py run (every candidate, on a subsample of the failed runs).
   flip step      q_success(orig) <= 0.25 and some alternative >= 0.75
   top-regret     step with the largest q(best) - q(orig), counted when >= 0.25
 Methods (each blames one step per trajectory; per-step scores are also correlated with GT16 regret):
@@ -83,12 +84,15 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
 
     gt, first_reg = collections.defaultdict(dict), []
     for p in plan16:
+        if p['kind'] == 'success':  # reeval_all.py runs also hold the success controls
+            continue
         e = point_est({c: [(r['reward'], r['won']) for r in agg16[(p['idx'], p['t'], c)]] for c in p['cands']}, p['orig'])
         if e is None:
             continue
         gt[(p['idx'], p['k'])][p['t']] = e
-        fr = p['first_run']
-        first_reg.append((max(v[0] for v in fr.values()) - fr[p['orig']][0], e['regret']))
+        if 'first_run' in p:  # reeval.py only; reeval_all.py re-estimates every candidate
+            fr = p['first_run']
+            first_reg.append((max(v[0] for v in fr.values()) - fr[p['orig']][0], e['regret']))
     keys = sorted(gt)
     T = {k: len(src[k]['steps']) for k in keys}
     gt_flips = {k: sorted(t for t, e in gt[k].items() if e['flip']) for k in keys}
@@ -102,11 +106,12 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
     print('Phase 2 comparison on %d failed trajectories of solvable goals' % len(keys))
     print('GT16 (independent M=16 re-estimate): %d trajectories with a flip step (%d flip steps in all), '
           '%d with top regret >= %.2f' % (len(gt_first), sum(len(v) for v in gt_flips.values()), len(gt_top), REGRET_MIN))
-    a, b = zip(*first_reg)
-    big = [(x, y) for x, y in first_reg if x >= REGRET_MIN]
-    print('winner\'s curse: mean regret first run %.3f -> re-estimated %.3f; at steps with first-run regret >= %.2f: '
-          '%.3f -> %.3f (n=%d)' % (statistics.mean(a), statistics.mean(b), REGRET_MIN,
-                                   statistics.mean(x for x, _ in big), statistics.mean(y for _, y in big), len(big)))
+    if first_reg:
+        a, b = zip(*first_reg)
+        big = [(x, y) for x, y in first_reg if x >= REGRET_MIN]
+        print('winner\'s curse: mean regret first run %.3f -> re-estimated %.3f; at steps with first-run regret >= %.2f: '
+              '%.3f -> %.3f (n=%d)' % (statistics.mean(a), statistics.mean(b), REGRET_MIN,
+                                       statistics.mean(x for x, _ in big), statistics.mean(y for _, y in big), len(big)))
 
     methods = collections.OrderedDict()  # name -> (blame step per traj, per-step blame score per traj, cost per traj, cost unit)
     methods['last step'] = ({k: T[k] - 1 for k in keys}, {k: {t: t for t in gt[k]} for k in keys}, 0, '-')

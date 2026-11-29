@@ -2,7 +2,9 @@
 
 Ground truth (GT16): the independent M=16 re-estimate (reeval.py) of the original action, the best-Q
 candidate and the best-success candidate at every step of the failed trajectories on solvable goals.
-REEVAL_DIR can also be a reeval_all.py run (every candidate, on a subsample of the failed runs).
+REEVAL_DIR can also be a reeval_all.py run (GT_all: every candidate, on a subsample of the failed runs drawn
+separately from runs with and without a flip under reeval16); the counts are then followed by the same rates
+weighted to all failed runs by stratum, with bootstrap 95% intervals (independent_gt.weighted_rate).
   flip step      q_success(orig) <= 0.25 and some alternative >= 0.75
   top-regret     step with the largest q(best) - q(orig), counted when >= 0.25
 Methods (each blames one step per trajectory; per-step scores are also correlated with GT16 regret):
@@ -24,6 +26,9 @@ import os
 import re
 import statistics
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from independent_gt import weighted_rate  # noqa: E402
 
 FLIP_LO, FLIP_HI, REGRET_MIN = 0.25, 0.75, 0.25
 RUDDER_SRC = 'gigpo7b_t1.0'  # rudder.py rows of the source rollouts (episodes dir name)
@@ -79,6 +84,9 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
     src = {(e['idx'], e['k']): e for e in load(source)}
     plan16 = json.load(open(os.path.join(reeval, 'plan.json')))
     agg16 = q_stats(load(os.path.join(reeval, 'branches.jsonl')))
+    # reeval_all.py runs are a stratified sample (flip / no flip under reeval16): also report weighted rates
+    strata = {(p['idx'], p['k']): p['stratum'] for p in plan16 if p.get('stratum', 'success') != 'success'}
+    sizes = json.load(open(os.path.join(reeval, 'sample.json')))['strata_sizes'] if strata else None
     plan1 = {(p['idx'], p['t']): p for p in json.load(open(os.path.join(first, 'plan.json')))}
     agg1 = q_stats(load(os.path.join(first, 'branches.jsonl')))
 
@@ -104,8 +112,16 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
             gt_top[k] = t
 
     print('Phase 2 comparison on %d failed trajectories of solvable goals' % len(keys))
-    print('GT16 (independent M=16 re-estimate): %d trajectories with a flip step (%d flip steps in all), '
-          '%d with top regret >= %.2f' % (len(gt_first), sum(len(v) for v in gt_flips.values()), len(gt_top), REGRET_MIN))
+    gt_name = 'GT16 (independent M=16 re-estimate)'
+    if strata:
+        sp = os.path.join(reeval, 'summary.json')
+        summ = json.load(open(sp)) if os.path.exists(sp) else {}
+        gt_name = 'GT_all (reeval_all.py: every candidate, fresh seed %s, M=%s)' % (summ.get('seed', '?'), summ.get('m', '?'))
+        n_by = collections.Counter(strata[k] for k in keys)
+        print('stratified sample (flip / no flip under reeval16): %s'
+              % ', '.join('%s %d of %d' % (s, n_by[s], n) for s, n in sizes.items()))
+    print('%s: %d trajectories with a flip step (%d flip steps in all), %d with top regret >= %.2f'
+          % (gt_name, len(gt_first), sum(len(v) for v in gt_flips.values()), len(gt_top), REGRET_MIN))
     if first_reg:
         a, b = zip(*first_reg)
         big = [(x, y) for x, y in first_reg if x >= REGRET_MIN]
@@ -185,21 +201,40 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
     print(hdr % ('uniform (chance level)', '0', '%.1f/%d' % (sum(1 / T[k] for k in gt_first), len(gt_first)),
                  '%.1f/%d' % (sum(len(gt_flips[k]) / T[k] for k in gt_first), len(gt_first)),
                  '%.1f/%d' % (sum(1 / T[k] for k in gt_top), len(gt_top)), '-'))
+    table = []
     for name, (blame, score, cost, unit) in methods.items():
         f1 = sum(1 for k, t in gt_first.items() if blame.get(k) == t)
         fa = sum(1 for k in gt_first if blame.get(k) in gt_flips[k])
         tp = sum(1 for k, t in gt_top.items() if blame.get(k) == t)
-        rho = []
+        rho = {}
         if score:
             for k in keys:
                 if k in score:
                     ts = sorted(set(score[k]) & set(gt[k]))
                     r = spearman([score[k][t] for t in ts], [gt[k][t]['regret'] for t in ts])
                     if r is not None:
-                        rho.append(r)
+                        rho[k] = r
         print(hdr % (name, ('%.0f %s' % (cost, unit)) if unit != '-' else '0',
                      '%d/%d' % (f1, len(gt_first)), '%d/%d' % (fa, len(gt_first)), '%d/%d' % (tp, len(gt_top)),
-                     ('%.2f (n=%d)' % (statistics.mean(rho), len(rho))) if rho else '-'))
+                     ('%.2f (n=%d)' % (statistics.mean(list(rho.values())), len(rho))) if rho else '-'))
+        table.append((name, blame, rho))
+
+    if strata:  # same rates, weighted to the whole population of failed runs
+        wr = lambda num, den: weighted_rate(keys, strata, sizes, num, den)
+        pct = lambda r: '%3.0f%% [%2.0f, %3.0f]' % tuple(100 * x for x in r)
+        has_flip, has_top = (lambda k: k in gt_first), (lambda k: k in gt_top)
+        whdr = '%-46s %12s | %-16s %-16s %-16s %s'
+        print()
+        print('weighted to all %d failed runs by stratum, with 95%% bootstrap intervals (runs resampled within each '
+              'stratum; spearman = weighted mean of the per-trajectory correlations)' % sum(sizes.values()))
+        print(whdr % ('method', '', 'first flip', 'any flip', 'top regret', 'spearman'))
+        print(whdr % ('uniform (chance level)', '', pct(wr(lambda k: 1 / T[k], has_flip)),
+                      pct(wr(lambda k: len(gt_flips[k]) / T[k], has_flip)), pct(wr(lambda k: 1 / T[k], has_top)), '-'))
+        for name, blame, rho in table:
+            print(whdr % (name, '', pct(wr(lambda k: blame.get(k) == gt_first[k], has_flip)),
+                          pct(wr(lambda k: blame.get(k) in gt_flips[k], has_flip)),
+                          pct(wr(lambda k: blame.get(k) == gt_top[k], has_top)),
+                          ('%.2f [%.2f, %.2f]' % wr(lambda k: rho[k], lambda k: k in rho)) if rho else '-'))
     print()
     print('cost units: calls = continuation LLM calls (generation, ~200 output tokens each); '
           'fwd = scoring forward passes per variant (no generation).')

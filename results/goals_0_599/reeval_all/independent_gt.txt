@@ -1,0 +1,22 @@
+Independent ground truth (GT_all): every candidate, fresh seed 2, M=16, langfeng01/GiGPO-Qwen2.5-7B-Instruct-WebShop
+sample (seed 0): {'flip': 30, 'noflip': 10} of strata {'flip': 102, 'noflip': 21} (flip / no flip under GT_3), + 8 success controls
+coverage: 425 decision points, 6947 (t, a) pairs (2667 never tried by the first pass), 111152 branches, state_ok 111152/111152, 543017 LLM calls
+
+1. PHASE 1 UNDER GT_all (40 failed runs; rates weighted to all 123 failed runs, 95% bootstrap CI)
+- has a flip step: 86% [83, 90]   (GT_3 on all runs: 102/123 = 83%); by stratum: {'flip': '30/30', 'noflip': '2/10'}
+- earliest flip is the last step: 2/32
+- earliest flip in the first third: 58% [41, 74] of runs with a flip; positions {'early': 18, 'late': 7, 'middle': 7}
+- action type at earliest flip: {'product': 19, 'search': 7, 'buy': 2, 'option': 2, 'invalid': 1, 'nav': 1}
+
+2. WHAT THE FIRST PASS MISSED
+- flip steps under GT_all: 70; also a flip under GT_3: 49; missing from GT_3: 21 {'never tried (left out by the candidate cap / a new query)': 7, 'flip at M=4, other candidates picked for GT_3': 7, 'picked for GT_3, but GT_3 judged no flip': 7}
+- runs with no flip under GT_3 that have one under GT_all: 2/10  [101, 248]
+- same earliest flip step under GT_3 and GT_all: 22/32 runs with a GT_all flip
+- runs with a GT_3 flip that have none under GT_all: 0/30  []
+
+3. STEP-LEVEL AGREEMENT (steps of the sampled failed runs that GT_3 covers)
+- flip label GT_3 x GT_all on 383 steps: both 49, GT_3 only 7, GT_all only 21, neither 306
+- regret hidden by the 3-candidate restriction (GT_all over all candidates - over GT_3's 3): mean 0.032, > 0.25 at 8/383 steps
+- GT_all - GT_3 regret: mean 0.036, |diff| > 0.25 at 22/383 steps
+
+4. SUCCESS CONTROLS: 42 steps, mean regret 0.000, max 0.012, steps with regret > 0.25: 0 (expect ~0)

@@ -18,7 +18,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from branch_llm import Branch, q_table, run_branches  # noqa: E402
+from branch_llm import Branch, load_done, q_table, run_branches  # noqa: E402
 from webshop_env import make_env  # noqa: E402
 
 
@@ -47,13 +47,16 @@ def main(args):
         new_plan.append({**{k: p[k] for k in ('idx', 'k', 'kind', 't', 'orig', 'state_ok')}, 'cands': cands,
                          'first_run': {c: stats[c] for c in cands}})
     json.dump(new_plan, open(os.path.join(args.out, 'plan.json'), 'w'), indent=1)
+    out_file = os.path.join(args.out, 'branches.jsonl')
+    done = load_done(out_file)  # the plan is a deterministic function of the inputs, so a cut-off run resumes
     branches = [Branch(src[(p['idx'], p['k'])], p['t'], c, m)
-                for p in new_plan for c in p['cands'] for m in range(args.m)]
+                for p in new_plan for c in p['cands'] for m in range(args.m)
+                if (p['idx'], p['k'], p['t'], c, m) not in done]
     print(f'{len(new_plan)} decision points, {sum(len(p["cands"]) for p in new_plan)} (t, a) pairs, '
-          f'{len(branches)} branches (M={args.m}, seed={args.seed})', flush=True)
+          f'{len(branches) + len(done)} branches ({len(done)} already done; M={args.m}, seed={args.seed})', flush=True)
 
     env = make_env()
-    with open(os.path.join(args.out, 'branches.jsonl'), 'w') as out_f:
+    with open(out_file, 'a') as out_f:
         wall = run_branches(args, env.server, branches, out_f)
     results = [json.loads(l) for l in open(os.path.join(args.out, 'branches.jsonl'))]
     json.dump(q_table(new_plan, results), open(os.path.join(args.out, 'q_table.json'), 'w'), indent=1)

@@ -1,0 +1,22 @@
+Cheap replay simulation on 323 failed trajectories of solvable goals (run /Users/zhichengzhou/lhca-bench-data/grpo1.5b_s0_150/merged/branch_full)
+ground truth (full data): 292 trajectories with a flip step, 276 with a top-regret step >= 0.25; full cost 670927 continuation calls (2077 per trajectory)
+
+strategy                                      calls   cost | finds GT first flip    finds any GT flip    false flips    top-1 blame
+full: all steps, <=12 cands, M=4             670927   100% | 292/292                292/292              0 of 938 claimed 276/276   
+M=2                                          336311    50% | 243/292                284/292              74 of 830 claimed 190/276   
+M=1                                          169003    25% | 266/292                290/292              419 of 1263 claimed 155/276   
+steps: product+search only, M=4              157375    23% | 200/292                200/292              0 of 335 claimed 170/276   
+steps: product+search+option, M=4            621475    93% | 273/292                274/292              0 of 869 claimed 271/276   
+steps: first half of trajectory, M=4         409602    61% | 231/292                231/292              0 of 516 claimed 183/276   
+cands: 3 random alternatives, M=4            244617    36% | 208/292                227/292              0 of 456 claimed 171/276   
+cands: 3 prioritized alternatives, M=4       196611    29% | 245/292                261/292              0 of 617 claimed 235/276   
+adaptive: 1 sample, confirm hits with 3 more   234640    35% | 265/292                290/292              0 of 834 claimed 245/276   
+adaptive + product/search/option steps       217081    32% | 247/292                269/292              0 of 772 claimed 242/276   
+M=1 + product/search steps                    40295     6% | 190/292                196/292              54 of 375 claimed 149/276   
+M=1 + product/search + 3 prioritized          19506     3% | 156/292                168/292              34 of 292 claimed 135/276   
+M=1 + product/search + 1 prioritized          10291     2% | 94/292                 119/292              17 of 175 claimed 105/276   
+
+zero-cost heuristics (no replay):
+  blame the last step:          first flip 21/292, top-1 blame 19/276
+  blame the first product click: first flip 66/292, any flip 189/292, top-1 blame 79/276
+  uniform credit: no step is singled out (expected top-1 by chance 0.12 of trajectories)

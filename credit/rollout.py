@@ -119,11 +119,22 @@ def main(args):
              for i in range(args.batch)]
     print(f'envs ready in {time.time() - t_start:.0f}s', flush=True)
 
-    queue = collections.deque(Episode(idx, k) for k in range(args.n_per_task) for idx in parse_tasks(args.tasks))
-    total = len(queue)
-    active = {}  # slot index -> Episode
+    # A cut-off run resumes: finished episodes are kept (a line cut off mid-write is dropped) and
+    # only the missing (idx, k) are rolled out. Seeds depend only on (seed, idx, k, step).
+    out_path = os.path.join(args.out, 'episodes.jsonl')
     finished = []
-    out_f = open(os.path.join(args.out, 'episodes.jsonl'), 'w')
+    if os.path.exists(out_path):
+        good = [l for l in open(out_path).read().split('\n') if l.strip() and l.endswith('}')]
+        open(out_path, 'w').write(''.join(l + '\n' for l in good))
+        finished = [json.loads(l) for l in good]
+    done_keys = {(e['idx'], e['k']) for e in finished}
+    queue = collections.deque(Episode(idx, k) for k in range(args.n_per_task) for idx in parse_tasks(args.tasks)
+                              if (idx, k) not in done_keys)
+    total = len(queue) + len(finished)
+    if finished:
+        print(f'resuming: {len(finished)} episodes already done, {len(queue)} to run', flush=True)
+    active = {}  # slot index -> Episode
+    out_f = open(out_path, 'a')
     pool = cf.ThreadPoolExecutor(max_workers=args.batch)
     t0 = time.time()
     last_report = 0

@@ -1,0 +1,14 @@
+{
+  "model": "/fs/nexus-scratch/weics/credit/models/grpo_s0_step150",
+  "temperature": 1.0,
+  "m": 16,
+  "seed": 1,
+  "decision_points": 2971,
+  "pairs": 6100,
+  "branches": 97600,
+  "state_ok_branches": 97600,
+  "llm_calls": 446244,
+  "tokens": 614687848,
+  "wall_s": 62259.89999999999,
+  "merged_from": 40
+}

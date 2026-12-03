@@ -1,0 +1,159 @@
+{
+  "model": "/fs/nexus-scratch/weics/credit/models/grpo_s0_step150",
+  "temperature": 1.0,
+  "m": 16,
+  "seed": 2,
+  "source_run": "/fs/nexus-scratch/weics/credit/runs/grpo1.5b_s0_150/merged/branch_full",
+  "sample_seed": 20261203,
+  "strata_sizes": {
+    "flip": 67,
+    "noflip": 19
+  },
+  "picked": {
+    "flip": [
+      [
+        47,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        65,
+        0
+      ],
+      [
+        97,
+        0
+      ],
+      [
+        132,
+        0
+      ],
+      [
+        136,
+        0
+      ],
+      [
+        141,
+        0
+      ],
+      [
+        168,
+        0
+      ],
+      [
+        181,
+        0
+      ],
+      [
+        217,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        345,
+        0
+      ],
+      [
+        350,
+        0
+      ],
+      [
+        380,
+        0
+      ],
+      [
+        389,
+        0
+      ],
+      [
+        400,
+        0
+      ],
+      [
+        409,
+        0
+      ],
+      [
+        430,
+        0
+      ],
+      [
+        460,
+        0
+      ],
+      [
+        484,
+        0
+      ],
+      [
+        517,
+        0
+      ],
+      [
+        535,
+        0
+      ],
+      [
+        552,
+        0
+      ],
+      [
+        562,
+        0
+      ],
+      [
+        594,
+        0
+      ]
+    ],
+    "noflip": [
+      [
+        22,
+        0
+      ],
+      [
+        171,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        284,
+        0
+      ],
+      [
+        307,
+        0
+      ],
+      [
+        365,
+        0
+      ],
+      [
+        549,
+        0
+      ]
+    ],
+    "success": []
+  },
+  "proposal_calls": 132,
+  "sample_file": "/fs/nexus-scratch/weics/credit/runs/grpo1.5b_s0_150/alwaysfail_sample.json",
+  "population": "failed runs of always-fail tasks (0/4 won, solvable goal) not in the main GT_all sample",
+  "decision_points": 230,
+  "pairs": 3568,
+  "new_pairs": 1178,
+  "branches": 57088,
+  "state_ok_branches": 57088,
+  "llm_calls": 292159,
+  "tokens": 346737864,
+  "merged_parts": 48,
+  "duplicate_rows_dropped": 0
+}

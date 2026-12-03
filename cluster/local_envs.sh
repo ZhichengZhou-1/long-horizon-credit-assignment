@@ -8,11 +8,18 @@
 : "${CREDIT_ROOT:?set CREDIT_ROOT (see env.example.sh)}"
 LOCAL_ENVS=${CREDIT_LOCAL_ENVS:-/tmp/$USER/envs}
 mkdir -p "$LOCAL_ENVS"
+# Several jobs can share a node (and its /tmp): unpack under a lock, and only once per tarball
+# version (size + mtime stamp), so a cut-off unpack or a rebuilt tarball is redone.
 for name in vllm webshop; do
-    if [ ! -x "$LOCAL_ENVS/$name/bin/python" ]; then
-        echo "$(date +%T) unpacking $name env to $LOCAL_ENVS"
-        tar -C "$LOCAL_ENVS" -xf "$CREDIT_ROOT/envs/$name-env.tar"
-    fi
+    stamp=$(stat -c %s-%Y "$CREDIT_ROOT/envs/$name-env.tar")
+    (
+        flock 9
+        if [ "$(cat "$LOCAL_ENVS/$name.unpacked" 2>/dev/null)" != "$stamp" ]; then
+            echo "$(date +%T) unpacking $name env to $LOCAL_ENVS"
+            rm -rf "$LOCAL_ENVS/$name" "$LOCAL_ENVS/$name.unpacked"
+            tar -C "$LOCAL_ENVS" -xf "$CREDIT_ROOT/envs/$name-env.tar" && echo "$stamp" > "$LOCAL_ENVS/$name.unpacked"
+        fi
+    ) 9> "$LOCAL_ENVS/.$name.lock"
 done
 VLLM_PY=$LOCAL_ENVS/vllm/bin/python
 WS_PY=$LOCAL_ENVS/webshop/bin/python

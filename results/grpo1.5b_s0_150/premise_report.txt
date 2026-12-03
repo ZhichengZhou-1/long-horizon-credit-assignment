@@ -1,0 +1,342 @@
+Phase 1 premise check: replay branching, continuation policy /fs/nexus-scratch/weics/credit/models/grpo_s0_step150 (T=1.0), M=4
+run: /Users/zhichengzhou/lhca-bench-data/grpo1.5b_s0_150/merged/branch_full
+coverage: 331 tasks, 3023 decision points, 132704 branches done of 132704 planned, state_ok 132704/132704
+noise: (t,a) pairs whose samples disagree on success: 7010/33176; mean within-pair std of score 0.119
+cost: 680211 continuation LLM calls (20.5 per (t,a) pair, 225.0 per decision point), 936.1M tokens, wall 105393.4 s
+controls (always-success tasks): 52 steps, mean regret 0.007, max regret 0.250 (expect ~0)
+
+FAILED SOURCE TRAJECTORIES: 323 (always-fail 98, mixed 225)
+- has a flip step (one changed action turns failure into >=75% success): 292/323
+- earliest flip step is the LAST step: 21/292
+- position of earliest flip step: {'early': 209, 'middle': 33, 'late': 50}
+- action type at earliest flip step: {'search': 134, 'option': 73, 'product': 66, 'buy': 18, 'invalid': 1}
+- trajectories with >= 2 flip steps (the same kind of mistake repeated): 213/292
+- max-regret step (regret >= 0.25) is the LAST step: 19/276
+- action type at max-regret step: {'option': 101, 'search': 89, 'product': 81, 'buy': 5}
+- credit concentration: median share of total positive regret at the top step 0.28
+- no flip anywhere (no single change rescues it under this policy): 31/323  idx [1, 22, 43, 45, 81, 102, 104, 105, 150, 157, 171, 191, 204, 228, 266, 275, 284, 285, 300, 307, 312, 318, 348, 365, 384, 389, 406, 466, 496, 549, 576]
+
+per failed trajectory: idx kind T src_score | earliest flip: t type orig -> alternative | max regret: t value type | #flip steps
+    1 fail   T= 7 src=0.03 | no flip                                                                       | max-regret t= 3 0.56 option  | 0
+    5 fail   T= 5 src=0.02 | flip t= 1 product click[b06w51mmky] -> click[b09qkjhf4q] | max-regret t= 1 0.98 product | 1
+    6 mixed  T= 6 src=0.67 | flip t= 0 search  search[slim fit women's jumpsuit -> search[slim fit women's jumpsuit | max-regret t= 0 0.50 search  | 2
+    7 mixed  T= 8 src=0.67 | flip t= 0 search  search[a-pink high waist elastic -> search[a-pink high waist elastic | max-regret t= 0 0.33 search  | 2
+    8 mixed  T=12 src=0.90 | flip t= 6 option  click[a-bk3] -> click[< prev] | max-regret t= 6 0.30 option  | 3
+    9 fail   T= 5 src=0.71 | flip t= 1 product click[b09qqp3356] -> click[b07hrfsnl4] | max-regret t= 1 0.29 product | 1
+   10 fail   T=14 src=0.82 | flip t= 0 search  search[wash cold men's shirts wi -> search[black, youth, large, heat | max-regret t= 0 0.39 search  | 2
+   12 fail   T=11 src=0.67 | flip t= 2 product click[b09npml43m] -> click[b097rk2b2q] | max-regret t= 7 0.38 option  | 1
+   13 mixed  T= 6 src=0.43 | flip t= 0 search  search[cotton spandex classic fi -> search[cotton spandex, classic f | max-regret t= 0 0.57 search  | 2
+   16 mixed  T= 5 src=0.70 | flip t= 0 search  search[heather blue heathers cot -> search[heather blue heather cott | max-regret t= 4 0.30 buy     | 4
+   18 mixed  T= 8 src=0.00 | flip t= 0 search  search[dark heather, large, men, -> search[machine wash men's t-shir | max-regret t= 0 1.00 search  | 2
+   22 fail   T= 5 src=0.02 | no flip                                                                       | max-regret t= 1 0.42 product | 0
+   24 mixed  T=15 src=0.00 | flip t= 6 option  click[c3-black] -> click[buy now] | max-regret t= 8 1.00 option  | 6
+   26 mixed  T= 8 src=0.33 | flip t= 0 search  search[black, open toe women's f -> search[open toe women's flats wi | max-regret t= 1 0.67 product | 2
+   30 mixed  T=15 src=0.00 | flip t= 7 option  click[taupe | orange] -> click[buy now] | max-regret t=13 1.00 option  | 7
+   31 mixed  T=15 src=0.00 | flip t=13 option  click[228r.brown2060] -> click[buy now] | max-regret t=14 1.00 option  | 2
+   34 fail   T= 9 src=0.00 | flip t= 0 search  search[orbit green, machine wash -> search[orbit green elastic waist | max-regret t= 0 1.00 search  | 7
+   38 mixed  T=15 src=0.00 | flip t= 3 option  click[b11-black] -> click[b12-a] | max-regret t=14 1.00 option  | 5
+   43 fail   T=13 src=0.00 | no flip                                                                       | max-regret t= 1 0.50 product | 0
+   45 fail   T= 7 src=0.05 | no flip                                                                       | max-regret t= 1 0.20 product | 0
+   46 mixed  T= 5 src=0.00 | flip t= 0 search  search[customer needs multiple d -> search[dark heather | white x-la | max-regret t= 4 0.97 buy     | 5
+   47 fail   T=15 src=0.00 | flip t= 0 search  search[loose fit slim fit men's  -> search[c-blue looser fit slim fi | max-regret t=13 0.64 option  | 1
+   48 fail   T= 6 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b0969g2dh8] | max-regret t= 1 0.30 product | 1
+   51 mixed  T=12 src=0.67 | flip t= 0 search  search[#2 black, color, gym work -> search[men's shorts #2 black dra | max-regret t= 0 0.33 search  | 3
+   53 fail   T=11 src=0.67 | flip t= 1 product click[b09npml43m] -> click[b09qqp3356] | max-regret t= 9 0.33 option  | 1
+   54 mixed  T= 5 src=0.91 | flip t= 4 buy     click[buy now] -> click[small] | max-regret t= 4 0.09 buy     | 1
+   56 fail   T= 5 src=0.83 | flip t= 3 option  click[white] -> click[buy now] | max-regret t= 3 0.17 option  | 2
+   59 mixed  T=15 src=0.00 | flip t=11 option  click[purple] -> click[buy now] | max-regret t=14 1.00 option  | 2
+   60 mixed  T=10 src=0.80 | flip t= 0 search  search[heather blue women small  -> search[heathered men's tuxedo sh | max-regret t= 1 0.22 product | 8
+   61 mixed  T=10 src=0.57 | flip t= 0 search  search[bright white men's dress  -> search[bright white, cotton span | max-regret t= 0 0.43 search  | 5
+   62 mixed  T=15 src=0.00 | flip t=11 option  click[eastergoo0555] -> click[buy now] | max-regret t=14 1.00 option  | 2
+   65 fail   T= 5 src=0.60 | flip t= 1 product click[b09q37jqz6] -> click[b09s6lzyhq] | max-regret t= 1 0.40 product | 1
+   66 mixed  T=15 src=0.00 | flip t= 0 search  search[c3-black, loose fit women -> search[loose fit women's tops c3 | max-regret t= 4 1.00 option  | 8
+   67 mixed  T= 7 src=0.04 | flip t= 0 search  search[red black, closed toe, si -> search[women's pumps closed toe  | max-regret t= 0 0.96 search  | 5
+   70 mixed  T= 5 src=0.88 | flip t= 2 option  click[navy | athletic heather] -> click[back to search] | max-regret t= 2 0.12 option  | 3
+   73 mixed  T= 6 src=0.00 | flip t= 0 search  search[purple, men, small, size: -> search[purple, small size, heath | max-regret t= 0 1.00 search  | 5
+   81 fail   T= 9 src=0.00 | no flip                                                                       | max-regret t= 0 0.91 search  | 0
+   85 mixed  T= 5 src=0.80 | flip t= 3 option  click[pink rose] -> click[< prev] | max-regret t= 4 0.20 buy     | 2
+   86 mixed  T=15 src=0.00 | flip t=12 option  click[3x-large] -> click[buy now] | max-regret t=14 1.00 option  | 2
+   87 mixed  T=15 src=0.00 | flip t= 2 product click[b09dg3ythy] -> click[back to search] | max-regret t=11 1.00 option  | 5
+   90 mixed  T=15 src=0.00 | flip t= 0 search  search[light blue, polyester spa -> search[light blue, light blue, w | max-regret t= 1 1.00 product | 7
+   91 mixed  T= 6 src=0.00 | flip t= 0 search  search[slip resistant men's loaf -> search[slip resistant men's loaf | max-regret t= 0 1.00 search  | 5
+   92 mixed  T= 7 src=0.71 | flip t= 1 product click[b09q5zhrvm] -> click[b09pyskd7h] | max-regret t= 1 0.29 product | 1
+   93 mixed  T= 9 src=0.27 | flip t= 0 search  search[asphalt women x-large was -> search[asphalt, women, x-large,  | max-regret t= 4 0.80 option  | 7
+   94 mixed  T=10 src=0.03 | flip t= 0 search  search[a-bk5 stock tux shirts fo -> search[a-bk5, size: small, color | max-regret t= 0 0.97 search  | 4
+   97 fail   T= 5 src=0.02 | flip t= 1 product click[b06w51mmky] -> click[b09qkjhf4q] | max-regret t= 1 0.98 product | 1
+   99 mixed  T= 5 src=0.82 | flip t= 0 search  search[officially licensed machi -> search[ officially licensed, mac | max-regret t= 0 0.18 search  | 1
+  100 mixed  T=15 src=0.00 | flip t= 6 option  click[graffiti1goo9830] -> click[buy now] | max-regret t=13 1.00 option  | 3
+  102 fail   T= 6 src=0.03 | no flip                                                                       | max-regret t= 1 0.62 product | 0
+  103 fail   T= 7 src=0.82 | flip t= 0 search  search[pink women's t-shirts siz -> search[officially licensed men's | max-regret t= 1 0.20 product | 3
+  104 mixed  T=15 src=0.71 | no flip                                                                       | max-regret t=12 0.54 option  | 0
+  105 fail   T=15 src=0.00 | no flip                                                                       | max-regret t=13 0.83 option  | 0
+  106 mixed  T=15 src=0.00 | flip t= 0 search  search[e-blue short sleeve men's -> search[e-books t-shirts, short s | max-regret t=13 0.71 option  | 7
+  111 mixed  T= 5 src=0.91 | flip t= 4 buy     click[buy now] -> click[< prev] | max-regret t= 4 0.09 buy     | 1
+  113 fail   T= 5 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b09gl561xh] | max-regret t= 1 0.30 product | 1
+  114 mixed  T= 5 src=0.80 | flip t= 4 buy     click[buy now] -> click[paris eiffel tower1goo8867 | max-regret t= 3 0.25 option  | 1
+  115 fail   T= 6 src=0.00 | flip t= 1 product click[b008qyogz2] -> click[b07nz173gy] | max-regret t= 1 1.00 product | 1
+  117 mixed  T= 7 src=0.43 | flip t= 0 search  search[machine wash men's dress  -> search[barolo, cotton spandex, c | max-regret t= 5 0.68 option  | 6
+  119 mixed  T= 5 src=0.20 | flip t= 1 product click[b002c56qx6] -> click[b003i567w4] | max-regret t= 3 0.80 product | 3
+  124 fail   T= 9 src=0.64 | flip t= 1 product click[b07xpr3r7n] -> click[b09gl561xh] | max-regret t= 1 0.36 product | 1
+  126 mixed  T=15 src=0.00 | flip t=10 option  click[c2-black] -> click[buy now] | max-regret t=13 1.00 option  | 5
+  127 fail   T= 6 src=0.00 | flip t= 0 search  search[dark heather men's dress  -> search[dark heather men's dress  | max-regret t= 0 1.00 search  | 2
+  128 mixed  T=15 src=0.00 | flip t= 0 search  search[machine wash blue red sma -> search[machine wash moisture wic | max-regret t= 0 1.00 search  | 5
+  130 mixed  T=15 src=0.00 | flip t= 6 option  click[c] -> click[buy now] | max-regret t=12 1.00 option  | 5
+  132 fail   T= 5 src=0.50 | flip t= 1 product click[b07rpmcnkd] -> click[b09hh6p68w] | max-regret t= 1 0.50 product | 1
+  136 fail   T= 7 src=0.55 | flip t= 0 search  search[officially licensed men's -> search[officially licensed, mach | max-regret t= 0 0.45 search  | 2
+  137 fail   T= 3 src=0.03 | flip t= 1 product click[b082wkkpdh] -> click[b08x4yd5wh] | max-regret t= 1 0.97 product | 1
+  139 mixed  T= 5 src=0.80 | flip t= 1 product click[b09byx42dw] -> click[b096rv56xp] | max-regret t= 1 0.20 product | 4
+  141 fail   T= 6 src=0.04 | flip t= 1 product click[b09qqp3356] -> click[next >] | max-regret t= 1 0.96 product | 1
+  142 mixed  T= 6 src=0.89 | flip t= 3 option  click[size: small] -> click[< prev] | max-regret t= 5 0.11 buy     | 2
+  143 mixed  T= 5 src=0.27 | flip t= 1 product click[b09q8rd8yn] -> click[b09p39qn2w] | max-regret t= 1 0.73 product | 1
+  144 mixed  T= 5 src=0.71 | flip t= 0 search  search[black machine wash women' -> search[black women's swimsuits f | max-regret t= 0 0.29 search  | 2
+  145 mixed  T=12 src=0.00 | flip t= 0 search  search[orange women's suiting x- -> search[orange women's suiting &  | max-regret t= 0 1.00 search  | 6
+  147 mixed  T= 6 src=0.64 | flip t= 0 search  search[officially licensed machi -> search[officially licensed, mach | max-regret t= 0 0.36 search  | 2
+  148 mixed  T=15 src=0.00 | flip t= 3 option  click[country] -> click[< prev] | max-regret t=12 1.00 option  | 5
+  150 fail   T=12 src=0.00 | no flip                                                                       | max-regret t= 1 0.43 product | 0
+  152 mixed  T=15 src=0.00 | flip t= 0 search  search[a1-yellow large size tees -> search[a1-yellow, short sleeve d | max-regret t= 0 1.00 search  | 8
+  153 mixed  T=15 src=0.00 | flip t= 1 product click[b09npml43m] -> click[b09qt2369p] | max-regret t=13 0.83 option  | 6
+  155 mixed  T=15 src=0.00 | flip t= 5 option  click[c5-gray] -> click[buy now] | max-regret t= 7 1.00 option  | 7
+  156 fail   T= 6 src=0.00 | flip t= 1 product click[b07hrfsnl4] -> click[b01mg1ltms] | max-regret t= 1 1.00 product | 1
+  157 mixed  T= 8 src=0.00 | no flip                                                                       | max-regret t= 1 0.57 product | 0
+  159 fail   T=15 src=0.00 | flip t= 0 search  search[slim fit men's suits and  -> search[dark gray, long sleeve, s | max-regret t= 0 0.79 search  | 2
+  160 mixed  T= 5 src=0.50 | flip t= 1 product click[b09qmj5kqh] -> click[b08x4yd5wh] | max-regret t= 1 0.50 product | 1
+  166 mixed  T= 6 src=0.86 | flip t= 0 search  search[officially licensed men's -> search[officially licensed men's | max-regret t= 0 0.11 search  | 2
+  168 fail   T= 5 src=0.33 | flip t= 1 product click[b09s6vn97v] -> click[b07mnw91jh] | max-regret t= 1 0.50 product | 1
+  169 mixed  T=13 src=0.00 | flip t= 0 search  search[purple men's dress shirts -> search[purple, men, size: small, | max-regret t= 0 1.00 search  | 4
+  171 fail   T= 7 src=0.03 | no flip                                                                       | max-regret t= 5 0.60 option  | 0
+  173 mixed  T=15 src=0.00 | flip t= 7 option  click[deep atlantic] -> click[back to search] | max-regret t= 9 1.00 option  | 4
+  174 mixed  T=15 src=0.00 | flip t=10 option  click[large] -> click[buy now] | max-regret t=13 1.00 option  | 3
+  175 mixed  T= 5 src=0.91 | flip t= 2 option  click[brown] -> click[back to search] | max-regret t= 4 0.09 buy     | 2
+  177 mixed  T= 7 src=0.42 | flip t= 0 search  search[slim fit men's suits & sp -> search[slim fit men's suits & sp | max-regret t= 1 0.69 option  | 3
+  179 mixed  T= 7 src=0.04 | flip t= 0 search  search[white item table lamps fo -> search[long-lasting white item t | max-regret t= 0 0.96 search  | 5
+  181 fail   T=15 src=0.00 | flip t= 1 product click[b07wmmyb6g] -> click[b096p77xmd] | max-regret t= 1 0.79 product | 1
+  183 fail   T= 5 src=0.44 | flip t= 0 search  search[gold, knee high, open toe -> search[gold shoes women size 7] | max-regret t= 0 0.64 search  | 4
+  184 mixed  T=15 src=0.00 | flip t= 6 option  click[c-navy blue] -> click[buy now] | max-regret t=11 1.00 option  | 8
+  185 mixed  T=15 src=0.00 | flip t= 5 option  click[19.7x31.5in+19.7x47.2in] -> click[buy now] | max-regret t=13 1.00 option  | 5
+  186 mixed  T= 8 src=0.62 | flip t= 0 search  search[women's jumpsuits, romper -> search[women's jumpsuits hot pin | max-regret t= 1 0.59 product | 3
+  188 fail   T=15 src=0.00 | flip t= 1 product click[b09q67h373] -> click[next >] | max-regret t= 1 0.75 product | 1
+  190 mixed  T= 8 src=0.50 | flip t= 0 search  search[men's polos short sleeve  -> search[men's polos with short sl | max-regret t= 0 0.50 search  | 3
+  191 fail   T=10 src=0.67 | no flip                                                                       | max-regret t= 8 0.33 option  | 0
+  192 mixed  T= 8 src=0.00 | flip t= 0 search  search[boulder, men's boots, siz -> search[boulder, men's boots, lac | max-regret t= 0 1.00 search  | 8
+  194 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 4 0.10 buy     | 1
+  196 mixed  T= 6 src=0.83 | flip t= 0 search  search[blue>blue color, high wai -> search[machine wash women's swim | max-regret t= 0 0.38 search  | 4
+  197 mixed  T=10 src=0.25 | flip t= 0 search  search[toothwhitening easy use c -> search[teeth whitening for child | max-regret t= 0 0.75 search  | 10
+  198 fail   T= 7 src=0.83 | flip t= 0 search  search[slim fit women's jumpsuit -> search[slim fit women's jumpsuit | max-regret t= 0 0.17 search  | 2
+  199 mixed  T= 8 src=0.83 | flip t= 5 option  click[30ml 01] -> click[buy now] | max-regret t= 6 0.25 option  | 3
+  200 mixed  T=15 src=0.00 | flip t=12 option  click[b11-black] -> click[buy now] | max-regret t=13 1.00 option  | 3
+  201 mixed  T= 6 src=0.44 | flip t= 0 search  search[beige colour, size: 8, pr -> search[beige knee high women's l | max-regret t= 0 0.56 search  | 3
+  204 fail   T=12 src=0.50 | no flip                                                                       | max-regret t= 3 0.12 option  | 0
+  210 mixed  T= 5 src=0.91 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 4 0.09 buy     | 1
+  212 mixed  T=15 src=0.00 | flip t=13 option  click[blue] -> click[buy now] | max-regret t=13 1.00 option  | 2
+  213 mixed  T= 5 src=0.75 | flip t= 3 option  click[black | athletic heather]  -> click[black | white] | max-regret t= 3 0.25 option  | 2
+  216 mixed  T=15 src=0.00 | flip t=12 option  click[small] -> click[buy now] | max-regret t=12 1.00 option  | 3
+  217 fail   T= 6 src=0.71 | flip t= 1 product click[b09qcvcyvy] -> click[b09b2hn6nn] | max-regret t= 0 0.50 search  | 1
+  218 fail   T= 6 src=0.70 | flip t= 1 product click[b09p5v8zsk] -> click[b09n9t673q] | max-regret t= 1 0.30 product | 1
+  219 fail   T=15 src=0.00 | flip t= 1 product click[b09m63b87v] -> click[b01hqtwl6s] | max-regret t= 1 1.00 product | 1
+  221 mixed  T=15 src=0.00 | flip t= 9 option  click[acne body spray] -> click[buy now] | max-regret t=12 1.00 option  | 4
+  222 mixed  T= 6 src=0.83 | flip t= 5 buy     click[buy now] -> click[back to search] | max-regret t= 0 0.50 search  | 1
+  228 fail   T=15 src=0.00 | no flip                                                                       | max-regret t= 1 0.68 product | 0
+  232 mixed  T=15 src=0.00 | flip t=12 option  click[orange] -> click[buy now] | max-regret t=12 1.00 option  | 3
+  234 mixed  T= 5 src=0.91 | flip t= 4 buy     click[buy now] -> click[brown] | max-regret t= 4 0.09 buy     | 1
+  237 mixed  T= 6 src=0.44 | flip t= 1 product click[b09qxf3v3x] -> click[b09s3twksc] | max-regret t= 2 0.67 product | 4
+  239 mixed  T=15 src=0.00 | flip t=14 option  click[medium] -> click[buy now] | max-regret t=14 1.00 option  | 1
+  240 mixed  T= 5 src=0.00 | flip t= 0 search  search[coconut oil for hair loss -> search[coconut oil hair loss pro | max-regret t= 0 1.00 search  | 5
+  241 mixed  T=10 src=0.04 | flip t= 0 search  search[khaki, butt lifting, mach -> search[khaki, short sleeve, size | max-regret t= 0 0.96 search  | 6
+  242 fail   T= 9 src=0.86 | flip t= 4 option  click[casual] -> click[full] | max-regret t= 5 0.25 option  | 4
+  246 mixed  T=13 src=0.57 | flip t= 0 search  search[white, small, drawstring, -> search[white women's swimsuits s | max-regret t= 0 0.43 search  | 3
+  248 mixed  T=12 src=0.80 | flip t=10 option  click[39 x 49 in] -> click[buy now] | max-regret t= 8 0.50 option  | 1
+  249 mixed  T= 5 src=0.80 | flip t= 3 option  click[love32goo9557] -> click[christmasgoo1747] | max-regret t= 3 0.20 option  | 2
+  250 mixed  T= 5 src=0.80 | flip t= 3 option  click[34w x 34l] -> click[back to search] | max-regret t= 3 0.20 option  | 2
+  252 fail   T= 9 src=0.00 | flip t= 1 product click[b09qcvcyvy] -> click[back to search] | max-regret t= 1 1.00 product | 1
+  255 mixed  T= 5 src=0.00 | flip t= 1 product click[b09hx5cd2d] -> click[back to search] | max-regret t= 1 1.00 product | 3
+  256 mixed  T= 8 src=0.67 | flip t= 0 search  search[a-grey high waist elastic -> search[a-grey, high waist, elast | max-regret t= 0 0.33 search  | 2
+  258 mixed  T= 6 src=0.00 | flip t= 0 search  search[dark heather, cotton heat -> search[dark heather, men, 3t, 50 | max-regret t= 0 1.00 search  | 6
+  263 mixed  T=10 src=0.00 | flip t= 0 search  search[black, women, size: 3x-la -> search[black, women, 3x-large, c | max-regret t= 0 1.00 search  | 2
+  264 mixed  T= 9 src=0.00 | flip t= 0 search  search[slim fit, wash cold, hand -> search[slim fit, wash cold, hand | max-regret t= 1 1.00 product | 3
+  265 fail   T= 6 src=0.78 | flip t= 1 product click[b09qqp3356] -> click[b085wqkrrj] | max-regret t= 1 0.22 product | 1
+  266 mixed  T= 6 src=0.00 | no flip                                                                       | max-regret t= 0 0.83 search  | 0
+  267 mixed  T= 5 src=0.02 | flip t= 0 search  search[day comfort anti-slip non -> search[navy women's oxfords with | max-regret t= 0 0.98 search  | 3
+  270 mixed  T= 6 src=0.82 | flip t= 0 search  search[officially licensed baby  -> search[officially licensed men's | max-regret t= 5 0.16 buy     | 3
+  271 mixed  T= 6 src=0.57 | flip t= 0 search  search["machine wash men's dress -> search[white cotton spandex x-la | max-regret t= 0 0.57 search  | 4
+  273 mixed  T= 3 src=0.40 | flip t= 0 search  search[cardinal long sleeve men' -> search[long sleeve cardinal, med | max-regret t= 0 0.60 search  | 3
+  275 fail   T= 5 src=0.00 | no flip                                                                       | max-regret t= 1 0.57 product | 0
+  276 mixed  T=10 src=0.00 | flip t= 0 search  search[business name: looser mod -> search[b2-blue, loose, small, sh | max-regret t= 0 1.00 search  | 7
+  278 mixed  T=13 src=0.57 | flip t= 0 search  search[e-green men's t-shirts an -> search[men's t-shirts and tanks  | max-regret t= 0 0.71 search  | 5
+  279 mixed  T= 6 src=0.02 | flip t= 0 search  search[men's polos 4x-large maro -> search[relaxed fit maroon men's  | max-regret t= 1 0.98 product | 6
+  281 mixed  T= 6 src=0.00 | flip t= 0 search  search[black hoodie, size +26, p -> search[charcoal grey, xx-large,  | max-regret t= 0 1.00 search  | 6
+  283 mixed  T= 8 src=0.45 | flip t= 0 search  search[officially licensed machi -> search[officially licensed, mach | max-regret t= 4 0.59 option  | 2
+  284 fail   T= 5 src=0.00 | no flip                                                                       | max-regret t= 1 0.57 product | 0
+  285 fail   T= 5 src=0.02 | no flip                                                                       | max-regret t= 1 0.64 product | 0
+  288 mixed  T=15 src=0.00 | flip t= 0 search  search[b2-wine, looser fit women -> search[b2-wine, short or long sl | max-regret t=12 1.00 option  | 9
+  290 mixed  T= 9 src=0.50 | flip t= 0 search  search[fuchsia, slim fit, sport  -> search[fuchsia, 3x-large, button | max-regret t= 0 0.50 search  | 7
+  291 mixed  T=14 src=0.83 | flip t= 4 option  click[7 ft 9 in x 10 ft 8 in] -> click[black-gray] | max-regret t= 8 0.62 option  | 3
+  295 mixed  T=15 src=0.00 | flip t= 9 option  click[xx-large] -> click[buy now] | max-regret t=13 1.00 option  | 5
+  299 mixed  T=12 src=0.42 | flip t= 0 search  search[slim fit men's suits & sp -> search[slim fit men's suits & sp | max-regret t= 1 0.69 product | 2
+  300 fail   T=15 src=0.00 | no flip                                                                       | max-regret t= 1 0.57 product | 0
+  302 fail   T= 6 src=0.50 | flip t= 1 product click[b09qxf3v3x] -> click[b07l6dv555] | max-regret t= 1 0.62 product | 1
+  303 mixed  T=11 src=0.02 | flip t= 0 search  search[men's maroon polo size 5x -> search[mens polos relaxed fit ma | max-regret t= 1 0.98 product | 7
+  304 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 2 0.28 option  | 1
+  305 mixed  T=11 src=0.88 | flip t= 0 search  search[slim fit white 3x large h -> search[slim fit loose fit men's  | max-regret t= 0 0.12 search  | 3
+  306 mixed  T=15 src=0.00 | flip t= 6 option  click[navy | red] -> click[buy now] | max-regret t= 9 1.00 option  | 8
+  307 fail   T=10 src=0.03 | no flip                                                                       | max-regret t= 1 0.30 product | 0
+  310 mixed  T= 5 src=0.67 | flip t= 0 search  search[taupe metallic combi arch -> search[taupe metallic combi, wom | max-regret t= 1 0.33 product | 5
+  312 fail   T= 5 src=0.03 | no flip                                                                       | max-regret t= 1 0.34 product | 0
+  313 mixed  T=15 src=0.00 | flip t= 7 option  click[a-bk3] -> click[buy now] | max-regret t=14 1.00 option  | 3
+  314 mixed  T=11 src=0.00 | flip t= 0 search  search[purple man's dress shirts -> search[purple, men's, x-small, c | max-regret t= 0 1.00 search  | 5
+  315 mixed  T= 6 src=0.82 | flip t= 0 search  search[officially licensed men's -> search[officially licensed men's | max-regret t= 2 0.34 option  | 2
+  318 fail   T= 6 src=0.60 | no flip                                                                       | max-regret t= 1 0.30 product | 0
+  324 mixed  T=10 src=0.57 | flip t= 1 product click[b09s3bn15c] -> click[b07f2g93bj] | max-regret t= 1 0.43 product | 2
+  330 mixed  T= 7 src=0.50 | flip t= 0 search  search[large size cotton red sho -> search[long lasting moisture wic | max-regret t= 0 0.62 search  | 4
+  331 mixed  T=15 src=0.00 | flip t= 4 option  click[you are my sunshinegoo1809 -> click[buy now] | max-regret t=13 1.00 option  | 7
+  332 mixed  T=15 src=0.00 | flip t= 0 search  search[red x-large wash cold wom -> search[wash cold women's suiting | max-regret t=12 1.00 option  | 10
+  336 mixed  T= 8 src=0.04 | flip t= 0 search  search[mens polos with relaxed f -> search[mens polos relaxed fit mi | max-regret t= 1 0.98 product | 6
+  337 fail   T= 6 src=0.03 | flip t= 1 product click[b09g2f3hq2] -> click[b08pfrp4rn] | max-regret t= 1 0.92 product | 1
+  340 mixed  T=10 src=0.57 | flip t= 0 search  search[b-gray, men's t-shirts, s -> search[b-gray short sleeve t-shi | max-regret t= 0 0.43 search  | 3
+  341 mixed  T= 8 src=0.43 | flip t= 0 search  search[zez, extra large, cotton, -> search[zest, cotton spandex, cla | max-regret t= 6 0.68 option  | 5
+  344 mixed  T= 6 src=0.64 | flip t= 0 search  search[officially licensed, mach -> search[officially licensed polye | max-regret t= 0 0.36 search  | 2
+  345 fail   T= 6 src=0.00 | flip t= 1 product click[b07dkgjr74] -> click[b0969g2dh8] | max-regret t= 1 1.00 product | 1
+  346 mixed  T=15 src=0.86 | flip t=10 option  click[youth] -> click[buy now] | max-regret t=10 0.36 option  | 1
+  347 mixed  T= 9 src=0.43 | flip t= 0 search  search[hawaiian ocean, x-small,  -> search[hawaiian ocean, cotton sp | max-regret t= 4 0.68 option  | 9
+  348 fail   T= 6 src=0.06 | no flip                                                                       | max-regret t= 5 0.46 buy     | 0
+  349 mixed  T= 5 src=0.83 | flip t= 4 buy     click[buy now] -> click[< prev] | max-regret t= 4 0.17 buy     | 1
+  350 fail   T= 7 src=0.00 | flip t= 1 product click[b07t3vmgdg] -> click[b09p39qn2w] | max-regret t= 1 1.00 product | 1
+  351 mixed  T= 5 src=0.44 | flip t= 0 search  search[hand wash women's sweater -> search[hand wash women's sweater | max-regret t= 3 0.58 option  | 5
+  352 mixed  T= 5 src=0.43 | flip t= 0 search  search[neu washed men's dress sh -> search[men's dress shirts navy c | max-regret t= 3 0.89 option  | 3
+  353 fail   T=15 src=0.00 | flip t= 0 search  search[mens t-shirts & tanks wit -> search[men's t-shirts olive fit  | max-regret t= 1 0.75 product | 3
+  356 mixed  T= 5 src=0.33 | flip t= 0 search  search[boulder, men's, boots, la -> search[boulder, men's boots, lac | max-regret t= 0 0.67 search  | 5
+  358 mixed  T= 5 src=0.83 | flip t= 4 buy     click[buy now] -> click[3 ft 7 in x 5 ft 2 in] | max-regret t= 3 0.50 option  | 1
+  359 mixed  T= 7 src=0.00 | flip t= 0 search  search[officially licensed machi -> search[officially licensed, mach | max-regret t= 1 1.00 product | 2
+  361 mixed  T=15 src=0.00 | flip t= 2 option  click[156- yellow] -> click[153- yellow] | max-regret t=13 1.00 option  | 3
+  362 mixed  T=15 src=0.00 | flip t= 7 option  click[light blue] -> click[buy now] | max-regret t=12 1.00 option  | 6
+  363 mixed  T=15 src=0.00 | flip t=12 option  click[49x59in] -> click[buy now] | max-regret t=13 1.00 option  | 2
+  365 fail   T=14 src=0.00 | no flip                                                                       | max-regret t= 1 0.67 product | 0
+  366 mixed  T= 5 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b0969g2dh8] | max-regret t= 1 0.30 product | 2
+  367 fail   T= 7 src=0.50 | flip t= 1 product click[b09msz4vs8] -> click[b08q43ljkj] | max-regret t= 1 0.50 product | 1
+  368 fail   T= 6 src=0.33 | flip t= 1 product click[b01ex1bwe4] -> click[b07l6dv555] | max-regret t= 1 0.62 product | 1
+  371 mixed  T=15 src=0.00 | flip t= 5 option  click[c-blue] -> click[back to search] | max-regret t= 5 1.00 option  | 7
+  376 mixed  T= 6 src=0.89 | flip t= 5 buy     click[buy now] -> click[a2-green] | max-regret t= 5 0.11 buy     | 1
+  377 mixed  T= 8 src=0.90 | flip t= 0 search  search[royal blue, men, small, h -> search[royal blue and size small | max-regret t= 6 0.30 option  | 7
+  378 fail   T= 6 src=0.03 | flip t= 1 product click[b09g2f3hq2] -> click[b08pfrp4rn] | max-regret t= 1 0.72 product | 1
+  379 mixed  T= 9 src=0.67 | flip t= 0 search  search[a4-black, loose fit, x-la -> search[a4-black, loose fit women | max-regret t= 1 0.88 product | 4
+  380 fail   T= 6 src=0.43 | flip t= 1 product click[b07dkgjr74] -> click[b07hrfsnl4] | max-regret t= 1 0.68 product | 1
+  381 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[heather blue] | max-regret t= 4 0.10 buy     | 1
+  384 mixed  T= 5 src=0.67 | no flip                                                                       | max-regret t= 4 0.25 buy     | 0
+  386 mixed  T= 5 src=0.43 | flip t= 0 search  search[slim fit machine wash men -> search[slim fit grey x-small but | max-regret t= 0 0.68 search  | 4
+  388 mixed  T=15 src=0.00 | flip t= 2 option  click[59x79in] -> click[paris eiffel tower1goo8867 | max-regret t= 3 1.00 option  | 6
+  389 fail   T= 5 src=0.33 | no flip                                                                       | max-regret t= 1 0.25 product | 0
+  390 mixed  T=10 src=0.71 | flip t= 0 search  search[slim fit white x-large ca -> search[slim fit button-down shir | max-regret t= 0 0.29 search  | 4
+  392 fail   T=15 src=0.00 | flip t= 2 option  click[round] -> click[brown | black] | max-regret t= 7 1.00 option  | 8
+  394 mixed  T= 6 src=0.21 | flip t= 0 search  search[machine wash maroon 3x la -> search[machine wash, wash cold,  | max-regret t= 0 0.79 search  | 4
+  395 fail   T= 6 src=0.02 | flip t= 1 product click[b06w51mmky] -> click[b09qkjhf4q] | max-regret t= 1 0.98 product | 1
+  396 mixed  T=15 src=0.00 | flip t= 5 option  click[d-yellow] -> click[buy now] | max-regret t= 5 1.00 option  | 9
+  398 mixed  T=15 src=0.00 | flip t= 4 option  click[yellow] -> click[buy now] | max-regret t=12 1.00 option  | 4
+  399 mixed  T= 9 src=0.80 | flip t= 4 option  click[honey cinnamon] -> click[back to search] | max-regret t= 7 0.55 option  | 3
+  400 fail   T= 6 src=0.42 | flip t= 1 product click[b09r9ycm6r] -> click[b09nnmv9ln] | max-regret t= 1 0.62 product | 2
+  401 mixed  T= 8 src=0.43 | flip t= 0 search  search[men's dress shirts cotton -> search[mint spring, cotton spand | max-regret t= 3 0.79 option  | 6
+  402 mixed  T= 6 src=0.67 | flip t= 0 search  search[gold 2, x-large, men's t- -> search[color: gold 2, size: x-la | max-regret t= 0 0.38 search  | 2
+  405 mixed  T=15 src=0.00 | flip t= 0 search  search[navy, women, xx-large, he -> search[navy,harris hisheal color | max-regret t= 0 1.00 search  | 2
+  406 mixed  T= 6 src=0.27 | no flip                                                                       | max-regret t= 2 0.68 option  | 0
+  409 fail   T= 5 src=0.78 | flip t= 1 product click[b09qqp3356] -> click[b085wqkrrj] | max-regret t= 1 0.22 product | 1
+  411 fail   T=15 src=0.00 | flip t= 1 product click[b09qqp3356] -> click[b078wsnd96] | max-regret t=13 0.57 option  | 1
+  414 mixed  T= 5 src=0.57 | flip t= 0 search  search[men's t-shirts & tanks e- -> search[e-white, size: small, col | max-regret t= 0 0.43 search  | 4
+  415 mixed  T= 4 src=0.86 | flip t= 3 buy     click[buy now] -> click[back to search] | max-regret t= 3 0.14 buy     | 1
+  416 mixed  T=11 src=0.80 | flip t= 2 option  click[158-purple] -> click[152- green] | max-regret t= 9 0.80 option  | 4
+  417 fail   T=15 src=0.00 | flip t= 1 product click[b09r9ycm6r] -> click[b09q67h373] | max-regret t= 1 1.00 product | 1
+  418 mixed  T= 6 src=0.08 | flip t= 0 search  search[hair treatment oils for h -> search[hair growth oils for hair | max-regret t= 0 0.94 search  | 3
+  419 mixed  T=15 src=0.00 | flip t= 0 search  search[teeth whitening easy use  -> search[teeth whitening, easy use | max-regret t= 3 1.00 option  | 8
+  420 mixed  T= 8 src=0.64 | flip t= 0 search  search[pink men's 3x-large t-shi -> search[officially licensed t-shi | max-regret t= 0 0.36 search  | 2
+  421 mixed  T= 8 src=0.80 | flip t= 0 search  search[beige, window coverings,  -> search[beige window coverings, 5 | max-regret t= 0 0.20 search  | 3
+  423 mixed  T=15 src=0.00 | flip t=14 option  click[navy] -> click[buy now] | max-regret t=14 1.00 option  | 1
+  424 mixed  T=10 src=0.91 | flip t= 0 search  search[baby blue, men, xx-large, -> search[baby blue, men, xx-large, | max-regret t= 0 0.09 search  | 4
+  425 mixed  T= 6 src=0.50 | flip t= 0 search  search[men's t-shirts short slee -> search[12 pack mix short sleeve  | max-regret t= 0 0.50 search  | 6
+  428 mixed  T= 6 src=0.91 | flip t= 0 search  search[officially licensed men's -> search[officially licensed heath | max-regret t= 0 0.09 search  | 3
+  430 fail   T= 5 src=0.17 | flip t= 1 product click[b09qpx97vw] -> click[b099fkk27g] | max-regret t= 1 0.58 product | 1
+  431 mixed  T= 5 src=0.07 | flip t= 0 search  search[yellow, x-large, color:ye -> search[yellow, x-large, female,  | max-regret t= 0 0.93 search  | 2
+  432 mixed  T= 5 src=0.00 | flip t= 0 search  search[yellow small large size j -> search[slim fit women's jumpsuit | max-regret t= 0 1.00 search  | 2
+  434 fail   T= 9 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b0969g2dh8] | max-regret t= 1 0.33 product | 1
+  438 mixed  T=15 src=0.00 | flip t= 7 option  click[156- yellow] -> click[buy now] | max-regret t=10 1.00 option  | 5
+  440 mixed  T= 8 src=0.67 | flip t= 0 search  search[b1-black, size: x-large,  -> search[b1-black, size: x-large,  | max-regret t= 1 0.33 product | 3
+  441 mixed  T= 7 src=0.43 | flip t= 0 search  search[machine wash men's dress  -> search[shipwreck burgundy short  | max-regret t= 0 0.57 search  | 6
+  443 fail   T=15 src=0.00 | flip t= 1 product click[b09qqp3356] -> click[b01mg1ltms] | max-regret t= 1 0.97 product | 2
+  444 mixed  T=15 src=0.00 | flip t= 8 option  click[x-large] -> click[buy now] | max-regret t=14 1.00 option  | 2
+  448 mixed  T= 7 src=0.50 | flip t= 0 search  search[men's t-shirts dark heath -> search[men's t-shirts and tanks  | max-regret t= 1 0.75 product | 2
+  451 fail   T= 5 src=0.82 | flip t= 1 product click[b07jvvdj6l] -> click[b09gl561xh] | max-regret t= 1 0.18 product | 1
+  457 mixed  T= 9 src=0.86 | flip t= 3 invalid white, pu leather, color: white, -> click[back to search] | max-regret t= 4 0.32 option  | 4
+  459 fail   T=15 src=0.00 | flip t= 1 product click[b09rvf4jp1] -> click[b09p39qn2w] | max-regret t=12 0.83 option  | 2
+  460 fail   T= 5 src=0.06 | flip t= 1 product click[b09qxf3v3x] -> click[b09p5v8zsk] | max-regret t= 1 0.94 product | 1
+  461 mixed  T= 6 src=0.60 | flip t= 0 search  search[slim fit loose fit men's  -> search[slim fit a-bk3 teen girls | max-regret t= 0 0.40 search  | 1
+  462 mixed  T=15 src=0.00 | flip t=12 option  click[small] -> click[buy now] | max-regret t=14 1.00 option  | 2
+  463 mixed  T=15 src=0.00 | flip t= 5 option  click[thanksgivinggoo4573] -> click[buy now] | max-regret t=12 1.00 option  | 6
+  465 fail   T=15 src=0.00 | flip t= 1 product click[b09s3twksc] -> click[b09rprrnvp] | max-regret t=14 0.56 option  | 1
+  466 mixed  T= 8 src=0.83 | no flip                                                                       | max-regret t= 0 0.46 search  | 0
+  469 fail   T= 5 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b09gl561xh] | max-regret t= 1 0.30 product | 1
+  472 mixed  T=14 src=0.57 | flip t= 0 search  search[wash men's dress shirts w -> search[hawaiian ocean, cotton sp | max-regret t= 1 0.71 product | 9
+  473 mixed  T=15 src=0.00 | flip t=13 option  click[light grey] -> click[buy now] | max-regret t=13 1.00 option  | 2
+  474 mixed  T=15 src=0.00 | flip t= 2 option  click[cargoo5209] -> click[23.6x35.4in+23.6x70.9in] | max-regret t=11 1.00 option  | 8
+  475 mixed  T=15 src=0.00 | flip t= 1 product click[b097rk2b2q] -> click[b09qqp3356] | max-regret t=13 1.00 option  | 9
+  476 mixed  T= 5 src=0.75 | flip t= 0 search  search[slim fit white medium men -> search[slim fit white men's hank | max-regret t= 1 0.25 product | 2
+  477 mixed  T= 7 src=0.67 | flip t= 0 search  search[loose fit women's shorts  -> search[loose fit women's shorts  | max-regret t= 0 0.33 search  | 2
+  479 mixed  T= 5 src=0.57 | flip t= 0 search  search[aqua blue, clear fit, lon -> search[slim fit aqua blue button | max-regret t= 0 0.43 search  | 5
+  483 mixed  T=15 src=0.00 | flip t= 7 option  click[19.7x31.5in+19.7x47.2in] -> click[buy now] | max-regret t=13 1.00 option  | 5
+  484 fail   T= 5 src=0.57 | flip t= 0 search  search[black cotton spandex men' -> search[cotton spandex, classic f | max-regret t= 0 0.43 search  | 2
+  489 mixed  T= 5 src=0.57 | flip t= 0 search  search[228r.brown, color, size 7 -> search[slip resistant men's loaf | max-regret t= 4 0.43 buy     | 4
+  490 mixed  T=15 src=0.00 | flip t=10 option  click[xx-large] -> click[buy now] | max-regret t=10 1.00 option  | 4
+  492 fail   T= 9 src=0.70 | flip t= 0 search  search[red heather cotton youth  -> search[red, youth, xx-large, hea | max-regret t= 2 0.23 option  | 4
+  493 mixed  T= 6 src=0.90 | flip t= 4 option  click[4t] -> click[back to search] | max-regret t= 5 0.10 buy     | 2
+  495 mixed  T=11 src=0.00 | flip t= 0 search  search[olive women small size] -> search[olive, small, size(small) | max-regret t= 0 1.00 search  | 3
+  496 fail   T=15 src=0.57 | no flip                                                                       | max-regret t=13 0.57 option  | 0
+  499 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 4 0.10 buy     | 1
+  501 mixed  T=15 src=0.00 | flip t= 6 option  click[52"w x 54"l] -> click[buy now] | max-regret t= 7 1.00 option  | 6
+  503 mixed  T=13 src=0.36 | flip t= 0 search  search[loose fit c-blue long sle -> search[c-blue, looser fit, slim  | max-regret t= 0 0.91 search  | 2
+  504 mixed  T=15 src=0.00 | flip t=13 option  click[red] -> click[buy now] | max-regret t=13 1.00 option  | 2
+  506 mixed  T= 6 src=0.86 | flip t= 3 option  click[cradle pink], click[x-larg -> click[< prev] | max-regret t= 5 0.14 buy     | 2
+  507 mixed  T=15 src=0.00 | flip t= 0 search  search[wine color women's tops x -> search[wine, short sleeve, uniqu | max-regret t= 0 0.89 search  | 2
+  508 fail   T= 5 src=0.91 | flip t= 4 buy     click[buy now] -> click[black] | max-regret t= 4 0.09 buy     | 1
+  510 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 4 0.10 buy     | 1
+  511 fail   T= 8 src=0.57 | flip t= 1 product click[b09s632dt3] -> click[b09nsc5vdg] | max-regret t= 1 0.43 product | 1
+  512 mixed  T=15 src=0.00 | flip t=11 option  click[39x59in] -> click[buy now] | max-regret t=13 1.00 option  | 4
+  513 mixed  T=15 src=0.00 | flip t=11 option  click[xx-large] -> click[buy now] | max-regret t=13 1.00 option  | 3
+  516 mixed  T=15 src=0.00 | flip t= 0 search  search[slim fit orange small siz -> search[orange slimmer fit straig | max-regret t= 0 0.71 search  | 2
+  517 fail   T= 6 src=0.60 | flip t= 0 search  search[long sleeve t-shirt with  -> search[charcoal heather color lo | max-regret t= 0 0.40 search  | 2
+  522 fail   T= 7 src=0.00 | flip t= 1 product click[b09kxchwgd] -> click[b01mg1ltms] | max-regret t= 1 1.00 product | 1
+  523 mixed  T= 6 src=0.55 | flip t= 0 search  search[cold wash men's shirts wi -> search[brown women x-large wash  | max-regret t= 0 0.48 search  | 2
+  524 mixed  T=15 src=0.00 | flip t=14 option  click[large tall] -> click[buy now] | max-regret t=14 1.00 option  | 1
+  525 mixed  T= 3 src=0.40 | flip t= 0 search  search[1080p hd high speed video -> search[high speed 1080p hd, high | max-regret t= 0 0.60 search  | 2
+  527 mixed  T=15 src=0.00 | flip t= 0 search  search[slim fit men's suits with -> search[slim fit men's suits & sp | max-regret t= 0 0.69 search  | 2
+  529 mixed  T= 9 src=0.75 | flip t= 0 search  search[machine washable for x-la -> search[tummy control women's pan | max-regret t= 0 0.25 search  | 2
+  530 fail   T= 5 src=0.33 | flip t= 0 search  search[silver open toe women's f -> search[open toe women's flats wi | max-regret t= 1 0.67 product | 2
+  531 mixed  T= 5 src=0.90 | flip t= 4 buy     click[buy now] -> click[back to search] | max-regret t= 4 0.07 buy     | 1
+  532 mixed  T=12 src=0.67 | flip t= 1 product click[b09qqp3356] -> click[next >] | max-regret t= 1 0.33 product | 2
+  533 mixed  T= 6 src=0.44 | flip t= 0 search  search[blue shorts for women siz -> search[blue, short sleeve, uniqu | max-regret t= 0 0.56 search  | 2
+  534 mixed  T=14 src=0.25 | flip t= 0 search  search[clothes | brands | option -> search[naked color: naked, size: | max-regret t= 0 0.88 search  | 6
+  535 fail   T= 5 src=0.83 | flip t= 1 product click[b01djgwdba] -> click[b08t84r7v2] | max-regret t= 1 0.17 product | 1
+  542 mixed  T= 7 src=0.64 | flip t= 0 search  search[d-navy loose fit slim fit -> search[loose fit slim fit men's  | max-regret t= 1 0.52 search  | 3
+  543 mixed  T= 5 src=0.00 | flip t= 0 search  search[artificial ingredients no -> search[artificial ingredients no | max-regret t= 0 1.00 search  | 4
+  544 mixed  T= 9 src=0.62 | flip t= 0 search  search[slim fit yellow hankley m -> search[yellow, slim fit, loose f | max-regret t= 0 0.38 search  | 2
+  549 fail   T= 5 src=0.82 | no flip                                                                       | max-regret t= 0 0.14 search  | 0
+  550 mixed  T= 5 src=0.91 | flip t= 0 search  search[officially licensed, heat -> search[officially licensed men's | max-regret t= 1 0.11 product | 2
+  552 fail   T= 6 src=0.91 | flip t= 1 product click[b07jvvdj6l] -> click[b09p39qn2w] | max-regret t= 1 0.09 product | 1
+  553 mixed  T=15 src=0.00 | flip t=12 option  click[xx-large] -> click[buy now] | max-regret t=13 1.00 option  | 3
+  557 mixed  T= 6 src=0.10 | flip t= 0 search  search[royal blue | white cotton -> search[royal blue | white, cotto | max-regret t= 0 0.90 search  | 5
+  560 mixed  T= 7 src=0.00 | flip t= 0 search  search[dark blue machine washabl -> search[dark blue machine washabl | max-regret t= 0 1.00 search  | 7
+  562 fail   T=10 src=0.90 | flip t= 0 search  search[black clothes youth xx-la -> search[black, youth fit, xx-larg | max-regret t= 5 0.30 option  | 5
+  563 mixed  T= 6 src=0.86 | flip t= 3 option  click[white] -> click[< prev] | max-regret t= 3 0.18 option  | 2
+  564 mixed  T=15 src=0.83 | flip t=12 option  click[12 pack mix short sleeve] -> click[buy now] | max-regret t=12 0.58 option  | 1
+  567 mixed  T=15 src=0.00 | flip t=12 option  click[10x50 uhd binoculars] -> click[buy now] | max-regret t=14 1.00 option  | 3
+  568 mixed  T=15 src=0.00 | flip t= 5 option  click[20''x20''] -> click[buy now] | max-regret t=11 1.00 option  | 9
+  569 fail   T= 6 src=0.83 | flip t= 1 product click[b09npml43m] -> click[b09q67h373] | max-regret t= 3 0.21 option  | 1
+  571 fail   T= 6 src=0.70 | flip t= 1 product click[b08hf132pn] -> click[b0969g2dh8] | max-regret t= 1 0.28 product | 1
+  573 mixed  T= 5 src=0.06 | flip t= 0 search  search[tie dye, women's short sl -> search[tie dye, short sleeve, un | max-regret t= 0 0.94 search  | 3
+  574 mixed  T= 6 src=0.07 | flip t= 0 search  search[easy install, easy assemb -> search[easy install home office  | max-regret t= 0 0.93 search  | 6
+  576 fail   T= 5 src=0.82 | no flip                                                                       | max-regret t= 0 0.14 search  | 0
+  579 fail   T=15 src=0.00 | flip t= 0 search  search[machine wash women's tops -> search[blue, short sleeve, uniqu | max-regret t= 0 0.72 search  | 3
+  580 mixed  T= 6 src=0.50 | flip t= 0 search  search[a-bk2, contrast color, sl -> search[slim fit a-bk2 short slee | max-regret t= 0 0.62 search  | 4
+  581 mixed  T= 8 src=0.71 | flip t= 1 product click[b09s3bn15c] -> click[b07f2g93bj] | max-regret t= 1 0.46 product | 1
+  583 mixed  T= 5 src=0.83 | flip t= 0 search  search[black | gray | runner | 5 -> search[home office furniture set | max-regret t= 0 0.29 search  | 2
+  586 fail   T= 8 src=0.80 | flip t= 0 search  search[dove grey, living room wi -> search[doe grey window coverings | max-regret t= 0 0.35 search  | 6
+  588 fail   T= 8 src=0.00 | flip t= 1 product click[b09qcvcyvy] -> click[b085wqkrrj] | max-regret t= 1 1.00 product | 1
+  589 mixed  T=15 src=0.80 | flip t= 1 product click[b09qqp3356] -> click[b00o30jldk] | max-regret t= 2 0.75 option  | 7
+  593 mixed  T=15 src=0.00 | flip t= 7 option  click[black] -> click[buy now] | max-regret t=13 1.00 option  | 5
+  594 fail   T=15 src=0.00 | flip t= 5 option  click[large] -> click[buy now] | max-regret t=14 0.83 option  | 2
+  595 fail   T= 5 src=0.33 | flip t= 1 product click[b09bncfgly] -> click[b0769hrgd2] | max-regret t= 1 0.67 product | 1
+  599 mixed  T= 5 src=0.88 | flip t= 4 buy     click[buy now] -> click[men] | max-regret t= 4 0.12 buy     | 1

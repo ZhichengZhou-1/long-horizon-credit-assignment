@@ -1,0 +1,222 @@
+====================================================================================================
+1. MAIN TABLE: compare_credit.py with VinePPO-style rows added (first K rollouts; ties at random = expected hits)
+====================================================================================================
+Phase 2 comparison on 40 failed trajectories of solvable goals
+stratified sample (flip / no flip under reeval16): flip 30 of 279, noflip 10 of 44
+GT_all (reeval_all.py: every candidate, fresh seed 2, M=16): 33 trajectories with a flip step (96 flip steps in all), 31 with top regret >= 0.25
+
+method (blames one step per trajectory)           cost/traj | first flip   any flip     top regret   spearman  
+uniform (chance level)                                    0 | 4.7/33       12.5/33      4.0/31       -         
+last step                                                 0 | 3/33         13/33        2/31         -0.14 (n=40)
+first product click                                       0 | 4/33         21/33        12/31        -         
+HCAPO action: success hindsight, low ratio            9 fwd | 3/33         9/33         0/31         -0.13 (n=40)
+HCAPO action: own outcome, high ratio                 9 fwd | 11/33        19/33        7/31         0.15 (n=40)
+policy confidence (action): low log-prob              9 fwd | 3/33         10/33        0/31         -0.15 (n=40)
+HCAPO response: success hindsight, low ratio          9 fwd | 3/33         13/33        4/31         -0.04 (n=40)
+HCAPO response: own outcome, high ratio               9 fwd | 8/33         15/33        8/31         0.03 (n=40)
+policy confidence (response): low log-prob            9 fwd | 3/33         14/33        5/31         -0.05 (n=40)
+replay M=4, all candidates                       1924 calls | 24/33        29/33        17/31        0.62 (n=39)
+replay adaptive (1 + 3 to confirm)                671 calls | 20/33        29/33        15/31        0.52 (n=39)
+replay M=1                                        481 calls | 17/33        22/33        14/31        0.41 (n=37)
+VinePPO-style K=4, ties random                    171 calls | 21.0/33      22.8/33      10.5/31      0.38 (n=28)
+VinePPO-style K=20, ties random                   818 calls | 22.5/33      24.2/33      11.2/31      0.40 (n=31)
+VinePPO-style K=20, ties earliest                 818 calls | 24.0/33      25.0/33      12.0/31      0.40 (n=31)
+VinePPO-style K=20, first drop >= 0.5             818 calls | 22.5/33      24.2/33      11.2/31      0.40 (n=31)
+oracle state value (GT_all), ties random       1467 GTcalls | 24.1/33      27.1/33      12.6/31      0.49 (n=34)
+
+weighted to all 323 failed runs by stratum, with 95% bootstrap intervals (runs resampled within each stratum; spearman = weighted mean of the per-trajectory correlations)
+method                                                      | first flip       any flip         top regret       spearman
+uniform (chance level)                                      |  14% [12,  16]    39% [30,  48]    13% [11,  15]   -
+last step                                                   |   8% [ 0,  18]    39% [23,  56]     7% [ 0,  19]   -0.16 [-0.38, 0.07]
+first product click                                         |  13% [ 3,  26]    66% [49,  82]    32% [17,  50]   -
+HCAPO action: success hindsight, low ratio                  |  10% [ 0,  21]    27% [13,  44]     0% [ 0,   0]   -0.15 [-0.30, 0.02]
+HCAPO action: own outcome, high ratio                       |  32% [17,  48]    58% [40,  75]    24% [10,  40]   0.18 [0.02, 0.32]
+policy confidence (action): low log-prob                    |   8% [ 0,  18]    29% [14,  46]     0% [ 0,   0]   -0.18 [-0.32, -0.02]
+HCAPO response: success hindsight, low ratio                |   8% [ 0,  18]    40% [24,  57]    13% [ 2,  25]   -0.04 [-0.15, 0.08]
+HCAPO response: own outcome, high ratio                     |  26% [12,  41]    47% [30,  64]    27% [12,  45]   0.03 [-0.10, 0.15]
+policy confidence (response): low log-prob                  |   8% [ 0,  18]    44% [27,  61]    16% [ 4,  32]   -0.05 [-0.18, 0.08]
+replay M=4, all candidates                                  |  73% [57,  87]    87% [74,  97]    53% [34,  71]   0.62 [0.54, 0.71]
+replay adaptive (1 + 3 to confirm)                          |  61% [44,  77]    89% [77,  98]    49% [31,  67]   0.54 [0.45, 0.64]
+replay M=1                                                  |  53% [36,  70]    70% [53,  85]    47% [29,  66]   0.43 [0.32, 0.53]
+VinePPO-style K=4, ties random                              |  64% [49,  80]    70% [56,  84]    37% [21,  54]   0.39 [0.29, 0.48]
+VinePPO-style K=20, ties random                             |  68% [52,  83]    73% [58,  87]    38% [21,  55]   0.39 [0.28, 0.50]
+VinePPO-style K=20, ties earliest                           |  73% [56,  87]    76% [60,  90]    42% [24,  59]   0.39 [0.28, 0.50]
+VinePPO-style K=20, first drop >= 0.5                       |  68% [52,  83]    73% [58,  87]    38% [21,  55]   0.39 [0.28, 0.50]
+oracle state value (GT_all), ties random                    |  73% [57,  88]    83% [70,  94]    43% [26,  60]   0.48 [0.35, 0.58]
+
+cost units: calls = continuation LLM calls (generation, ~200 output tokens each); fwd = scoring forward passes per variant (no generation).
+
+====================================================================================================
+2. ACCURACY VS BUDGET (expected over 200 random subsets per point; same GT, flip rule and weighting)
+====================================================================================================
+check: deterministic replay M=4, all candidates here == compare_credit.py: True (1924 calls)
+check: deterministic replay M=1 here == compare_credit.py: True (481 calls)
+check: deterministic replay adaptive (1 + 3 to confirm) here == compare_credit.py: True (671 calls)
+
+method                                       blame rule / config                    calls | first flip (x/32, w%)  any flip               top regret             spearman: mean (n) | w, undefined=0
+VinePPO-style K=1                            largest drop, ties at random              42 | 16.1/33  50% [ 39,  61] 19.2/33  59% [ 49,  70] 8.0/31   27% [ 17,  39] 0.32 (31) | 0.18
+VinePPO-style K=2                            largest drop, ties at random              85 | 19.0/33  59% [ 46,  71] 21.5/33  66% [ 55,  77] 9.6/31   33% [ 20,  47] 0.33 (31) | 0.24
+VinePPO-style K=4                            largest drop, ties at random             170 | 21.4/33  66% [ 52,  80] 23.5/33  72% [ 60,  84] 10.7/31  37% [ 22,  52] 0.35 (31) | 0.28
+VinePPO-style K=8                            largest drop, ties at random             339 | 22.6/33  69% [ 54,  83] 24.6/33  75% [ 62,  87] 11.4/31  39% [ 23,  55] 0.37 (31) | 0.31
+VinePPO-style K=12                           largest drop, ties at random             509 | 22.8/33  69% [ 53,  84] 24.6/33  75% [ 61,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=16                           largest drop, ties at random             678 | 22.7/33  68% [ 53,  84] 24.6/33  74% [ 60,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=20                           largest drop, ties at random             818 | 22.5/33  68% [ 52,  83] 24.2/33  73% [ 58,  87] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             largest drop, ties at random            1467 | 24.1/33  73% [ 57,  88] 27.1/33  83% [ 70,  94] 12.6/31  43% [ 26,  60] 0.49 (34) | 0.43
+VinePPO-style K=1                            largest drop, ties -> earliest            42 | 22.7/33  70% [ 54,  83] 23.1/33  71% [ 56,  85] 11.5/31  40% [ 23,  57] 0.32 (31) | 0.18
+VinePPO-style K=2                            largest drop, ties -> earliest            85 | 23.4/33  72% [ 57,  86] 24.1/33  74% [ 60,  87] 11.9/31  41% [ 24,  58] 0.33 (31) | 0.24
+VinePPO-style K=4                            largest drop, ties -> earliest           170 | 24.4/33  75% [ 60,  88] 25.3/33  78% [ 65,  90] 12.0/31  42% [ 25,  59] 0.35 (31) | 0.28
+VinePPO-style K=8                            largest drop, ties -> earliest           339 | 24.8/33  75% [ 61,  89] 25.9/33  79% [ 66,  91] 12.1/31  43% [ 25,  60] 0.37 (31) | 0.31
+VinePPO-style K=12                           largest drop, ties -> earliest           509 | 24.6/33  75% [ 60,  89] 25.8/33  78% [ 64,  91] 12.1/31  42% [ 24,  60] 0.39 (31) | 0.32
+VinePPO-style K=16                           largest drop, ties -> earliest           678 | 24.3/33  74% [ 58,  88] 25.7/33  78% [ 64,  91] 12.1/31  42% [ 24,  60] 0.39 (31) | 0.32
+VinePPO-style K=20                           largest drop, ties -> earliest           818 | 24/33    73% [ 56,  87] 25/33    76% [ 60,  90] 12/31    42% [ 24,  59] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             largest drop, ties -> earliest          1467 | 24/33    73% [ 56,  87] 26/33    79% [ 64,  92] 11/31    38% [ 21,  56] 0.49 (34) | 0.43
+VinePPO-style K=1                            largest drop, ties -> latest              42 | 14.8/33  46% [ 34,  58] 18.8/33  59% [ 46,  71] 6.4/31   23% [ 13,  34] 0.32 (31) | 0.18
+VinePPO-style K=2                            largest drop, ties -> latest              85 | 18.1/33  55% [ 41,  69] 21.5/33  66% [ 53,  78] 8.3/31   29% [ 16,  44] 0.33 (31) | 0.24
+VinePPO-style K=4                            largest drop, ties -> latest             170 | 20.6/33  63% [ 48,  78] 23.2/33  71% [ 58,  84] 9.5/31   34% [ 19,  50] 0.35 (31) | 0.28
+VinePPO-style K=8                            largest drop, ties -> latest             339 | 21.9/33  66% [ 50,  82] 24.2/33  74% [ 60,  87] 10.3/31  36% [ 19,  53] 0.37 (31) | 0.31
+VinePPO-style K=12                           largest drop, ties -> latest             509 | 22.2/33  67% [ 50,  83] 24.2/33  73% [ 58,  87] 10.4/31  36% [ 19,  53] 0.39 (31) | 0.32
+VinePPO-style K=16                           largest drop, ties -> latest             678 | 22.2/33  67% [ 50,  83] 24.1/33  73% [ 58,  87] 10.4/31  36% [ 19,  53] 0.39 (31) | 0.32
+VinePPO-style K=20                           largest drop, ties -> latest             818 | 22/33    66% [ 49,  82] 24/33    73% [ 56,  87] 10/31    35% [ 18,  52] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             largest drop, ties -> latest            1467 | 24/33    73% [ 56,  87] 28/33    86% [ 73,  97] 13/31    46% [ 28,  63] 0.49 (34) | 0.43
+VinePPO-style K=1                            first drop >= 0.5                         42 | 15.7/33  49% [ 37,  60] 17.4/33  54% [ 42,  66] 7.8/31   26% [ 16,  38] 0.32 (31) | 0.18
+VinePPO-style K=2                            first drop >= 0.5                         85 | 17.4/33  54% [ 41,  67] 18.5/33  57% [ 44,  70] 9.4/31   32% [ 19,  47] 0.33 (31) | 0.24
+VinePPO-style K=4                            first drop >= 0.5                        170 | 20.9/33  64% [ 50,  78] 22.1/33  68% [ 55,  80] 10.5/31  36% [ 21,  52] 0.35 (31) | 0.28
+VinePPO-style K=8                            first drop >= 0.5                        339 | 22.6/33  69% [ 54,  83] 24.4/33  74% [ 62,  87] 11.3/31  39% [ 23,  55] 0.37 (31) | 0.31
+VinePPO-style K=12                           first drop >= 0.5                        509 | 22.8/33  69% [ 53,  84] 24.6/33  75% [ 61,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=16                           first drop >= 0.5                        678 | 22.7/33  68% [ 53,  84] 24.6/33  74% [ 60,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=20                           first drop >= 0.5                        818 | 22.5/33  68% [ 52,  83] 24.2/33  73% [ 58,  87] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             first drop >= 0.5                       1467 | 24.1/33  73% [ 57,  88] 27.1/33  83% [ 70,  94] 12.6/31  43% [ 26,  60] 0.49 (34) | 0.43
+VinePPO-style K=1                            first drop >= 0.25                        42 | 15.7/33  49% [ 37,  60] 17.4/33  54% [ 42,  66] 7.8/31   26% [ 16,  38] 0.32 (31) | 0.18
+VinePPO-style K=2                            first drop >= 0.25                        85 | 17.4/33  54% [ 41,  67] 18.5/33  57% [ 44,  70] 9.4/31   32% [ 19,  47] 0.33 (31) | 0.24
+VinePPO-style K=4                            first drop >= 0.25                       170 | 18.6/33  57% [ 43,  72] 19.1/33  59% [ 44,  73] 10.4/31  35% [ 20,  52] 0.35 (31) | 0.28
+VinePPO-style K=8                            first drop >= 0.25                       339 | 20.8/33  64% [ 49,  79] 21.2/33  65% [ 51,  79] 11.0/31  38% [ 21,  54] 0.37 (31) | 0.31
+VinePPO-style K=12                           first drop >= 0.25                       509 | 21.7/33  66% [ 51,  81] 22.3/33  68% [ 54,  82] 11.2/31  38% [ 22,  55] 0.39 (31) | 0.32
+VinePPO-style K=16                           first drop >= 0.25                       678 | 22.2/33  68% [ 53,  83] 23.1/33  71% [ 57,  85] 11.3/31  38% [ 22,  55] 0.39 (31) | 0.32
+VinePPO-style K=20                           first drop >= 0.25                       818 | 22.5/33  69% [ 54,  84] 23.2/33  72% [ 57,  86] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             first drop >= 0.25                      1467 | 22.1/33  68% [ 52,  84] 23.5/33  73% [ 56,  87] 11.8/31  40% [ 23,  57] 0.49 (34) | 0.43
+VinePPO-style K=1                            first state flip (0.75 -> 0.25)           42 | 15.7/33  49% [ 37,  60] 17.4/33  54% [ 42,  66] 7.8/31   26% [ 16,  38] 0.32 (31) | 0.18
+VinePPO-style K=2                            first state flip (0.75 -> 0.25)           85 | 19.0/33  58% [ 46,  71] 21.3/33  66% [ 54,  77] 9.6/31   33% [ 20,  47] 0.33 (31) | 0.24
+VinePPO-style K=4                            first state flip (0.75 -> 0.25)          170 | 21.4/33  66% [ 52,  79] 23.1/33  71% [ 58,  83] 10.6/31  36% [ 21,  52] 0.35 (31) | 0.28
+VinePPO-style K=8                            first state flip (0.75 -> 0.25)          339 | 22.6/33  69% [ 54,  83] 24.5/33  75% [ 62,  87] 11.4/31  39% [ 23,  55] 0.37 (31) | 0.31
+VinePPO-style K=12                           first state flip (0.75 -> 0.25)          509 | 22.8/33  69% [ 53,  84] 24.6/33  75% [ 61,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=16                           first state flip (0.75 -> 0.25)          678 | 22.7/33  68% [ 53,  84] 24.6/33  74% [ 60,  87] 11.4/31  39% [ 22,  56] 0.39 (31) | 0.32
+VinePPO-style K=20                           first state flip (0.75 -> 0.25)          818 | 22.5/33  68% [ 52,  83] 24.2/33  73% [ 58,  87] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+oracle state value (GT_all M=16)             first state flip (0.75 -> 0.25)         1467 | 24.1/33  73% [ 57,  88] 27.1/33  83% [ 70,  94] 12.6/31  43% [ 26,  60] 0.49 (34) | 0.43
+replay M=1, 1 alternative/state              no flip claimed: ties -> earliest         81 | 17.9/33  55% [ 43,  67] 21.5/33  66% [ 54,  77] 11.6/31  38% [ 25,  51] 0.31 (40) | 0.22
+replay M=1, 2 alternatives/state             no flip claimed: ties -> earliest        127 | 19.2/33  59% [ 46,  71] 22.1/33  68% [ 56,  80] 13.4/31  43% [ 29,  57] 0.36 (40) | 0.31
+replay M=1, 3 alternatives/state             no flip claimed: ties -> earliest        173 | 20.0/33  61% [ 48,  74] 22.8/33  70% [ 58,  82] 14.4/31  45% [ 30,  60] 0.38 (40) | 0.34
+replay M=1, 5 alternatives/state             no flip claimed: ties -> earliest        257 | 20.8/33  64% [ 50,  77] 23.6/33  73% [ 60,  84] 15.2/31  47% [ 32,  63] 0.39 (40) | 0.37
+replay M=1, 7 alternatives/state             no flip claimed: ties -> earliest        332 | 21.3/33  65% [ 52,  78] 24.3/33  75% [ 62,  86] 15.6/31  48% [ 32,  65] 0.42 (40) | 0.39
+replay M=1, 9 alternatives/state             no flip claimed: ties -> earliest        407 | 21.4/33  66% [ 52,  79] 24.6/33  76% [ 63,  87] 15.8/31  49% [ 32,  66] 0.43 (40) | 0.41
+replay M=1, all candidates                   no flip claimed: ties -> earliest        481 | 21.5/33  66% [ 52,  80] 25.1/33  78% [ 65,  89] 15.7/31  50% [ 32,  67] 0.46 (39) | 0.43
+replay adaptive (1 + 3 to confirm)           no flip claimed: ties -> earliest        662 | 23.5/33  71% [ 56,  84] 29.3/33  89% [ 78,  97] 16.3/31  51% [ 33,  68] 0.55 (39) | 0.54
+replay M=2, all candidates                   no flip claimed: ties -> earliest        962 | 21.6/33  66% [ 51,  80] 28.0/33  86% [ 76,  94] 16.4/31  51% [ 34,  68] 0.53 (39) | 0.52
+replay M=3, all candidates                   no flip claimed: ties -> earliest       1444 | 20.9/33  64% [ 49,  79] 30.0/33  92% [ 85,  97] 18.1/31  57% [ 41,  73] 0.59 (39) | 0.58
+replay M=4, all candidates                   no flip claimed: ties -> earliest       1924 | 24/33    73% [ 57,  87] 29/33    87% [ 74,  97] 17/31    53% [ 34,  71] 0.62 (39) | 0.60
+replay M=1, 1 alternative/state              no flip claimed: ties -> random           81 | 15.0/33  46% [ 36,  56] 19.6/33  60% [ 50,  70] 10.2/31  33% [ 23,  44] 0.31 (40) | 0.22
+replay M=1, 2 alternatives/state             no flip claimed: ties -> random          127 | 18.0/33  55% [ 43,  68] 21.4/33  66% [ 54,  77] 13.0/31  41% [ 28,  56] 0.36 (40) | 0.31
+replay M=1, 3 alternatives/state             no flip claimed: ties -> random          173 | 19.3/33  59% [ 46,  73] 22.4/33  69% [ 57,  81] 14.0/31  44% [ 30,  59] 0.38 (40) | 0.34
+replay M=1, 5 alternatives/state             no flip claimed: ties -> random          257 | 20.3/33  62% [ 48,  76] 23.3/33  72% [ 59,  83] 14.9/31  47% [ 31,  62] 0.39 (40) | 0.37
+replay M=1, 7 alternatives/state             no flip claimed: ties -> random          332 | 20.9/33  64% [ 50,  78] 24.1/33  74% [ 62,  85] 15.1/31  48% [ 31,  64] 0.42 (40) | 0.39
+replay M=1, 9 alternatives/state             no flip claimed: ties -> random          407 | 21.2/33  65% [ 51,  79] 24.4/33  75% [ 62,  87] 15.3/31  49% [ 32,  66] 0.43 (40) | 0.41
+replay M=1, all candidates                   no flip claimed: ties -> random          481 | 21.5/33  66% [ 52,  80] 25.0/33  78% [ 65,  89] 15.3/31  49% [ 31,  66] 0.46 (39) | 0.43
+replay adaptive (1 + 3 to confirm)           no flip claimed: ties -> random          662 | 23.2/33  70% [ 55,  84] 29.2/33  88% [ 78,  96] 16.0/31  50% [ 33,  68] 0.55 (39) | 0.54
+replay M=2, all candidates                   no flip claimed: ties -> random          962 | 21.5/33  66% [ 51,  80] 27.9/33  85% [ 75,  94] 16.3/31  51% [ 33,  68] 0.53 (39) | 0.52
+replay M=3, all candidates                   no flip claimed: ties -> random         1444 | 20.4/33  63% [ 47,  78] 29.8/33  91% [ 84,  97] 17.8/31  56% [ 39,  72] 0.59 (39) | 0.58
+replay M=4, all candidates                   no flip claimed: ties -> random         1924 | 24/33    73% [ 57,  87] 29/33    87% [ 74,  97] 17/31    53% [ 34,  71] 0.62 (39) | 0.60
+
+====================================================================================================
+3. MATCHED BUDGETS: replay given at most the budget of VinePPO-style K (the replay config with the largest
+   cost <= it; no selection on accuracy). Paired difference replay - VinePPO, weighted, paired bootstrap.
+   Both use the same tie rule; primary = ties at random.
+====================================================================================================
+-- tie rule: random (VinePPO rule: largest drop, ties at random)
+   VinePPO K=4                170 calls: first flip 21.4/33  66% [ 52,  80] | replay M=1, 2 alternatives/state       127 calls: 18.0/33  55% [ 43,  68]
+                            replay - VinePPO: first flip  -11 pts [ -20,   -3], any flip   -7 pts [ -15,   +1]; first flip on always-fail   -1 pts [ -22,  +17], on mixed  -13 pts [ -24,   -5]
+   VinePPO K=8                339 calls: first flip 22.6/33  69% [ 54,  83] | replay M=1, 7 alternatives/state       332 calls: 20.9/33  64% [ 50,  78]
+                            replay - VinePPO: first flip   -4 pts [ -14,   +4], any flip   -1 pts [ -13,  +10]; first flip on always-fail  +15 pts [ -10,  +44], on mixed  -10 pts [ -19,   -3]
+   VinePPO K=12               509 calls: first flip 22.8/33  69% [ 53,  84] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -3 pts [ -12,   +7], any flip   +3 pts [ -11,  +17]; first flip on always-fail  +21 pts [  -9,  +57], on mixed  -10 pts [ -17,   -3]
+   VinePPO K=16               678 calls: first flip 22.7/33  68% [ 53,  84] | replay adaptive (1 + 3 to confirm)     662 calls: 23.2/33  70% [ 55,  84]
+                            replay - VinePPO: first flip   +2 pts [  -9,  +13], any flip  +14 pts [  +0,  +28]; first flip on always-fail  +22 pts [  -7,  +57], on mixed   -4 pts [ -15,   +6]
+   VinePPO K=20               818 calls: first flip 22.5/33  68% [ 52,  83] | replay adaptive (1 + 3 to confirm)     662 calls: 23.2/33  70% [ 55,  84]
+                            replay - VinePPO: first flip   +3 pts [  -9,  +14], any flip  +15 pts [  +0,  +29]; first flip on always-fail  +23 pts [  -7,  +57], on mixed   -3 pts [ -15,   +7]
+   named pairs (replay at about half / the same budget; optimistic oracle vs cheap replay):
+   VinePPO K=20               818 calls: first flip 22.5/33  68% [ 52,  83] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -2 pts [ -11,   +8], any flip   +4 pts [ -11,  +19]; first flip on always-fail  +22 pts [  -7,  +57], on mixed   -8 pts [ -16,   -1]
+   VinePPO K=12               509 calls: first flip 22.8/33  69% [ 53,  84] | replay adaptive (1 + 3 to confirm)     662 calls: 23.2/33  70% [ 55,  84]
+                            replay - VinePPO: first flip   +2 pts [ -10,  +12], any flip  +14 pts [  +0,  +27]; first flip on always-fail  +22 pts [  -7,  +57], on mixed   -4 pts [ -16,   +5]
+   oracle (GT_all M=16)      1467 calls: first flip 24.1/33  73% [ 57,  88] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -7 pts [ -21,   +6], any flip   -5 pts [ -17,   +7]; first flip on always-fail  +10 pts [ -42,  +57], on mixed  -12 pts [ -23,   -1]
+   oracle (GT_all M=16)      1467 calls: first flip 24.1/33  73% [ 57,  88] | replay M=1, 5 alternatives/state       257 calls: 20.3/33  62% [ 48,  76]
+                            replay - VinePPO: first flip  -11 pts [ -23,   +0], any flip  -11 pts [ -22,   -0]; first flip on always-fail   -2 pts [ -41,  +35], on mixed  -13 pts [ -26,   -2]
+-- tie rule: earliest (VinePPO rule: largest drop, ties -> earliest)
+   VinePPO K=4                170 calls: first flip 24.4/33  75% [ 60,  88] | replay M=1, 2 alternatives/state       127 calls: 19.2/33  59% [ 46,  71]
+                            replay - VinePPO: first flip  -16 pts [ -26,   -7], any flip  -10 pts [ -18,   -3]; first flip on always-fail  -10 pts [ -35,  +15], on mixed  -18 pts [ -29,   -8]
+   VinePPO K=8                339 calls: first flip 24.8/33  75% [ 61,  89] | replay M=1, 7 alternatives/state       332 calls: 21.3/33  65% [ 52,  78]
+                            replay - VinePPO: first flip  -10 pts [ -22,   +2], any flip   -4 pts [ -14,   +6]; first flip on always-fail  +13 pts [ -21,  +51], on mixed  -17 pts [ -29,   -6]
+   VinePPO K=12               509 calls: first flip 24.6/33  75% [ 60,  89] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -8 pts [ -22,   +5], any flip   -1 pts [ -12,  +11]; first flip on always-fail  +21 pts [ -18,  +64], on mixed  -17 pts [ -30,   -5]
+   VinePPO K=16               678 calls: first flip 24.3/33  74% [ 58,  88] | replay adaptive (1 + 3 to confirm)     662 calls: 23.5/33  71% [ 56,  84]
+                            replay - VinePPO: first flip   -3 pts [ -18,  +12], any flip  +11 pts [  -2,  +24]; first flip on always-fail  +26 pts [  -7,  +67], on mixed  -11 pts [ -26,   +4]
+   VinePPO K=20               818 calls: first flip 24/33    73% [ 56,  87] | replay adaptive (1 + 3 to confirm)     662 calls: 23.5/33  71% [ 56,  84]
+                            replay - VinePPO: first flip   -2 pts [ -17,  +13], any flip  +13 pts [  -0,  +27]; first flip on always-fail  +29 pts [  -7,  +67], on mixed  -11 pts [ -26,   +5]
+   named pairs (replay at about half / the same budget; optimistic oracle vs cheap replay):
+   VinePPO K=20               818 calls: first flip 24/33    73% [ 56,  87] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -6 pts [ -20,   +8], any flip   +2 pts [ -10,  +15]; first flip on always-fail  +27 pts [  -7,  +67], on mixed  -16 pts [ -29,   -4]
+   VinePPO K=12               509 calls: first flip 24.6/33  75% [ 60,  89] | replay adaptive (1 + 3 to confirm)     662 calls: 23.5/33  71% [ 56,  84]
+                            replay - VinePPO: first flip   -4 pts [ -19,  +11], any flip  +10 pts [  -2,  +23]; first flip on always-fail  +23 pts [ -11,  +66], on mixed  -12 pts [ -27,   +3]
+   oracle (GT_all M=16)      1467 calls: first flip 24/33    73% [ 56,  87] | replay M=1, all candidates             481 calls: 21.5/33  66% [ 52,  80]
+                            replay - VinePPO: first flip   -6 pts [ -20,   +7], any flip   -1 pts [ -13,  +11]; first flip on always-fail  +12 pts [ -39,  +63], on mixed  -12 pts [ -23,   -1]
+   oracle (GT_all M=16)      1467 calls: first flip 24/33    73% [ 56,  87] | replay M=1, 5 alternatives/state       257 calls: 20.8/33  64% [ 50,  77]
+                            replay - VinePPO: first flip   -9 pts [ -20,   +2], any flip   -6 pts [ -17,   +4]; first flip on always-fail   +2 pts [ -34,  +38], on mixed  -12 pts [ -23,   -1]
+
+====================================================================================================
+4. ALWAYS-FAIL TASKS (0/4 policy episodes won) vs MIXED TASKS (1-3/4)
+====================================================================================================
+failed runs: {'fail': 12, 'mixed': 28}; with a GT_all flip step: {'mixed': 26, 'fail': 7}
+method (replay/VinePPO: expected over subsets)  calls | always-fail: first flip    mixed: first flip          | always-fail: any flip      mixed: any flip           
+replay M=4, all candidates                       1924 | 6/7      86% [ 50, 100]    18/26    69% [ 50,  87]    | 7/7     100% [100, 100]    22/26    83% [ 67,  96]   
+replay M=2, all candidates                        962 | 5.5/7    78% [ 48, 100]    16.0/26  62% [ 45,  79]    | 6.6/7    95% [ 87, 100]    21.3/26  82% [ 70,  93]   
+replay adaptive (1 + 3 to confirm)                662 | 5.9/7    84% [ 54, 100]    17.4/26  66% [ 49,  83]    | 6.8/7    98% [ 94, 100]    22.4/26  85% [ 72,  96]   
+replay M=1, all candidates                        481 | 5.8/7    83% [ 51, 100]    15.7/26  61% [ 45,  78]    | 6.7/7    96% [ 88, 100]    18.3/26  72% [ 56,  87]   
+replay M=1, 3 alternatives/state                  173 | 4.4/7    62% [ 44,  82]    15.0/26  58% [ 42,  75]    | 5.1/7    73% [ 58,  89]    17.3/26  68% [ 53,  82]   
+replay M=1, 1 alternative/state                    81 | 3.2/7    46% [ 32,  64]    11.8/26  46% [ 33,  59]    | 4.1/7    59% [ 40,  79]    15.5/26  61% [ 49,  72]   
+VinePPO-style K=4                                 170 | 3.9/7    55% [ 26,  86]    17.6/26  69% [ 53,  84]    | 4.1/7    58% [ 30,  88]    19.5/26  76% [ 64,  88]   
+VinePPO-style K=8                                 339 | 4.3/7    62% [ 28,  98]    18.3/26  71% [ 54,  87]    | 4.4/7    63% [ 30,  98]    20.1/26  78% [ 65,  91]   
+VinePPO-style K=20                                818 | 4.3/7    61% [ 24, 100]    18.2/26  70% [ 51,  87]    | 4.3/7    61% [ 24, 100]    20.0/26  77% [ 60,  91]   
+oracle state value (GT_all M=16)                 1467 | 5.1/7    73% [ 38, 100]    19/26    73% [ 55,  90]    | 5.1/7    73% [ 38, 100]    22/26    85% [ 71,  97]   
+uniform (chance level)                              0 | 1.0/7    14% [ 12,  16]    3.7/26   14% [ 12,  17]    | 1.9/7    27% [ 19,  37]    10.6/26  42% [ 32,  54]   
+first product click                                 0 | 3/7      43% [  0,  80]    1/26      4% [  0,  14]    | 7/7     100% [100, 100]    14/26    56% [ 35,  76]   
+last step                                           0 | 0/7       0% [  0,   0]    3/26     10% [  0,  23]    | 0/7       0% [  0,   0]    13/26    50% [ 31,  70]   
+HCAPO action: own outcome, high ratio               9 | 3/7      43% [  0,  80]    8/26     29% [ 13,  47]    | 4/7      57% [ 20, 100]    15/26    58% [ 38,  78]   
+HCAPO response: success hindsight, low ratio        9 | 1/7      14% [  0,  50]    2/26      6% [  0,  17]    | 2/7      29% [  0,  67]    11/26    44% [ 24,  63]   
+
+state values (all K=20 rollouts; oracle = GT_all's 16), per failed run:
+values     kind     runs | mean V(s_t) max V(s_t) max drop<0.25  | GT first flip t*: V(s_t*)  share V(s_t*) >= 0.5      
+K=20       fail       12 | 0.021      0.163      9/12           | mean 0.271 (n=7)           1/7                       
+K=20       mixed      28 | 0.310      0.701      5/28           | mean 0.586 (n=26)          16/26                     
+oracle     fail       12 | 0.018      0.135      9/12           | mean 0.231 (n=7)           1/7                       
+oracle     mixed      28 | 0.305      0.706      5/28           | mean 0.578 (n=26)          17/26                     
+(at a GT flip step some alternative succeeds >= 0.75 by definition; V(s_t*) is what the policy itself gets there, so a drop can only appear where the policy usually does better than its logged action)
+
+====================================================================================================
+5. SENSITIVITY (VinePPO-style, largest drop, ties at random; K<20 expected over 200 subsets)
+====================================================================================================
+variant                                  values on       calls | first flip             any flip               top regret             spearman (n) | undef=0
+V(s_0) = alternative queries (main)      success           170 | K=4  21.4/33  66% [ 52,  80] 23.5/33  72% [ 60,  84] 10.7/31  37% [ 22,  52] 0.35 (31) | 0.28
+V(s_0) = alternative queries (main)      success           818 | K=20 22.5/33  68% [ 52,  83] 24.2/33  73% [ 58,  87] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+V(s_0) = alternative queries (main)      score (reward)    170 | K=4  19.1/33  59% [ 45,  73] 21.8/33  67% [ 54,  79] 10.2/31  35% [ 20,  51] 0.21 (39) | 0.21
+V(s_0) = alternative queries (main)      score (reward)    818 | K=20 20/33    61% [ 44,  78] 23.5/33  71% [ 54,  86] 11.2/31  37% [ 19,  55] 0.22 (39) | 0.22
+V(s_0) also counts the logged query      success           170 | K=4  20.8/33  64% [ 50,  78] 23.0/33  71% [ 59,  82] 10.5/31  36% [ 21,  51] 0.35 (31) | 0.27
+V(s_0) also counts the logged query      success           847 | K=20 22.5/33  68% [ 52,  83] 24.2/33  73% [ 58,  87] 11.2/31  38% [ 21,  55] 0.40 (31) | 0.32
+V(s_0) also counts the logged query      score (reward)    170 | K=4  18.3/33  56% [ 43,  70] 21.1/33  65% [ 52,  77] 9.9/31   33% [ 19,  48] 0.20 (39) | 0.20
+V(s_0) also counts the logged query      score (reward)    847 | K=20 20/33    61% [ 44,  78] 23.5/33  71% [ 54,  86] 11.2/31  37% [ 19,  55] 0.21 (39) | 0.21
+no V(s_0): never blames t=0 by a drop    success           141 | K=4  9.0/33   27% [ 18,  39] 16.1/33  50% [ 39,  62] 4.9/31   16% [ 11,  23] 0.26 (20) | 0.10
+no V(s_0): never blames t=0 by a drop    success           703 | K=20 8.3/33   25% [ 14,  38] 17.1/33  52% [ 38,  66] 5.6/31   17% [ 10,  26] 0.35 (20) | 0.17
+no V(s_0): never blames t=0 by a drop    score (reward)    141 | K=4  8.0/33   24% [ 14,  37] 15.4/33  47% [ 36,  61] 4.5/31   14% [  9,  21] 0.16 (32) | 0.11
+no V(s_0): never blames t=0 by a drop    score (reward)    703 | K=20 7.0/33   21% [  9,  35] 14.9/33  45% [ 30,  61] 4.4/31   13% [  4,  25] 0.21 (32) | 0.16
+oracle (GT_all M=16 rollouts)            success          1467 |      24.1/33  73% [ 57,  88] 27.1/33  83% [ 70,  94] 12.6/31  43% [ 26,  60] 0.49 (34) | 0.43
+oracle (GT_all M=16 rollouts)            score (reward)   1467 |      19.2/33  59% [ 42,  76] 24.2/33  73% [ 57,  87] 14.8/31  50% [ 32,  68] 0.39 (38) | 0.40
+
+wrote results/grpo1.5b_s0_150/reeval_all/state_value_baseline_curve.csv and results/grpo1.5b_s0_150/reeval_all/state_value_baseline.json

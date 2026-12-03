@@ -1,0 +1,20 @@
+Independent ground truth (GT_all): every candidate, fresh seed 2, M=16, /fs/nexus-scratch/weics/credit/models/grpo_s0_step150
+sample (seed 20261203): {'flip': 25, 'noflip': 7} of strata {'flip': 67, 'noflip': 19} (flip / no flip under GT_3), + 0 success controls
+coverage: 230 decision points, 3568 (t, a) pairs (1178 never tried by the first pass), 57088 branches, state_ok 57088/57088, 292159 LLM calls
+
+1. PHASE 1 UNDER GT_all (32 failed runs; rates weighted to all 86 failed runs, 95% bootstrap CI)
+- has a flip step: 78% [78, 78]   (GT_3 on all runs: 67/86 = 78%); by stratum: {'flip': '25/25', 'noflip': '0/7'}
+- earliest flip is the last step: 0/25
+- earliest flip in the first third: 92% [80, 100] of runs with a flip; positions {'early': 23, 'late': 1, 'middle': 1}
+- action type at earliest flip: {'product': 17, 'search': 6, 'option': 2}
+
+2. WHAT THE FIRST PASS MISSED
+- flip steps under GT_all: 30; also a flip under GT_3: 29; missing from GT_3: 1 {'never tried (left out by the candidate cap / a new query)': 1}
+- runs with no flip under GT_3 that have one under GT_all: 0/7  []
+- same earliest flip step under GT_3 and GT_all: 24/25 runs with a GT_all flip
+- runs with a GT_3 flip that have none under GT_all: 0/25  []
+
+3. STEP-LEVEL AGREEMENT (steps of the sampled failed runs that GT_3 covers)
+- flip label GT_3 x GT_all on 230 steps: both 29, GT_3 only 1, GT_all only 1, neither 199
+- regret hidden by the 3-candidate restriction (GT_all over all candidates - over GT_3's 3): mean 0.022, > 0.25 at 2/230 steps
+- GT_all - GT_3 regret: mean 0.020, |diff| > 0.25 at 2/230 steps

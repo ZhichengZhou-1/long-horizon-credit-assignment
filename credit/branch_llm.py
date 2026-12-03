@@ -29,6 +29,7 @@ sys.path.insert(0, HERE)
 from agent import MAX_STEPS, AgentState, project, project_lenient  # noqa: E402
 from webshop_env import h, make_env  # noqa: E402
 from rollout import call_llm, stable_seed  # noqa: E402
+from qtable import load_done, q_table  # noqa: E402,F401  (re-exported for reeval*.py)
 from web_agent_site.envs.web_agent_text_env import WebAgentTextEnv  # noqa: E402
 
 NAV = ('back to search', 'next >', '< prev', 'buy now')
@@ -187,33 +188,6 @@ def run_branches(args, server, branches, out_f):
     return time.time() - t0
 
 
-def q_table(plan, results):
-    """Q_hat per (task, t, candidate) and per-step regret / advantage of the original action."""
-    agg = collections.defaultdict(list)
-    for r in results:
-        agg[(r['idx'], r['t'], r['cand'])].append(r)
-    table = []
-    for p in plan:
-        cands = []
-        for c in p['cands']:
-            rs = agg.get((p['idx'], p['t'], c), [])
-            if rs:
-                cands.append({'cand': c, 'n': len(rs),
-                              'q_score': sum(r['reward'] for r in rs) / len(rs),
-                              'q_success': sum(r['won'] for r in rs) / len(rs)})
-        if not cands:
-            continue
-        orig = next((c for c in cands if c['cand'] == p['orig']), None)
-        best = max(cands, key=lambda c: c['q_score'])
-        mean_q = sum(c['q_score'] for c in cands) / len(cands)
-        table.append({**{k: p[k] for k in ('idx', 'k', 'kind', 't', 'orig', 'state_ok')},
-                      'n_cands': len(cands), 'q_orig': orig and orig['q_score'],
-                      'q_orig_success': orig and orig['q_success'],
-                      'best_cand': best['cand'], 'q_best': best['q_score'],
-                      'regret': orig and best['q_score'] - orig['q_score'],
-                      'adv_vs_mean': orig and orig['q_score'] - mean_q, 'cands': cands})
-    return table
-
 
 def main(args):
     os.makedirs(args.out, exist_ok=True)
@@ -224,17 +198,25 @@ def main(args):
 
     env = make_env()
     t0 = time.time()
-    plan, n_proposals = plan_candidates(env, args, picked)
-    json.dump(plan, open(os.path.join(args.out, 'plan.json'), 'w'), indent=1)
+    plan_path, meta_path = os.path.join(args.out, 'plan.json'), os.path.join(args.out, 'plan_meta.json')
+    if os.path.exists(plan_path) and os.path.exists(meta_path):  # resume: same plan, queries not re-sampled
+        plan, n_proposals = json.load(open(plan_path)), json.load(open(meta_path))['proposal_calls']
+        assert {(p['idx'], p['k']) for p in plan} <= {(s['idx'], s['k']) for _, s in picked}, 'plan.json from other sources'
+    else:
+        plan, n_proposals = plan_candidates(env, args, picked)
+        json.dump(plan, open(plan_path, 'w'), indent=1)
+        json.dump({'proposal_calls': n_proposals}, open(meta_path, 'w'))
+    out_file = os.path.join(args.out, 'branches.jsonl')
+    done = load_done(out_file)
     branches = [Branch(src, p['t'], c, m) for p in plan
                 for src in [next(s for _, s in picked if s['idx'] == p['idx'])]
-                for c in p['cands'] for m in range(args.m)]
+                for c in p['cands'] for m in range(args.m) if (p['idx'], p['k'], p['t'], c, m) not in done]
     print(f'{len(plan)} decision points, {sum(len(p["cands"]) for p in plan)} (t, a) pairs, '
-          f'{len(branches)} branches; planning took {time.time() - t0:.0f}s '
+          f'{len(branches) + len(done)} branches ({len(done)} already done); planning took {time.time() - t0:.0f}s '
           f'({n_proposals} proposal calls), restore ok at {sum(p["state_ok"] for p in plan)}/{len(plan)} points',
           flush=True)
 
-    with open(os.path.join(args.out, 'branches.jsonl'), 'w') as out_f:
+    with open(out_file, 'a') as out_f:
         wall = run_branches(args, env.server, branches, out_f)
     results = [json.loads(l) for l in open(os.path.join(args.out, 'branches.jsonl'))]
     table = q_table(plan, results)

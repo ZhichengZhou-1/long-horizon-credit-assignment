@@ -52,10 +52,17 @@ def make_plan(args, env, src):
     for p in json.load(open(os.path.join(args.run, 'plan.json'))):
         first[(p['idx'], p['k'])].append(p)
     with_flip, no_flip = strata(args.reeval)
-    rng = random.Random(args.sample_seed)
-    picked = {'flip': rng.sample(with_flip, min(args.n_flip, len(with_flip))),
-              'noflip': rng.sample(no_flip, min(args.n_noflip, len(no_flip))),
-              'success': [k for k, ps in sorted(first.items()) if ps[0]['kind'] == 'success'][:args.n_success]}
+    sizes = {'flip': len(with_flip), 'noflip': len(no_flip)}
+    if args.sample:  # a fixed sample drawn beforehand (e.g. analysis/alwaysfail_sample.py), with its own population
+        fixed = json.load(open(args.sample))
+        picked = {s: [tuple(k) for k in fixed['picked'].get(s, [])] for s in ('flip', 'noflip', 'success')}
+        assert set(picked['flip']) <= set(with_flip) and set(picked['noflip']) <= set(no_flip), 'sample strata disagree'
+        sizes = fixed['strata_sizes']
+    else:
+        rng = random.Random(args.sample_seed)
+        picked = {'flip': rng.sample(with_flip, min(args.n_flip, len(with_flip))),
+                  'noflip': rng.sample(no_flip, min(args.n_noflip, len(no_flip))),
+                  'success': [k for k, ps in sorted(first.items()) if ps[0]['kind'] == 'success'][:args.n_success]}
     plan, search_points = [], []
     for stratum, keys in picked.items():
         for key in sorted(keys):
@@ -81,8 +88,10 @@ def make_plan(args, env, src):
         if a.startswith('search[') and a not in p['cands']:
             p['cands'].append(a)
             p['new_cands'].append(a)
-    meta = {'sample_seed': args.sample_seed, 'strata_sizes': {'flip': len(with_flip), 'noflip': len(no_flip)},
+    meta = {'sample_seed': fixed['sample_seed'] if args.sample else args.sample_seed, 'strata_sizes': sizes,
             'picked': {s: [list(k) for k in v] for s, v in picked.items()}, 'proposal_calls': len(jobs)}
+    if args.sample:
+        meta.update(sample_file=os.path.abspath(args.sample), population=fixed.get('population'))
     return plan, meta
 
 
@@ -105,7 +114,7 @@ def main(args):
           f"{len(plan)} decision points, {n_pairs} (t, a) pairs ({sum(len(p['new_cands']) for p in plan)} not tried "
           f"by the first run), {n_pairs * args.m} branches (M={args.m}, seed={args.seed}); "
           f"restore ok at {sum(p['state_ok'] for p in plan)}/{len(plan)} points", flush=True)
-    if args.plan_only:
+    if args.plan_only or args.make_plan:
         return
 
     out_file = os.path.join(args.out, 'branches.jsonl')
@@ -144,6 +153,8 @@ if __name__ == '__main__':
     p.add_argument('--n-noflip', type=int, default=10, help='failed runs without one')
     p.add_argument('--n-success', type=int, default=8, help='success controls of the first run')
     p.add_argument('--sample-seed', type=int, default=0)
+    p.add_argument('--sample', help='fixed sample file (picked runs + stratum sizes of its population) instead of '
+                                    'drawing --n-flip / --n-noflip / --n-success; see analysis/alwaysfail_sample.py')
     p.add_argument('--new-queries', type=int, default=4, help='extra policy queries at each search step')
     p.add_argument('--m', type=int, default=16)
     p.add_argument('--seed', type=int, default=2, help='first run used 0, reeval16 used 1')
@@ -152,5 +163,7 @@ if __name__ == '__main__':
     p.add_argument('--batch', type=int, default=128)
     p.add_argument('--lenient-action', action='store_true')
     p.add_argument('--plan-only', action='store_true', help='print the size of the plan, save and run nothing')
+    p.add_argument('--make-plan', action='store_true',
+                   help='save plan.json / sample.json and stop (cluster/nexus/gtall_parts.py splits it across GPUs)')
     p.add_argument('--out', required=True)
     main(p.parse_args())

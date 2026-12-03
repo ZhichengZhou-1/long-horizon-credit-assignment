@@ -109,6 +109,9 @@ def score(args, it):
 
 
 def main(args):
+    # The env first: pyserini imports faiss, which needs the conda env's newer libstdc++. Importing
+    # transformers (torch wheel) first can load the system one and faiss then fails (GLIBCXX not found).
+    env = make_env()
     from transformers import AutoTokenizer
     os.makedirs(args.out, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -117,7 +120,6 @@ def main(args):
     for p in plan:
         want.setdefault((p['idx'], p['k']), set()).add(p['t'])
     src = {(e['idx'], e['k']): e for e in map(json.loads, open(args.source))}
-    env = make_env()
     items, outcomes = [], {}
     for key, ts in sorted(want.items()):
         its, outcomes[key] = build_items(env, tok, src[key], ts, args.span)

@@ -69,6 +69,14 @@ def q_stats(rows):
     return agg
 
 
+def hit(b, steps):
+    """1 if the blamed step b is in steps; b may also be {step: probability} (a method that splits ties at random,
+    or an average over random subsamples), which gives the expected hit."""
+    if isinstance(b, dict):
+        return sum(p for t, p in b.items() if t in steps)
+    return int(b in steps)
+
+
 def point_est(cands_rows, orig):
     """cands_rows: {cand: [(reward, won)]} -> (regret, flip)."""
     st = {c: (sum(x[0] for x in v) / len(v), sum(x[1] for x in v) / len(v)) for c, v in cands_rows.items() if v}
@@ -80,7 +88,9 @@ def point_est(cands_rows, orig):
             'flip': so <= FLIP_LO and max([v[1] for v in alts], default=0) >= FLIP_HI}
 
 
-def main(reeval, first, hc_action, hc_resp, source, rudder=None):
+def main(reeval, first, hc_action, hc_resp, source, rudder=None, extra=None):
+    """extra: optional callable(ctx) -> {name: (blame, score, cost, unit)}, rows appended to the table
+    (state_value_baseline.py adds the VinePPO-style rows this way). Returns ctx (GT, inputs, methods, table)."""
     src = {(e['idx'], e['k']): e for e in load(source)}
     plan16 = json.load(open(os.path.join(reeval, 'plan.json')))
     agg16 = q_stats(load(os.path.join(reeval, 'branches.jsonl')))
@@ -194,6 +204,11 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
     methods['replay M=4, all candidates'] = replay(4)
     methods['replay adaptive (1 + 3 to confirm)'] = replay(4, adaptive=True)
     methods['replay M=1'] = replay(1)
+    ctx = {'keys': keys, 'T': T, 'src': src, 'gt': gt, 'gt_flips': gt_flips, 'gt_first': gt_first, 'gt_top': gt_top,
+           'strata': strata, 'sizes': sizes, 'plan1': plan1, 'agg1': agg1, 'plan16': plan16, 'agg16': agg16,
+           'methods': methods}
+    if extra:
+        methods.update(extra(ctx))
 
     print()
     hdr = '%-46s %12s | %-12s %-12s %-12s %-10s'
@@ -203,9 +218,10 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
                  '%.1f/%d' % (sum(1 / T[k] for k in gt_top), len(gt_top)), '-'))
     table = []
     for name, (blame, score, cost, unit) in methods.items():
-        f1 = sum(1 for k, t in gt_first.items() if blame.get(k) == t)
-        fa = sum(1 for k in gt_first if blame.get(k) in gt_flips[k])
-        tp = sum(1 for k, t in gt_top.items() if blame.get(k) == t)
+        f1 = sum(hit(blame.get(k), {t}) for k, t in gt_first.items())
+        fa = sum(hit(blame.get(k), gt_flips[k]) for k in gt_first)
+        tp = sum(hit(blame.get(k), {t}) for k, t in gt_top.items())
+        cnt = '%d/%d' if all(isinstance(x, int) for x in (f1, fa, tp)) else '%.1f/%d'
         rho = {}
         if score:
             for k in keys:
@@ -215,7 +231,7 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
                     if r is not None:
                         rho[k] = r
         print(hdr % (name, ('%.0f %s' % (cost, unit)) if unit != '-' else '0',
-                     '%d/%d' % (f1, len(gt_first)), '%d/%d' % (fa, len(gt_first)), '%d/%d' % (tp, len(gt_top)),
+                     cnt % (f1, len(gt_first)), cnt % (fa, len(gt_first)), cnt % (tp, len(gt_top)),
                      ('%.2f (n=%d)' % (statistics.mean(list(rho.values())), len(rho))) if rho else '-'))
         table.append((name, blame, rho))
 
@@ -231,13 +247,15 @@ def main(reeval, first, hc_action, hc_resp, source, rudder=None):
         print(whdr % ('uniform (chance level)', '', pct(wr(lambda k: 1 / T[k], has_flip)),
                       pct(wr(lambda k: len(gt_flips[k]) / T[k], has_flip)), pct(wr(lambda k: 1 / T[k], has_top)), '-'))
         for name, blame, rho in table:
-            print(whdr % (name, '', pct(wr(lambda k: blame.get(k) == gt_first[k], has_flip)),
-                          pct(wr(lambda k: blame.get(k) in gt_flips[k], has_flip)),
-                          pct(wr(lambda k: blame.get(k) == gt_top[k], has_top)),
+            print(whdr % (name, '', pct(wr(lambda k: hit(blame.get(k), {gt_first[k]}), has_flip)),
+                          pct(wr(lambda k: hit(blame.get(k), gt_flips[k]), has_flip)),
+                          pct(wr(lambda k: hit(blame.get(k), {gt_top[k]}), has_top)),
                           ('%.2f [%.2f, %.2f]' % wr(lambda k: rho[k], lambda k: k in rho)) if rho else '-'))
     print()
     print('cost units: calls = continuation LLM calls (generation, ~200 output tokens each); '
           'fwd = scoring forward passes per variant (no generation).')
+    ctx['table'] = table
+    return ctx
 
 
 if __name__ == '__main__':

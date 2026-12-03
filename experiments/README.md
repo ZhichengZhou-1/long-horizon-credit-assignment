@@ -21,6 +21,7 @@ below are the defaults of the scripts in this folder; `results/` keeps the summa
 | 2026-12-03 | `cluster/nexus/make_hcapo_queue.sh` | HCAPO-style scores of that run (action and response spans) | `merged/hcapo_{action,response}` | 3,021 scored steps |
 | 2026-12-03 | `second_policy_analysis.sh` | Phase 1 / 2 reports for the second policy (no RUDDER-style baseline) | `results/grpo1.5b_s0_150/` | first flip under GT_all: replay M=4 73%, VinePPO-style K=20 68% |
 | 2026-12-03 | `analysis/alwaysfail_sample.py` + `cluster/nexus/make_gtall_queue.sh` | pre-registered GT_all batch on 32 always-fail runs (`results/grpo1.5b_s0_150/alwaysfail_extra/PREREGISTRATION.md`) | `grpo1.5b_s0_150/reeval_all_af` | 57,088 branches; matched budget, replay adaptive vs VinePPO-style K=16: +51 pts [+36, +66] |
+| 2026-12-03 | `cluster/nexus/make_agentq_queue.sh` (`credit/policy_proposals.py`) for both policies; GiGPO-7B on RTX A6000 / A5000 | Agent Q-style baseline: candidates = the policy's own proposals (8 samples per click step) instead of every admissible action; first-pass-style branches for proposals the first pass had not tried | `grpo1.5b_s0_150/agentq`, `gigpo7b/agentq` | 1,412 + 416 branches; earliest flip on always-fail tasks: 24% vs replay 92% (GRPO-1.5B), 21% vs 93% (GiGPO-7B) |
 
 Notes
 - The first base-model run (2026-10-17) used vLLM's default sampling, which applies Qwen's

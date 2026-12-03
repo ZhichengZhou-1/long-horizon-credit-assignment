@@ -1,0 +1,104 @@
+====================================================================================================
+1. MAIN TABLE: compare_credit.py with Math-Shepherd-style rows (first N completions per step)
+====================================================================================================
+Phase 2 comparison on 40 failed trajectories of solvable goals
+stratified sample (flip / no flip under reeval16): flip 30 of 102, noflip 10 of 21
+GT_all (reeval_all.py: every candidate, fresh seed 2, M=16): 32 trajectories with a flip step (70 flip steps in all), 32 with top regret >= 0.25
+
+method (blames one step per trajectory)           cost/traj | first flip   any flip     top regret   spearman  
+uniform (chance level)                                    0 | 4.9/32       9.9/32       4.0/32       -         
+last step                                                 0 | 2/32         9/32         0/32         -0.05 (n=40)
+first product click                                       0 | 15/32        20/32        14/32        -         
+HCAPO action: success hindsight, low ratio           10 fwd | 2/32         9/32         0/32         -0.04 (n=40)
+HCAPO action: own outcome, high ratio                10 fwd | 5/32         6/32         1/32         0.03 (n=40)
+policy confidence (action): low log-prob             10 fwd | 2/32         8/32         0/32         -0.04 (n=40)
+HCAPO response: success hindsight, low ratio         10 fwd | 4/32         8/32         3/32         0.09 (n=40)
+HCAPO response: own outcome, high ratio              10 fwd | 1/32         6/32         1/32         -0.09 (n=40)
+policy confidence (response): low log-prob           10 fwd | 4/32         8/32         3/32         0.10 (n=40)
+replay M=4, all candidates                       1996 calls | 27/32        27/32        16/32        0.73 (n=39)
+replay adaptive (1 + 3 to confirm)                678 calls | 24/32        26/32        16/32        0.64 (n=39)
+replay M=1                                        496 calls | 20/32        21/32        14/32        0.51 (n=37)
+Math-Shepherd-style HE, N=4                       189 calls | 12/32        13/32        4/32         0.38 (n=19)
+Math-Shepherd-style SE<0.5, N=4                   189 calls | 13/32        13/32        3/32         0.38 (n=19)
+Math-Shepherd-style SE<0.25, N=4                  189 calls | 12/32        13/32        4/32         0.38 (n=19)
+Math-Shepherd-style HE, N=20                      952 calls | 10/32        20/32        10/32        0.27 (n=24)
+Math-Shepherd-style SE<0.5, N=20                  952 calls | 12/32        12/32        2/32         0.27 (n=24)
+Math-Shepherd-style SE<0.25, N=20                 952 calls | 13/32        15/32        5/32         0.27 (n=24)
+
+weighted to all 123 failed runs by stratum, with 95% bootstrap intervals (runs resampled within each stratum; spearman = weighted mean of the per-trajectory correlations)
+method                                                      | first flip       any flip         top regret       spearman
+uniform (chance level)                                      |  15% [13,  17]    31% [24,  40]    13% [11,  15]   -
+last step                                                   |   4% [ 0,   8]    26% [12,  42]     0% [ 0,   0]   -0.04 [-0.22, 0.14]
+first product click                                         |  48% [29,  65]    64% [47,  80]    45% [27,  61]   -
+HCAPO action: success hindsight, low ratio                  |   4% [ 0,   8]    26% [12,  42]     0% [ 0,   0]   -0.06 [-0.21, 0.09]
+HCAPO action: own outcome, high ratio                       |  16% [ 3,  29]    19% [ 6,  33]     3% [ 0,  11]   0.05 [-0.09, 0.20]
+policy confidence (action): low log-prob                    |   4% [ 0,   8]    23% [10,  38]     0% [ 0,   0]   -0.06 [-0.21, 0.09]
+HCAPO response: success hindsight, low ratio                |  13% [ 3,  26]    26% [13,  42]    10% [ 0,  22]   0.09 [-0.03, 0.20]
+HCAPO response: own outcome, high ratio                     |   3% [ 0,  10]    19% [ 6,  33]     3% [ 0,  11]   -0.10 [-0.21, 0.03]
+policy confidence (response): low log-prob                  |  13% [ 3,  26]    26% [13,  42]    10% [ 0,  22]   0.10 [-0.02, 0.21]
+replay M=4, all candidates                                  |  84% [70,  97]    84% [70,  97]    49% [32,  67]   0.74 [0.68, 0.80]
+replay adaptive (1 + 3 to confirm)                          |  76% [60,  90]    82% [68,  94]    51% [34,  68]   0.65 [0.58, 0.73]
+replay M=1                                                  |  64% [47,  80]    67% [51,  83]    44% [27,  61]   0.51 [0.41, 0.60]
+Math-Shepherd-style HE, N=4                                 |  36% [20,  53]    39% [23,  58]    14% [ 3,  27]   0.38 [0.20, 0.56]
+Math-Shepherd-style SE<0.5, N=4                             |  39% [23,  58]    39% [23,  58]    10% [ 0,  22]   0.38 [0.20, 0.56]
+Math-Shepherd-style SE<0.25, N=4                            |  36% [20,  53]    39% [23,  58]    14% [ 3,  27]   0.38 [0.20, 0.56]
+Math-Shepherd-style HE, N=20                                |  30% [15,  47]    62% [44,  78]    34% [18,  52]   0.26 [0.05, 0.47]
+Math-Shepherd-style SE<0.5, N=20                            |  36% [20,  54]    36% [20,  54]     7% [ 0,  17]   0.26 [0.05, 0.47]
+Math-Shepherd-style SE<0.25, N=20                           |  39% [23,  57]    46% [28,  65]    17% [ 5,  32]   0.26 [0.05, 0.47]
+
+cost units: calls = continuation LLM calls (generation, ~200 output tokens each); fwd = scoring forward passes per variant (no generation).
+
+====================================================================================================
+2. BUDGET CURVE (expected over 200 random subsets of the N completions; same GT and weighting)
+====================================================================================================
+method                                                      calls | first flip             any flip               top regret             spearman (undefined = 0)
+Math-Shepherd-style HE, N=1                                    48 | 8.8/32  27% [ 15,  41] 9.6/32  30% [ 17,  46] 2.8/32  10% [  2,  20] 0.15
+Math-Shepherd-style HE, N=2                                    95 | 11.0/32  33% [ 20,  48] 12.4/32  38% [ 23,  55] 3.7/32  13% [  4,  23] 0.17
+Math-Shepherd-style HE, N=4                                   190 | 12.4/32  37% [ 25,  51] 15.1/32  46% [ 31,  63] 5.6/32  19% [  9,  31] 0.18
+Math-Shepherd-style HE, N=8                                   381 | 13.2/32  40% [ 26,  54] 17.5/32  54% [ 38,  70] 7.5/32  25% [ 13,  40] 0.19
+Math-Shepherd-style HE, N=16                                  762 | 11.0/32  33% [ 19,  49] 19.2/32  59% [ 43,  75] 9.3/32  32% [ 17,  48] 0.17
+Math-Shepherd-style HE, N=20                                  952 | 10/32  30% [ 15,  47]  20/32  62% [ 44,  78]  10/32  34% [ 18,  52]  0.16
+Math-Shepherd-style SE<0.5, N=1                                48 | 8.8/32  27% [ 15,  41] 9.6/32  30% [ 17,  46] 2.8/32  10% [  2,  20] 0.15
+Math-Shepherd-style SE<0.5, N=2                                95 | 11.0/32  33% [ 20,  48] 12.4/32  38% [ 23,  55] 3.7/32  13% [  4,  23] 0.17
+Math-Shepherd-style SE<0.5, N=4                               190 | 10.9/32  33% [ 20,  49] 11.8/32  36% [ 21,  53] 3.2/32  11% [  3,  21] 0.18
+Math-Shepherd-style SE<0.5, N=8                               381 | 11.0/32  33% [ 18,  50] 11.6/32  35% [ 20,  53] 2.6/32   9% [  1,  19] 0.19
+Math-Shepherd-style SE<0.5, N=16                              762 | 11.8/32  35% [ 20,  54] 11.9/32  36% [ 20,  54] 2.1/32   7% [  0,  17] 0.17
+Math-Shepherd-style SE<0.5, N=20                              952 | 12/32  36% [ 20,  54]  12/32  36% [ 20,  54]  2/32   7% [  0,  17]   0.16
+Math-Shepherd-style SE<0.25, N=1                               48 | 8.8/32  27% [ 15,  41] 9.6/32  30% [ 17,  46] 2.8/32  10% [  2,  20] 0.15
+Math-Shepherd-style SE<0.25, N=2                               95 | 11.0/32  33% [ 20,  48] 12.4/32  38% [ 23,  55] 3.7/32  13% [  4,  23] 0.17
+Math-Shepherd-style SE<0.25, N=4                              190 | 12.4/32  37% [ 25,  51] 15.1/32  46% [ 31,  63] 5.6/32  19% [  9,  31] 0.18
+Math-Shepherd-style SE<0.25, N=8                              381 | 13.0/32  39% [ 25,  55] 14.9/32  45% [ 29,  63] 5.2/32  18% [  7,  31] 0.19
+Math-Shepherd-style SE<0.25, N=16                             762 | 12.9/32  39% [ 23,  56] 14.8/32  45% [ 28,  64] 4.8/32  16% [  4,  31] 0.17
+Math-Shepherd-style SE<0.25, N=20                             952 | 13/32  39% [ 23,  57]  15/32  46% [ 28,  65]  5/32  17% [  5,  32]   0.16
+replay M=1, 1 alternative/state                                99 | 9.3/32  29% [ 21,  40] 12.3/32  39% [ 28,  52] 5/32  16% [ 11,  21]   0.18
+replay M=1, 2 alternatives/state                              150 | 12.4/32  39% [ 29,  50] 14.6/32  46% [ 34,  59] 6.4/32  20% [ 13,  27] 0.28
+replay M=1, 3 alternatives/state                              201 | 14.4/32  45% [ 34,  57] 15.9/32  50% [ 38,  63] 7.5/32  24% [ 15,  33] 0.33
+replay M=1, 5 alternatives/state                              286 | 17.4/32  55% [ 43,  67] 18.4/32  58% [ 45,  70] 9.9/32  32% [ 20,  44] 0.42
+replay M=1, 7 alternatives/state                              358 | 19.5/32  62% [ 48,  74] 20.1/32  64% [ 50,  76] 11.3/32  36% [ 22,  49] 0.48
+replay M=1, 9 alternatives/state                              429 | 20.9/32  66% [ 52,  78] 21.2/32  67% [ 53,  80] 12.3/32  39% [ 25,  54] 0.51
+replay M=1, all candidates                                    499 | 22.1/32  70% [ 55,  83] 22.4/32  71% [ 55,  84] 13.3/32  43% [ 27,  59] 0.54
+replay adaptive (1 + 3 to confirm)                            670 | 26.5/32  82% [ 69,  94] 27.1/32  84% [ 71,  96] 14.6/32  47% [ 31,  63] 0.66
+replay M=2, all candidates                                    998 | 25.2/32  79% [ 67,  90] 26.2/32  82% [ 69,  93] 16.4/32  51% [ 35,  67] 0.64
+replay M=3, all candidates                                   1497 | 26.4/32  82% [ 70,  93] 28.4/32  89% [ 77,  97] 17.7/32  55% [ 39,  71] 0.69
+replay M=4, all candidates                                   1996 | 27/32  84% [ 70,  97]  27/32  84% [ 70,  97]  16/32  49% [ 32,  67]  0.72
+
+====================================================================================================
+3. ALWAYS-FAIL vs MIXED TASKS (earliest flip, weighted) and PAIRED DIFFERENCES with replay at <= the same cost
+====================================================================================================
+method                                                      calls | all                        fail                       mixed                   
+Math-Shepherd-style HE, N=4                                   190 |  37% [ 25,  51] (n=32)      13% [  2,  27] (n=14)      57% [ 39,  75] (n=18)  
+Math-Shepherd-style HE, N=20                                  952 |  30% [ 15,  47] (n=32)       7% [  0,  25] (n=14)      48% [ 25,  72] (n=18)  
+Math-Shepherd-style SE<0.5, N=4                               190 |  33% [ 20,  49] (n=32)      13% [  1,  32] (n=14)      49% [ 30,  69] (n=18)  
+Math-Shepherd-style SE<0.5, N=20                              952 |  36% [ 20,  54] (n=32)      14% [  0,  36] (n=14)      54% [ 30,  76] (n=18)  
+Math-Shepherd-style SE<0.25, N=4                              190 |  37% [ 25,  51] (n=32)      13% [  2,  27] (n=14)      57% [ 39,  75] (n=18)  
+Math-Shepherd-style SE<0.25, N=20                             952 |  39% [ 23,  57] (n=32)       7% [  0,  25] (n=14)      65% [ 41,  87] (n=18)  
+replay M=1, all candidates                                    499 |  70% [ 55,  83] (n=32)      88% [ 70, 100] (n=14)      55% [ 35,  74] (n=18)  
+replay adaptive (1 + 3 to confirm)                            670 |  82% [ 69,  94] (n=32)      93% [ 77, 100] (n=14)      74% [ 53,  91] (n=18)  
+replay M=4, all candidates                                   1996 |  84% [ 70,  97] (n=32)      93% [ 75, 100] (n=14)      77% [ 55,  94] (n=18)  
+
+[replay M=1, 2 alternatives/state (150 calls)] - [MS HE, N=4 (190 calls)]: earliest flip all   +2 pts [ -12,  +14];  fail  +25 pts [ +14,  +37];  mixed  -17 pts [ -35,   +2]
+[replay adaptive (1 + 3 to confirm) (670 calls)] - [MS HE, N=20 (952 calls)]: earliest flip all  +53 pts [ +33,  +71];  fail  +86 pts [ +65, +100];  mixed  +26 pts [  -1,  +52]
+[replay M=1, 2 alternatives/state (150 calls)] - [MS SE<0.5, N=4 (190 calls)]: earliest flip all   +6 pts [  -4,  +16];  fail  +25 pts [ +15,  +34];  mixed   -9 pts [ -24,   +6]
+[replay adaptive (1 + 3 to confirm) (670 calls)] - [MS SE<0.5, N=20 (952 calls)]: earliest flip all  +47 pts [ +28,  +65];  fail  +79 pts [ +55, +100];  mixed  +20 pts [  +1,  +42]
+[replay M=1, 2 alternatives/state (150 calls)] - [MS SE<0.25, N=4 (190 calls)]: earliest flip all   +2 pts [ -12,  +14];  fail  +25 pts [ +14,  +37];  mixed  -17 pts [ -35,   +2]
+[replay adaptive (1 + 3 to confirm) (670 calls)] - [MS SE<0.25, N=20 (952 calls)]: earliest flip all  +43 pts [ +23,  +62];  fail  +86 pts [ +65, +100];  mixed   +8 pts [ -13,  +29]

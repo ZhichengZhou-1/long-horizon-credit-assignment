@@ -13,7 +13,7 @@ mkdir -p "$QUEUE/logs"
 COMMON=(-J "${JOB_NAME:-gtw-$(basename "$QUEUE")}" --gres=gpu:$GPU:1 -c 4 --mem=30G -o "$QUEUE/logs/worker-%j.out"
         --export=ALL,QUEUE=$QUEUE,CREDIT_ROOT=$CREDIT_ROOT,REPO=$REPO)
 for _ in $(seq 1 "$TRON"); do
-    sbatch --parsable -A nexus -p tron --qos=default -t 1-00:00:00 "${COMMON[@]}" "$REPO/cluster/nexus/worker.sbatch"
+    sbatch --parsable -A nexus -p tron --qos=default -t "${TRON_TIME:-1-00:00:00}" "${COMMON[@]}" "$REPO/cluster/nexus/worker.sbatch"
 done
 for _ in $(seq 1 "$SCAV"); do
     sbatch --parsable -A scavenger -p scavenger --qos=scavenger -t "$STIME" "${COMMON[@]}" "$REPO/cluster/nexus/worker.sbatch"

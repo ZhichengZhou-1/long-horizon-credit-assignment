@@ -1,0 +1,110 @@
+Phase 2 comparison on 40 failed trajectories of solvable goals
+stratified sample (flip / no flip under reeval16): flip 30 of 279, noflip 10 of 44
+GT_all (reeval_all.py: every candidate, fresh seed 2, M=16): 33 trajectories with a flip step (96 flip steps in all), 31 with top regret >= 0.25
+
+method (blames one step per trajectory)           cost/traj | first flip   any flip     top regret   spearman  
+uniform (chance level)                                    0 | 4.7/33       12.5/33      4.0/31       -         
+last step                                                 0 | 3/33         13/33        2/31         -0.14 (n=40)
+first product click                                       0 | 4/33         21/33        12/31        -         
+HCAPO action: success hindsight, low ratio            9 fwd | 3/33         9/33         0/31         -0.13 (n=40)
+HCAPO action: own outcome, high ratio                 9 fwd | 11/33        19/33        7/31         0.15 (n=40)
+policy confidence (action): low log-prob              9 fwd | 3/33         10/33        0/31         -0.15 (n=40)
+HCAPO response: success hindsight, low ratio          9 fwd | 3/33         13/33        4/31         -0.04 (n=40)
+HCAPO response: own outcome, high ratio               9 fwd | 8/33         15/33        8/31         0.03 (n=40)
+policy confidence (response): low log-prob            9 fwd | 3/33         14/33        5/31         -0.05 (n=40)
+replay M=4, all candidates                       1924 calls | 24/33        29/33        17/31        0.62 (n=39)
+replay adaptive (1 + 3 to confirm)                671 calls | 20/33        29/33        15/31        0.52 (n=39)
+replay M=1                                        481 calls | 17/33        22/33        14/31        0.41 (n=37)
+always step 1                                             0 | 19/33        19/33        11/31        -         
+always step 2                                             0 | 4/33         21/33        12/31        -         
+always step 3                                             0 | 1/33         7/33         0/31         -         
+position prior, leave-one-out                             0 | 19/33        19/33        11/31        -         
+position prior by task kind, LOO                          0 | 19/33        19/33        11/31        -         
+best fixed position (oracle)                              0 | 19/33        19/33        11/31        -         
+best position per task kind (oracle)                      0 | 19/33        19/33        11/31        -         
+
+weighted to all 323 failed runs by stratum, with 95% bootstrap intervals (runs resampled within each stratum; spearman = weighted mean of the per-trajectory correlations)
+method                                                      | first flip       any flip         top regret       spearman
+uniform (chance level)                                      |  14% [12,  16]    39% [30,  48]    13% [11,  15]   -
+last step                                                   |   8% [ 0,  18]    39% [23,  56]     7% [ 0,  19]   -0.16 [-0.38, 0.07]
+first product click                                         |  13% [ 3,  26]    66% [49,  82]    32% [17,  50]   -
+HCAPO action: success hindsight, low ratio                  |  10% [ 0,  21]    27% [13,  44]     0% [ 0,   0]   -0.15 [-0.30, 0.02]
+HCAPO action: own outcome, high ratio                       |  32% [17,  48]    58% [40,  75]    24% [10,  40]   0.18 [0.02, 0.32]
+policy confidence (action): low log-prob                    |   8% [ 0,  18]    29% [14,  46]     0% [ 0,   0]   -0.18 [-0.32, -0.02]
+HCAPO response: success hindsight, low ratio                |   8% [ 0,  18]    40% [24,  57]    13% [ 2,  25]   -0.04 [-0.15, 0.08]
+HCAPO response: own outcome, high ratio                     |  26% [12,  41]    47% [30,  64]    27% [12,  45]   0.03 [-0.10, 0.15]
+policy confidence (response): low log-prob                  |   8% [ 0,  18]    44% [27,  61]    16% [ 4,  32]   -0.05 [-0.18, 0.08]
+replay M=4, all candidates                                  |  73% [57,  87]    87% [74,  97]    53% [34,  71]   0.62 [0.54, 0.71]
+replay adaptive (1 + 3 to confirm)                          |  61% [44,  77]    89% [77,  98]    49% [31,  67]   0.54 [0.45, 0.64]
+replay M=1                                                  |  53% [36,  70]    70% [53,  85]    47% [29,  66]   0.43 [0.32, 0.53]
+always step 1                                               |  58% [40,  75]    58% [40,  75]    38% [21,  56]   -
+always step 2                                               |  13% [ 3,  26]    66% [49,  82]    32% [17,  50]   -
+always step 3                                               |   3% [ 0,  10]    23% [ 9,  38]     0% [ 0,   0]   -
+position prior, leave-one-out                               |  58% [40,  75]    58% [40,  75]    38% [21,  56]   -
+position prior by task kind, LOO                            |  58% [40,  75]    58% [40,  75]    38% [21,  56]   -
+best fixed position (oracle)                                |  58% [40,  75]    58% [40,  75]    38% [21,  56]   -
+best position per task kind (oracle)                        |  58% [40,  75]    58% [40,  75]    38% [21,  56]   -
+
+cost units: calls = continuation LLM calls (generation, ~200 output tokens each); fwd = scoring forward passes per variant (no generation).
+
+====================================================================================================
+WHERE THE DECISIVE STEPS ARE (1-based; weighted to all 323 failed runs by stratum)
+====================================================================================================
+earliest flip step, 33 runs with a flip:    step 1: 58%, step 2: 13%, step 5: 8%, step 4: 5%, step 12: 3%
+    (runs in the sample: step 1: 19, step 2: 4, step 3: 1, step 4: 2, step 5: 3, step 9: 1, step 10: 1, step 12: 1, step 13: 1)
+replay M=4 blames, all 40 failed runs:     step 1: 43%, step 2: 26%, step 5: 11%, step 4: 7%, step 11: 6%
+replay adaptive blames, all 40 failed runs:   step 1: 40%, step 2: 26%, step 5: 8%, step 6: 7%, step 8: 6%
+agent action at step 1 (runs in the sample): {'search': 40}
+agent action at step 2 (runs in the sample): {'product click': 40}
+position prior, leave-one-out chose: fail runs step 1: 12, mixed runs step 1: 28
+position prior by task kind, LOO chose: fail runs step 1: 12, mixed runs step 1: 28
+oracle positions: all step 1, fail step 1, mixed step 1
+
+====================================================================================================
+EARLIEST FLIP by task kind (weighted to all 323 failed runs by stratum, 95% bootstrap)
+====================================================================================================
+                                         all (with flip 33)         fail (with flip 7)         mixed (with flip 26)    
+uniform (chance level)                    14% [ 12,  16]             14% [ 12,  16]             14% [ 12,  17]         
+first product click                       13% [  3,  26]             43% [  0,  80]              4% [  0,  14]         
+always step 1                             58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+always step 2                             13% [  3,  26]             43% [  0,  80]              4% [  0,  14]         
+always step 3                              3% [  0,  10]              0% [  0,   0]              4% [  0,  13]         
+position prior, leave-one-out             58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+position prior by task kind, LOO          58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+best fixed position (oracle)              58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+best position per task kind (oracle)      58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+replay M=4, all candidates                73% [ 57,  87]             86% [ 50, 100]             69% [ 50,  87]         
+replay adaptive (1 + 3 to confirm)        61% [ 44,  77]             86% [ 50, 100]             54% [ 35,  74]         
+replay M=1                                53% [ 36,  70]             86% [ 50, 100]             44% [ 25,  64]         
+
+====================================================================================================
+ANY FLIP by task kind (weighted to all 323 failed runs by stratum, 95% bootstrap)
+====================================================================================================
+                                         all (with flip 33)         fail (with flip 7)         mixed (with flip 26)    
+first product click                       66% [ 49,  82]            100% [100, 100]             56% [ 35,  76]         
+always step 1                             58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+always step 2                             66% [ 49,  82]            100% [100, 100]             56% [ 35,  76]         
+always step 3                             23% [  9,  38]             14% [  0,  50]             25% [  8,  43]         
+position prior, leave-one-out             58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+position prior by task kind, LOO          58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+best fixed position (oracle)              58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+best position per task kind (oracle)      58% [ 40,  75]             57% [ 20, 100]             58% [ 38,  77]         
+replay M=4, all candidates                87% [ 74,  97]            100% [100, 100]             83% [ 67,  96]         
+replay adaptive (1 + 3 to confirm)        89% [ 77,  98]            100% [100, 100]             85% [ 71,  98]         
+replay M=1                                70% [ 53,  85]            100% [100, 100]             61% [ 41,  79]         
+
+====================================================================================================
+PAIRED: replay minus fixed position, earliest flip (points, 95% bootstrap)
+====================================================================================================
+[replay M=4, all candidates] - [always step 1]: all +14 [-4, +34]   fail +29 [-29, +80]   mixed +10 [-9, +31]
+[replay M=4, all candidates] - [always step 2]: all +60 [+43, +77]   fail +43 [+0, +83]   mixed +65 [+45, +83]
+[replay M=4, all candidates] - [position prior, leave-one-out]: all +14 [-4, +34]   fail +29 [-29, +80]   mixed +10 [-9, +31]
+[replay M=4, all candidates] - [position prior by task kind, LOO]: all +14 [-4, +34]   fail +29 [-29, +80]   mixed +10 [-9, +31]
+[replay M=4, all candidates] - [best fixed position (oracle)]: all +14 [-4, +34]   fail +29 [-29, +80]   mixed +10 [-9, +31]
+[replay M=4, all candidates] - [best position per task kind (oracle)]: all +14 [-4, +34]   fail +29 [-29, +80]   mixed +10 [-9, +31]
+[replay adaptive (1 + 3 to confirm)] - [always step 1]: all +3 [-15, +23]   fail +29 [-29, +80]   mixed -4 [-24, +16]
+[replay adaptive (1 + 3 to confirm)] - [always step 2]: all +48 [+30, +68]   fail +43 [+0, +83]   mixed +50 [+27, +72]
+[replay adaptive (1 + 3 to confirm)] - [position prior, leave-one-out]: all +3 [-15, +23]   fail +29 [-29, +80]   mixed -4 [-24, +16]
+[replay adaptive (1 + 3 to confirm)] - [position prior by task kind, LOO]: all +3 [-15, +23]   fail +29 [-29, +80]   mixed -4 [-24, +16]
+[replay adaptive (1 + 3 to confirm)] - [best fixed position (oracle)]: all +3 [-15, +23]   fail +29 [-29, +80]   mixed -4 [-24, +16]
+[replay adaptive (1 + 3 to confirm)] - [best position per task kind (oracle)]: all +3 [-15, +23]   fail +29 [-29, +80]   mixed -4 [-24, +16]

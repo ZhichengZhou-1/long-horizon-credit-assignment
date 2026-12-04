@@ -141,7 +141,11 @@ a good alternative fails its first try.
 **Caveats.** One environment, one policy. The re-estimate only reruns alternatives the first replay
 pass picked, which favours replay somewhat. HCAPO and RUDDER are reimplementations, and both papers
 evaluate end-to-end training gains, not whether the blamed step is the right one. WebShop failures
-are dominated by product choice, which is why the "first product click" rule is strong. Replay costs
+are dominated by product choice, which is why the "first product click" rule is strong. A pure
+position prior is the same baseline in another form (`results/*/fixed_position_baseline.txt`): the best
+single step position, picked on the answers themselves, hits 45% of earliest flips for GiGPO-7B (step 2)
+and 58% for the second policy, our GRPO-1.5B (step 1, the search), against 84% and 73% for replay M=4
+under GT_all; on GRPO-1.5B that gap is not significant (+14 points [-4, +34]). Replay costs
 far more compute than hindsight scoring; whether it pays off in training at equal compute is the
 next question.
 

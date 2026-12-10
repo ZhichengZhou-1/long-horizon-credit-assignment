@@ -1,0 +1,6 @@
+{
+ "base": "/fs/nexus-scratch/weics/credit/models/qwen2.5-7b-instruct",
+ "tuned": "/fs/nexus-scratch/weics/credit/alfworld-A/model",
+ "alpha": 0.3,
+ "tensors": 339
+}

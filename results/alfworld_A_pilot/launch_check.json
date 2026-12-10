@@ -1,0 +1,91 @@
+{
+  "observed_at": "2026-12-04T18:05:23-05:00",
+  "pilot_job": 8726722,
+  "position_job": 8726733,
+  "partition": "tron",
+  "node": "tron60",
+  "gpu": "RTX A5000 24GB",
+  "model_shards_sha256_verified": 4,
+  "verl_agent_commit": "20bd331bdbc9026a5668e11362178e10ab7400c8",
+  "alfworld": "0.4.2",
+  "textworld": "1.8.0",
+  "vllm": "0.8.5.post1",
+  "python_hash_seed": 0,
+  "cpu_replay": {
+    "expert": {
+      "episodes": 12,
+      "steps": 230,
+      "wins": 10
+    },
+    "random": {
+      "episodes": 12,
+      "steps": 600,
+      "wins": 0
+    },
+    "mismatches": 0
+  },
+  "policy_replay_on_login_cpu": {
+    "episodes": 12,
+    "steps": 265,
+    "failures": 4,
+    "mismatches": 0,
+    "keys": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  "pilot_snapshot": {
+    "complete_episodes": 89,
+    "wins": 85,
+    "failures": 4,
+    "steps": 869,
+    "games_with_all_4": 22
+  },
+  "output_directory": "/fs/nexus-scratch/weics/credit/alfworld-A/results"
+}

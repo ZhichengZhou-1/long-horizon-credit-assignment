@@ -1,0 +1,183 @@
+{
+ "key": "025-1",
+ "stratum": "mixed",
+ "steps": 30,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.625,
+   0.6875,
+   0.875,
+   0.5625,
+   0.9375,
+   0.5625,
+   0.6875,
+   0.6875,
+   0.9375,
+   0.8125,
+   0.875,
+   0.9375,
+   0.9375,
+   0.5,
+   0.6875,
+   0.25,
+   0.1875,
+   0.3125,
+   0.125,
+   0.375,
+   0.25,
+   0.125,
+   0.3125,
+   0.1875,
+   0.375,
+   0.9375,
+   0.3125,
+   0.375,
+   0.125,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   15,
+   16,
+   18,
+   20,
+   28,
+   29,
+   30
+  ],
+  "scanned": [
+   {
+    "step": 15,
+    "candidates": 8,
+    "confirmed": 5,
+    "rescuing": [
+     {
+      "id": "c7e9fc1539c",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "It seems we are still unable to find your user ID using the name and zip code. Given the urgency, let's manually search for your recent orders based on the details you provided.\n\nSince we can't find your user ID, we will need to manually search for the order by checking recent orders one by one. Please provide any additional details you can recall, such as the date range of the order or specific items.\n\nFor now, let's assume the order was placed within the last two weeks and included a pet bed, toys, and treats. We will search for orders matching these criteria.\n\nCould you provide the approximate date range of the order or any specific items you ordered? This will help me narrow down the search.\n\nIf you have any other details, please share them."
+      },
+      "wins": 9
+     },
+     {
+      "id": "cce3640141f",
+      "source": "policy",
+      "name": "get_recent_orders",
+      "kwargs": {},
+      "wins": 8
+     },
+     {
+      "id": "c40e0be9e2b",
+      "source": "policy",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W123456789"
+      },
+      "wins": 10
+     },
+     {
+      "id": "c7f7d4484cc",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "It seems we are still unable to find your user ID using the name and zip code. Given the urgency, let's manually search for your recent orders based on the information you provided.\n\nSince we can't find your user ID, we will try to find the correct order by checking recent orders manually. Please provide the approximate date range of the order if you remember it, and any other specific details that might help.\n\nFor now, let's assume the order was placed within the last two weeks and included a pet bed, toys, and treats. We will search for orders matching these criteria.\n\nCould you provide the approximate date range of the order or any other specific details? This will help us narrow down the search.\n\nIf you have any additional information, please share it."
+      },
+      "wins": 9
+     },
+     {
+      "id": "c56195a9c12",
+      "source": "policy",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W0000001"
+      },
+      "wins": 11
+     }
+    ]
+   }
+  ],
+  "flip": 15
+ },
+ "replay": {
+  "v": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   0.0
+  ],
+  "candidates": [
+   15,
+   21,
+   22,
+   30
+  ],
+  "scanned": [
+   {
+    "step": 15,
+    "candidates": 8,
+    "screen_wins": 2,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 21,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 22,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 30,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 15
+ },
+ "calls_by_phase": {
+  "mv": 1206,
+  "gtv": 4940,
+  "gta": 1061,
+  "ma": 167,
+  "proposals": 32
+ }
+}

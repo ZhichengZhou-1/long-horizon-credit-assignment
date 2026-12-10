@@ -1,0 +1,204 @@
+{
+ "key": "109-1",
+ "stratum": "mixed",
+ "steps": 21,
+ "gt": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.125,
+   0.0,
+   0.0625,
+   0.3125,
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 2,
+    "candidates": 4,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 4,
+    "candidates": 5,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 5,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 5,
+    "confirmed": 1,
+    "rescuing": [
+     {
+      "id": "c6c638424da",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W1679211"
+      },
+      "wins": 12
+     }
+    ]
+   }
+  ],
+  "flip": 6
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 4,
+    "candidates": 5,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 5,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 1
+ },
+ "calls_by_phase": {
+  "mv": 756,
+  "gtv": 3010,
+  "gta": 904,
+  "ma": 201,
+  "proposals": 48
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "key": "044-0",
+ "stratum": "mixed",
+ "steps": 24,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.6875,
+   0.875,
+   0.75,
+   0.75,
+   0.375,
+   0.5,
+   0.5,
+   0.125,
+   0.0625,
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "scanned": [
+   {
+    "step": 7,
+    "candidates": 7,
+    "confirmed": 5,
+    "rescuing": [
+     {
+      "id": "ca605a0da42",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Your order `#W4316152` does not include any Desk Lamp items. Since the Desk Lamp is not part of your current order, we will need to place a new order for the cheapest available Desk Lamp.\n\nTo do this, I will need to collect the necessary details for the Desk Lamp item. Let's proceed with placing the new order for the Desk Lamp with the item ID `5320792178`.\n\nBefore we proceed, please confirm if you would like to proceed with this action. If so, I will need your payment method ID to process the transaction. You can use your gift card balance for this purchase since it is sufficient.\n\nDo you confirm we should proceed with placing the new order for the Desk Lamp?"
+      },
+      "wins": 15
+     },
+     {
+      "id": "c3c673cad99",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W3470184"
+      },
+      "wins": 11
+     },
+     {
+      "id": "c847ea30060",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W9300146"
+      },
+      "wins": 14
+     },
+     {
+      "id": "c9f03453e4a",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W9311069"
+      },
+      "wins": 11
+     }
+    ]
+   }
+  ],
+  "flip": 7
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "scanned": [
+   {
+    "step": 7,
+    "candidates": 7,
+    "screen_wins": 3,
+    "accepted": {
+     "id": "c847ea30060",
+     "source": "lookup",
+     "name": "get_order_details"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 7,
+  "blame": 7
+ },
+ "calls_by_phase": {
+  "mv": 920,
+  "gtv": 4112,
+  "gta": 736,
+  "ma": 140,
+  "mc": 85,
+  "proposals": 8
+ }
+}

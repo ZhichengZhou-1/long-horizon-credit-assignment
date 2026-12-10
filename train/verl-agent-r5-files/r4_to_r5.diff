@@ -1,0 +1,378 @@
+--- verl-agent-r4-files/webshop_replay.py	2026-11-27 10:26:08
++++ verl-agent-r5-files/webshop_replay.py	2026-11-28 22:18:59
+@@ -45,6 +45,33 @@
+                     an enumerated product that lost its one branch keeps it (in the first replay4 check a
+                     third of all branches were top-ups of such products, all of them lost)
+ 
++replay5 option (replay4 kept only the first step of each branch: ~140 of ~4000 generated steps per batch, while
++26-32% of the branches that started with a good action still lost later, on options / buy):
++    tree            subtree credit: the later steps of every branch become rows too (after its first action a
++                    branch is all policy samples), judged against the branches that took the same first action
++                    from the same state:   later rows of branch b:  advantage = tree_w * (won_b - Q(a_b)) * scale
++                    With the first-step rows ((Q(a) - V(s)) * scale) this splits a branch's outcome into its first
++                    decision and everything after it. Only (state, first action) groups with >= 2 branches and both
++                    outcomes give rows; with drop_invalid, later steps with an invalid action are left out. Needs
++                    norm=mean (scale is the same factor as for the first-step rows: GRPO units with scale=batch,
++                    the base estimator's reward units with a number, e.g. 10 on GiGPO mean_norm).
++    mix_rows        spread the added rows evenly among the rollout rows instead of appending them. verl splits the
++                    batch into PPO mini-batches in order and _balance_batch keeps that order per rank, so appended
++                    rows formed whole mini-batches of replay rows at the end of every update (where tree_w could not
++                    set their weight relative to GRPO, and grad clipping treated them as a batch of their own). The
++                    rollout rows keep their order, and so do the rows of each branch (GiGPO's discounted returns
++                    read a trajectory's rows in batch order)
++    pick=per_task   choose the failed trajectories round-robin over tasks (one per task, then a second, ...) instead
++                    of uniformly: branches of a task can only run on the env workers of its seed (group_n of them),
++                    so three trajectories of one task made that task's queue set the replay's wall time
++    forced_action_only  forced rows (forced_rows) get their advantage only on the <action> tokens: their <think>
++                    is a policy sample's reasoning for another action, which must not be reinforced
++    match_updates=N the PPO update takes ceil(rollout rows / N) optimizer steps, the count GRPO gets from the same
++                    rollout at ppo_mini_batch_size N, however many rows replay adds: they enlarge the mini-batches
++                    instead of adding steps (apply() puts the count in meta_info['ppo_num_mini_batches'], read by
++                    the patched dp_actor.update_policy). The tree rows vary a lot (110-750 per step at step 150), so a
++                    fixed mini-batch size would make the step count, and so how far the policy moves, follow them
++
+ Usage in the trainer: `batch, metrics = replay.run(batch, ...)` right after the rollout,
+ `batch = replay.apply(batch)` right after compute_advantage.
+ """
+@@ -88,6 +115,42 @@
+     return np.zeros_like(v) if std < eps else (v - v.mean()) / (std + eps)
+ 
+ 
++def subtree_advantages(branches):
++    """branches: [(first action, won)] of the branches played from one state. For each branch, won - Q(its
++    first action), Q = success rate of the branches with that first action; None where that group has fewer
++    than 2 branches or only one outcome (no information about the steps after the first action)."""
++    groups = defaultdict(list)
++    for k, (a, _) in enumerate(branches):
++        groups[a].append(k)
++    out = [None] * len(branches)
++    for ks in groups.values():
++        won = [float(branches[k][1]) for k in ks]
++        q = float(np.mean(won))
++        if len(ks) >= 2 and 0.0 < q < 1.0:
++            for k, w in zip(ks, won):
++                out[k] = w - q
++    return out
++
++
++def round_robin(groups, n, rng):
++    """Up to n items from the lists in `groups`: one from each list, then a second from each, ... Lists are
++    visited in random order and drawn from in random order."""
++    queues = [list(rng.permutation(len(g))) for g in groups]
++    order = list(rng.permutation(len(groups)))
++    out = []
++    while len(out) < n and any(queues):
++        for j in order:
++            if queues[j] and len(out) < n:
++                out.append(groups[j][queues[j].pop(0)])
++    return out
++
++
++def interleave_order(n_old, n_new):
++    """Batch order that spreads n_new appended rows evenly among n_old rows; both keep their own order."""
++    key = np.concatenate([(np.arange(n_old) + 0.5) / max(n_old, 1), (np.arange(n_new) + 0.5) / max(n_new, 1)])
++    return np.argsort(key, kind='stable')
++
++
+ class WebshopReplay:
+     def __init__(self, config, tokenizer, collector, envs):
+         self.cfg = config.algorithm.replay
+@@ -149,14 +212,16 @@
+ 
+     def _advance(self, slots, actor_rollout_wg, meta_info, stats):
+         """One step of every running slot. At its first step a slot either samples from the policy
+-        (its row at the replayed state is kept) or takes s['force']."""
++        (its row at the replayed state is kept) or takes s['force']. With tree, the rows of its later
++        steps are kept too, as (step, row, action, valid) in s['later']."""
+         sampled = [s for s in slots if not (s['fresh'] and s['force'] is not None)]
+         if sampled:
+             batch = self._generate(sampled, actor_rollout_wg, meta_info)
+             stats['llm_calls'] += len(sampled)
+             texts = self.tokenizer.batch_decode(batch.batch['responses'], skip_special_tokens=True)
+             actions, valids = self.projection_f(list(texts))
+-            rows = to_list_of_dict(batch) if any(s['fresh'] for s in sampled) else None
++            keep_later = bool(self.cfg.get('tree', False))
++            rows = to_list_of_dict(batch) if keep_later or any(s['fresh'] for s in sampled) else None
+             for k, s in enumerate(sampled):
+                 s['act'] = actions[k]
+                 if s['fresh']:
+@@ -164,6 +229,8 @@
+                         s['done'], s['bad'] = True, True  # restored prompt differs from the logged one
+                         self.mismatches.append((s['src_prompt'], rows[k]['prompts'].numpy()))
+                     s['row'], s['valid'], s['first_act'] = rows[k], valids[k], actions[k]
++                elif keep_later:
++                    s['later'].append((s['t'], rows[k], actions[k], valids[k]))
+         for s in slots:
+             if s['fresh'] and s['force'] is not None:
+                 s['act'] = s['first_act'] = s['force']
+@@ -195,7 +262,7 @@
+             for seed, q in queue.items():
+                 while q and free[seed]:
+                     s = q.popleft()
+-                    s.update(w=free[seed].pop(), done=False, bad=False, won=False, fresh=True)
++                    s.update(w=free[seed].pop(), done=False, bad=False, won=False, fresh=True, later=[])
+                     start.append(s)
+             self._restore(start)
+             running += start
+@@ -240,8 +307,14 @@
+         attn = row['attention_mask'].clone()
+         attn[P:] = 0
+         attn[P:P + len(ids)] = 1
++        # first response token that reaches into '<action>' (the kept reasoning is everything before it)
++        pre = len(new[:new.rfind('<action>')])
++        act_from = 0
++        while act_from < len(ids) and len(self.tokenizer.decode(ids[:act_from + 1], skip_special_tokens=True)) <= pre:
++            act_from += 1
+         out = dict(row)
+-        out.update(responses=resp, input_ids=torch.cat([row['prompts'], resp]), attention_mask=attn)
++        out.update(responses=resp, input_ids=torch.cat([row['prompts'], resp]), attention_mask=attn,
++                   action_from=act_from)
+         return out
+ 
+     # ---------------------------------------------------------------- public
+@@ -252,10 +325,13 @@
+         nt['replay_row'] = np.array([False] * n, dtype=object)
+         nt['replay_adv'] = np.array([0.0] * n, dtype=object)
+         nt['replay_op'] = np.array([''] * n, dtype=object)  # add | set | zero, read by apply()
++        nt['replay_tree'] = np.array([False] * n, dtype=object)  # later-step rows of branches (tree option)
++        nt['replay_from'] = np.array([0] * n, dtype=object)  # replay advantage only from this response token on
+         logged_sample = cfg.get('logged_sample', True)
+         n_enum = int(cfg.get('enum_products', 0))
+         norm = cfg.get('norm', 'std')
+         combine = cfg.get('combine', 'add')
++        tree_on, tree_w = bool(cfg.get('tree', False)), float(cfg.get('tree_w', 1.0))
+ 
+         trajs = defaultdict(dict)  # traj_uid -> {step: row}
+         for i in range(n):
+@@ -264,7 +340,13 @@
+         solved = {nt['uid'][rows[0]] for rows in trajs.values() if won(rows)}  # groups with a success
+         failed = [u for u, rows in trajs.items() if not won(rows)
+                   and (not cfg.get('mixed_only', False) or nt['uid'][rows[0]] in solved)]
+-        chosen = [failed[j] for j in self.rng.permutation(len(failed))[:cfg.n_traj]]
++        if cfg.get('pick', 'random') == 'per_task':  # round-robin over tasks (env worker pools are per task)
++            by_task = defaultdict(list)
++            for u in failed:
++                by_task[nt['uid'][trajs[u][0]]].append(u)
++            chosen = round_robin(list(by_task.values()), cfg.n_traj, self.rng)
++        else:
++            chosen = [failed[j] for j in self.rng.permutation(len(failed))[:cfg.n_traj]]
+ 
+         scale = cfg.get('scale', 1.0)
+         if scale == 'batch':  # Q differences in GRPO units: 1 / std of episode success over the batch
+@@ -289,6 +371,8 @@
+         stats['trajectories'], stats['states'] = len(chosen), len(states)
+         stats['failed_candidates'] = len(failed)
+         stats['scale'] = scale
++        if tree_on:  # logged every step, also when no branch group is informative
++            stats['tree_rows'] = stats['tree_branches'] = stats['tree_groups'] = 0
+ 
+         def branch_outcome(s):
+             return float(s['won']), last_product(r[1] for r in s.get('records', [])[s['state']['t']:])
+@@ -314,6 +398,7 @@
+         for st in states:
+             mine = [s for s in round1 if s['state'] is st]
+             st['slots'] = [s for s in mine if s['force'] is None]  # policy samples: these become rows
++            st['branches'] = list(mine)  # every branch played from the state (round 2 appended below)
+             st['ok'] = not any(s['bad'] for s in mine)
+             stats['restore_fail'] += not st['ok']
+             outcomes = defaultdict(list)  # action -> [(won, last product clicked)] of its branches
+@@ -338,7 +423,11 @@
+                 round2 += [slot(st, force=a) for _ in range(max(k, m - len(o)))]
+         self._branches(round2, actor_rollout_wg, meta_info, stats)
+         for s in round2:
++            if s['bad']:  # restore failed (the same prefix restored fine in round 1): no outcome, not a loss
++                stats['restore_fail_round2'] += 1
++                continue
+             s['state']['outcomes'][s['force']].append(branch_outcome(s))
++            s['state']['branches'].append(s)
+ 
+         self.calls += 1
+         dump = open(cfg.dump, 'a') if cfg.get('dump') else None  # one JSON line per replayed state, for analysis
+@@ -373,6 +462,11 @@
+                 zero.update(zeroed)
+             stats['flips_zeroing'] += bool(zeroed)
+             i = st['row']
++            # tree: won - Q(first action) for every branch whose (state, first action) group is informative
++            tree_adv = subtree_advantages([(s['first_act'], s['won']) for s in st['branches']]) if tree_on else []
++            tree_info = [dict(act=s['first_act'], won=bool(s['won']), adv=ta, later=len(s['later']),
++                              later_valid=int(sum(bool(v) for *_, v in s['later'])))
++                         for s, ta in zip(st['branches'], tree_adv) if ta is not None]
+             if dump is not None:
+                 dump.write(json.dumps(dict(
+                     call=self.calls, key=st['key'], goal_seed=int(nt['goal_seed'][i]), goal_idx=int(nt['goal_idx'][i]),
+@@ -383,17 +477,19 @@
+                     forced=st['forced'], adv_of=adv_of, flip=bool(flip), lost=bool(lost), zeroed=len(zeroed),
+                     cands=[dict(act=s['first_act'], won=bool(s['won']), adv=float(a), branch=[r[1] for r in s['records'][st['t']:]],
+                                 text=self.tokenizer.decode(s['row']['responses'], skip_special_tokens=True))
+-                           for s, a in zip(st['slots'], adv[1:])])) + '\n')
++                           for s, a in zip(st['slots'], adv[1:])], tree=tree_info)) + '\n')
+             nt['replay_key'][i], nt['replay_adv'][i] = st['key'], cfg.step_advantage_w * adv[0]
+             nt['replay_op'][i] = 'set' if combine == 'replace' else 'add'
+             state_uid = str(uuid.uuid4())
+ 
+-            def add_row(s_row, act, valid, won, a):
++            def add_row(s_row, act, valid, won, a, step_idx=None, uid=None, traj_uid=None, tree=False, adv_from=0):
+                 row = {k: s_row[k] for k in batch.batch.keys()}
+-                over = dict(uid=state_uid, traj_uid=str(uuid.uuid4()), step_idx=st['t'], env_action=act,
++                over = dict(uid=uid or state_uid, traj_uid=traj_uid or str(uuid.uuid4()),
++                            step_idx=st['t'] if step_idx is None else step_idx, env_action=act,
+                             is_action_valid=bool(valid), active_masks=True, rewards=0.0,
+                             episode_rewards=10.0 * won, anchor_obs=s_row.get('anchor_obs', nt['anchor_obs'][i]),
+-                            replay_key=st['key'], replay_row=True, replay_adv=cfg.step_advantage_w * a, replay_op='set')
++                            replay_key=st['key'], replay_row=True, replay_adv=cfg.step_advantage_w * a, replay_op='set',
++                            replay_tree=tree, replay_from=adv_from)
+                 for k in nt:  # same element types as the logged rows (np.bool_, not bool: the trainer calls .astype)
+                     x = nt[k][i]
+                     row[k] = (type(x)(over[k]) if isinstance(x, (np.generic, int, float)) else over[k]) if k in over else x
+@@ -418,8 +514,24 @@
+                     if r is None:
+                         stats['forced_too_long'] += 1
+                         continue
+-                    add_row(r, act, True, q[act] > 0, adv_of[act])
++                    add_row(r, act, True, q[act] > 0, adv_of[act],
++                            adv_from=r['action_from'] if cfg.get('forced_action_only', False) else 0)
+                     stats['forced_rows'] += 1
++            # tree: the later steps of each informative branch, one uid per (state, first action) group and one
++            # traj_uid per branch (only for the base estimator's bookkeeping: these rows are 'set')
++            group_uid = {}
++            for s, ta in zip(st['branches'], tree_adv):
++                if ta is None:
++                    continue
++                g, tu = group_uid.setdefault(s['first_act'], str(uuid.uuid4())), str(uuid.uuid4())
++                stats['tree_branches'] += 1
++                for t2, r, act, valid in s['later']:
++                    if cfg.get('drop_invalid', False) and not valid:
++                        stats['tree_dropped_invalid'] += 1
++                        continue
++                    add_row(r, act, valid, s['won'], tree_w * ta * scale, step_idx=t2, uid=g, traj_uid=tu, tree=True)
++                    stats['tree_rows'] += 1
++            stats['tree_groups'] += len(group_uid)
+         for j in zero:
+             if nt['replay_op'][j] == '' and bool(nt['is_action_valid'][j]):  # keep the invalid-action penalty
+                 nt['replay_op'][j] = 'zero'
+@@ -430,12 +542,15 @@
+ 
+         if new_rows:
+             batch = DataProto.concat([batch, DataProto.from_single_dict(collate_fn(new_rows), meta_info=batch.meta_info)])
++            if cfg.get('mix_rows', False):  # spread them over the PPO mini-batches (verl splits in batch order)
++                batch.reorder(torch.as_tensor(interleave_order(n, len(new_rows))))
+         return batch, {f'replay/{k}': float(v) for k, v in stats.items()}
+ 
+-    @staticmethod
+-    def apply(batch):
++    def apply(self, batch):
+         """Overwrite / add the replay step advantages after compute_advantage.
+-        op add: GRPO + replay; set: replay only; zero: GRPO with its penalty removed (max(adv, 0))."""
++        op add: GRPO + replay; set: replay only; zero: GRPO with its penalty removed (max(adv, 0)).
++        The replay advantage covers the response from token replay_from on (forced_action_only: the <action>).
++        match_updates: also sets meta_info['ppo_num_mini_batches'] for the actor update."""
+         nt = batch.non_tensor_batch
+         if 'replay_key' not in nt:
+             return batch
+@@ -448,6 +563,9 @@
+             ops = np.where(keyed, np.where(nt['replay_row'].astype(bool), 'set', 'add'), '')
+         for i in np.nonzero(ops != '')[0]:
+             v = float(nt['replay_adv'][i]) * mask[i]
++            f = int(nt['replay_from'][i]) if 'replay_from' in nt else 0
++            if f > 0:
++                v[:f] = 0.0
+             if ops[i] == 'set':
+                 adv[i] = v
+             elif ops[i] == 'add':
+@@ -460,6 +578,9 @@
+         m = mask.float()
+         added = nt['replay_row'].astype(bool)
+         orig = ~added
++        k = int(self.cfg.get('match_updates', 0) or 0)
++        if k > 0:
++            batch.meta_info['ppo_num_mini_batches'] = max(1, -(-int(orig.sum()) // k))
+         def S(a, rows):
+             r = torch.as_tensor(np.asarray(rows, dtype=bool))
+             return float((a[r].abs() * m[r]).sum()) if r.any() else 0.0
+@@ -467,12 +588,16 @@
+             r = torch.as_tensor(np.asarray(rows, dtype=bool))
+             return int(((a[r].abs() * m[r]).sum(-1) > 0).sum()) if r.any() else 0
+         is_set = orig & (ops == 'set'); is_add = orig & (ops == 'add'); is_zero = ops == 'zero'
++        tree = nt['replay_tree'].astype(bool) if 'replay_tree' in nt else np.zeros(len(adv), bool)
+         d = dict(rows=len(adv), orig_rows=int(orig.sum()), added_rows=int(added.sum()), tokens=float(m.sum()),
+                  tok_added=float(m[torch.as_tensor(added)].sum()),
++                 tree_rows=int(tree.sum()), tok_tree=float(m[torch.as_tensor(tree)].sum()), S_tree=S(adv, tree),
++                 S_tree_pos=S(adv.clamp(min=0.0), tree), S_tree_neg=S(adv.clamp(max=0.0), tree),
+                  S_after=S(adv, np.ones(len(adv), bool)), S_grpo_orig=S(before, orig), S_after_orig=S(adv, orig),
+                  S_added=S(adv, added), S_set_before=S(before, is_set), S_set_after=S(adv, is_set),
+                  S_add_after=S(adv, is_add), S_zero_before=S(before, is_zero), S_zero_after=S(adv, is_zero),
+                  change_orig=S(adv - before, orig), n_set=int(is_set.sum()), n_zero=int(is_zero.sum()),
+-                 nz_grpo_orig=nz(before, orig), nz_added=nz(adv, added), nz_set_after=nz(adv, is_set))
++                 nz_grpo_orig=nz(before, orig), nz_added=nz(adv, added), nz_set_after=nz(adv, is_set),
++                 n_updates=batch.meta_info.get('ppo_num_mini_batches', 0))
+         print('REPLAY_DIAG ' + json.dumps(d), flush=True)
+         return batch
+--- /private/tmp/claude-501/-Users-zhichengzhou-Desktop-848g-final/885502f8-bf4c-457e-b0e7-65202e2ee13b/scratchpad/ppo_trainer.r4.yaml	2026-11-28 15:14:52
++++ verl-agent-r5-files/ppo_trainer.yaml	2026-11-28 22:19:17
+@@ -274,6 +274,12 @@
+     mixed_only: False     # replay only failed trajectories whose group has a success
+     base: on_policy       # with norm=mean: V over on_policy samples | all actions tried (enumerated too)
+     enum_topup: True      # False: min_samples skips enumerated products that lost their one branch
++    tree: False           # replay5: later steps of every branch become rows, adv = tree_w * (won - Q(first action)) * scale
++    tree_w: 1.0           # weight of those rows relative to the first-step replay rows
++    mix_rows: False       # spread the added rows evenly among the rollout rows (verl's PPO mini-batches are cut in order)
++    pick: random          # random | per_task: failed trajectories round-robin over tasks (env workers are per task)
++    forced_action_only: False  # forced rows get their advantage only on the <action> tokens, not the copied <think>
++    match_updates: 0      # > 0: ceil(rollout rows / match_updates) optimizer steps (GRPO's count); added rows enlarge the mini-batches (patched dp_actor)
+     dump: ''          # if set, append one JSON line per replayed state to this file
+   filter_groups: # DAPO from https://arxiv.org/abs/2503.14476
+     enable: False
+--- verl-agent-ref/verl/workers/actor/dp_actor.py	2026-10-05 11:50:34
++++ verl-agent-r5-files/dp_actor.py	2026-11-28 22:18:35
+@@ -49,6 +49,16 @@
+ 
+ logger = logging.getLogger(__file__)
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
++
++
++def mini_batch_sizes(n, k, micro):
++    """Row counts of k mini-batches covering n rows: whole micro-batches, sizes within one micro-batch of each other
++    (fewer than k when there are fewer micro-batches; a remainder below one micro-batch goes to the last)."""
++    m = n // micro
++    k = max(1, min(int(k), m))
++    sizes = [(m // k + (j < m % k)) * micro for j in range(k)]
++    sizes[-1] += n - sum(sizes)
++    return sizes
+ 
+ 
+ class DataParallelPPOActor(BasePPOActor):
+@@ -328,6 +338,11 @@
+             select_keys.append("ref_log_prob")
+         batch = data.select(batch_keys=select_keys).batch
+         has_multi_modal_inputs = "multi_modal_inputs" in data.non_tensor_batch.keys()
++        # replay (algorithm.replay.match_updates): the trainer fixes the number of optimizer steps, so the rows replay
++        # adds enlarge the mini-batches instead of adding steps; each step averages over all of its micro-batches.
++        # Every rank holds the same number of rows, so all ranks take the same steps.
++        n_updates = data.meta_info.get("ppo_num_mini_batches")
++        assert not (n_updates and (has_multi_modal_inputs or self.config.use_dynamic_bsz)), "ppo_num_mini_batches: fixed micro-batch size only"
+ 
+         # Split to make minibatch iterator for updating the actor
+         # See PPO paper for details. https://arxiv.org/abs/1707.06347
+@@ -335,10 +350,12 @@
+             num_mini_batches = data.batch.batch_size[0] // self.config.ppo_mini_batch_size
+             non_tensor_select_keys = ["multi_modal_inputs"]
+             dataloader = data.select(select_keys, non_tensor_select_keys).chunk(num_mini_batches)
++        elif n_updates:
++            dataloader = batch.split(mini_batch_sizes(batch.batch_size[0], n_updates, self.config.ppo_micro_batch_size_per_gpu))
+         else:
+             dataloader = batch.split(self.config.ppo_mini_batch_size)
+ 
+-        metrics = {}
++        metrics = {"actor/num_mini_batches": len(dataloader)}
+         for epoch in range(self.config.ppo_epochs):
+             for batch_idx, data in enumerate(dataloader):
+                 # split batch into micro_batches
+@@ -352,6 +369,8 @@
+                     micro_batches, _ = rearrange_micro_batches(batch=mini_batch, max_token_len=max_token_len)
+                 else:
+                     self.gradient_accumulation = self.config.ppo_mini_batch_size // self.config.ppo_micro_batch_size_per_gpu
++                    if n_updates:  # this mini-batch's own micro-batch count, so the step is their mean
++                        self.gradient_accumulation = max(1, mini_batch.batch_size[0] // self.config.ppo_micro_batch_size_per_gpu)
+                     # split batch into micro_batches
+                     micro_batches = mini_batch.split(self.config.ppo_micro_batch_size_per_gpu)
+ 

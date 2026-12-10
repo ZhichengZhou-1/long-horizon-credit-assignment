@@ -1,0 +1,136 @@
+{
+ "key": "001-0",
+ "stratum": "mixed",
+ "steps": 11,
+ "gt": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 3,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 2,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 4,
+    "candidates": 1,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 5,
+    "candidates": 3,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 3,
+    "confirmed": 1,
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 3,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 2,
+    "screen_wins": 1,
+    "accepted": {
+     "id": "c2d7d73960b",
+     "source": "lookup",
+     "name": "get_order_details"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 2,
+  "blame": 2
+ },
+ "calls_by_phase": {
+  "mv": 400,
+  "gtv": 1327,
+  "gta": 1225,
+  "ma": 155,
+  "mc": 89,
+  "proposals": 48
+ }
+}

@@ -1,0 +1,22 @@
+====================================================================================================
+/fs/nexus-scratch/weics/credit/alfworld-W/gigpo/results/value_curve: policy langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld, 8 draws per state; pilot success 97.2% of 400
+====================================================================================================
+004-2 fail  50 steps, complete
+   wins/8 by state: 2 1 1 1 0 2 1 2 0 1 0 0 1 0 0 1 0 0 1 1 0 2 1 0 1 2 1 0 2 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.25 at step 29; smoothed drop 0.15 at step 29; earliest cliff None; persistent cliff None; point of no return 0; uncertain states 0/50
+   split halves: both find a cliff 0%, same earliest cliff 0%; persistent: both 0%, same 0%
+010-1 mixed 50 steps, complete
+   wins/8 by state: 2 3 2 1 1 5 2 3 3 1 2 2 3 2 2 0 2 2 1 4 3 1 1 1 2 2 2 1 1 1 2 1 2 1 1 0 1 3 1 1 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.38 at step 6; smoothed drop 0.15 at step 41; earliest cliff None; persistent cliff None; point of no return 38; uncertain states 8/50
+   split halves: both find a cliff 36%, same earliest cliff 0%; persistent: both 32%, same 0%
+053-3 mixed 50 steps, complete
+   wins/8 by state: 3 8 4 6 4 7 5 7 4 4 6 3 8 5 3 6 2 3 5 2 4 4 2 5 4 3 3 3 2 0 4 5 1 7 8 5 5 1 3 4 2 0 0 0 1 0 0 0 0 0
+   largest one-step drop 0.50 at step 37; smoothed drop 0.43 at step 38; earliest cliff 16; persistent cliff None; point of no return 40; uncertain states 24/50
+   split halves: both find a cliff 99%, same earliest cliff 0%; persistent: both 50%, same 0%
+090-3 mixed 50 steps, complete
+   wins/8 by state: 8 8 8 8 8 7 7 7 8 5 8 7 5 7 6 8 7 6 7 5 4 6 5 6 5 5 7 3 5 4 7 6 5 4 5 5 4 3 2 4 3 4 3 1 0 1 0 0 0 0
+   largest one-step drop 0.50 at step 27; smoothed drop 0.35 at step 43; earliest cliff None; persistent cliff None; point of no return 43; uncertain states 20/50
+   split halves: both find a cliff 81%, same earliest cliff 0%; persistent: both 24%, same 0%
+----------------------------------------------------------------------------------------------------
+fail  complete runs 1: with a cliff 0, with a persistent cliff 0 (at steps []); median largest drop 0.25, smoothed drops 0.15; uncertain states 0%; split halves agree on the earliest cliff 0%, on the persistent cliff 0% (mean)
+mixed complete runs 3: with a cliff 1, with a persistent cliff 0 (at steps []); median largest drop 0.50, smoothed drops 0.15 0.43 0.35; uncertain states 35%; split halves agree on the earliest cliff 0%, on the persistent cliff 0% (mean)

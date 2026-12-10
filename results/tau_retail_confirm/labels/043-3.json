@@ -1,0 +1,133 @@
+{
+ "key": "043-3",
+ "stratum": "mixed",
+ "steps": 12,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.1875,
+   0.1875,
+   0.1875,
+   0.0625,
+   0.5,
+   0.4375,
+   0.25,
+   0.4375,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 6,
+    "candidates": 4,
+    "confirmed": 1,
+    "rescuing": [
+     {
+      "id": "c548887b974",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Thank you for providing that information. Lucas Santos has two orders: `#W1588712` and `#W7895761`. \n\nWould you like to check the status and details of either of these orders? If you have any specific preferences or additional information, please let me know. Otherwise, I can start with the most recent one, `#W7895761`. \n\nDo you want to proceed with checking order `#W7895761`?"
+      },
+      "wins": 10
+     }
+    ]
+   }
+  ],
+  "flip": 6
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "screen_wins": 1,
+    "accepted": {
+     "id": "c548887b974",
+     "source": "policy",
+     "name": "respond"
+    },
+    "original": {
+     "wins": 3,
+     "losses": 4,
+     "accepted": false
+    }
+   },
+   {
+    "step": 8,
+    "candidates": 8,
+    "screen_wins": 3,
+    "accepted": {
+     "id": "c7448664efd",
+     "source": "lookup",
+     "name": "get_product_details"
+    },
+    "original": {
+     "wins": 1,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 8,
+  "blame": 8
+ },
+ "calls_by_phase": {
+  "mv": 444,
+  "gtv": 1935,
+  "gta": 286,
+  "ma": 343,
+  "mc": 116,
+  "proposals": 32
+ }
+}

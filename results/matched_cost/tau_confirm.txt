@@ -1,0 +1,22 @@
+tau matched cost: /Users/zhichengzhou/lhca-bench-data/matched_copy/tau-retail/confirm; 46 of 46 runs with a label; replay variant: replay, looser accept
+runs 46 (19 tasks), with a ground-truth flip 33
+replay cost per run: mean 996, min 142, max 2103; replay / (VinePPO K=4 cost): min 0.54, median 0.96, max 1.69
+VinePPO at matched cost: draws per state mean 4.12 (min 2.07, max 6.60); spent / budget mean 0.988; capped (passes ran out first) 0 runs []
+
+method (runs with a ground-truth flip)      calls/run   runs | exact              within 1           within 2          
+replay, looser accept                             996     33 |  48% [ 29,  68]     55% [ 35,  74]     64% [ 47,  79]   
+VinePPO-style, matched cost                       987     33 |  27% [ 12,  45]     45% [ 27,  63]     70% [ 52,  85]   
+VinePPO-style, matched cost, smoothed             987     33 |  30% [ 14,  50]     45% [ 25,  67]     76% [ 60,  90]   
+VinePPO-style K=1                                 262     33 |  12% [  0,  27]     30% [ 13,  49]     39% [ 20,  59]   
+VinePPO-style K=2                                 525     33 |   9% [  0,  23]     30% [ 13,  48]     52% [ 33,  69]   
+VinePPO-style K=3                                 792     33 |  18% [  4,  37]     33% [ 14,  53]     52% [ 31,  72]   
+VinePPO-style K=4                                1057     33 |  15% [  3,  30]     39% [ 21,  58]     64% [ 47,  79]   
+VinePPO-style K=5                                1066     17 |  35% [ 14,  64]     65% [ 43,  85]     88% [ 67, 100]   
+VinePPO-style K=6                                 613      8 |  12% [  0,  50]     75% [ 38, 100]    100% [100, 100]   
+VinePPO-style K=7                                 455      4 |  25% [  0,  33]     75% [  0, 100]    100% [100, 100]   
+
+PRIMARY   [replay, looser accept] - [VinePPO-style, matched cost]: tol 0 +21 [+3, +38]   tol 1 +9 [-10, +29]   tol 2 -6 [-22, +14]
+secondary [replay, looser accept] - [VinePPO-style, matched cost, smoothed]: tol 0 +18 [+0, +38]   tol 1 +9 [-9, +30]   tol 2 -12 [-30, +6]
+
+by task kind (exact):
+  mixed        runs  33 (18 tasks) | replay  48% [ 29,  68] | matched  27% [ 12,  45] | diff +21 [+3, +38]

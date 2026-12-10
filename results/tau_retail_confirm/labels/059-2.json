@@ -1,0 +1,150 @@
+{
+ "key": "059-2",
+ "stratum": "mixed",
+ "steps": 10,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.5625,
+   0.5625,
+   0.6875,
+   0.625,
+   0.625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "scanned": [
+   {
+    "step": 6,
+    "candidates": 6,
+    "confirmed": 5,
+    "rescuing": [
+     {
+      "id": "c6333e9e3bd",
+      "source": "policy",
+      "name": "cancel_pending_order",
+      "kwargs": {
+       "order_id": "#W8268610",
+       "reason": "no longer needed"
+      },
+      "wins": 16
+     },
+     {
+      "id": "c935cad103c",
+      "source": "policy",
+      "name": "cancel_pending_order",
+      "kwargs": {
+       "order_id": "#W8268610",
+       "reason": "unreasonable wait time"
+      },
+      "wins": 13
+     },
+     {
+      "id": "cd8780bea9d",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "4635925001"
+      },
+      "wins": 11
+     },
+     {
+      "id": "c8804c6eb43",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "6817146515"
+      },
+      "wins": 11
+     },
+     {
+      "id": "c73d7bef3ee",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "8600330539"
+      },
+      "wins": 14
+     }
+    ]
+   }
+  ],
+  "flip": 6
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   4,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "scanned": [
+   {
+    "step": 4,
+    "candidates": 4,
+    "screen_wins": 4,
+    "accepted": {
+     "id": "c8804c6eb43",
+     "source": "lookup",
+     "name": "get_product_details"
+    },
+    "original": {
+     "wins": 3,
+     "losses": 1,
+     "accepted": false
+    }
+   },
+   {
+    "step": 6,
+    "candidates": 6,
+    "screen_wins": 3,
+    "accepted": {
+     "id": "c6333e9e3bd",
+     "source": "policy",
+     "name": "cancel_pending_order"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 6,
+  "blame": 6
+ },
+ "calls_by_phase": {
+  "mv": 239,
+  "gtv": 911,
+  "gta": 459,
+  "ma": 179,
+  "mc": 51,
+  "proposals": 16
+ }
+}

@@ -1,0 +1,24 @@
+== ~/lhca-bench-data/automationbench_pilot/qwen2.5-7b-8815803.json  model qwen2.5-7b  toolset limited_zapier  tasks 140  9 min  max steps 50
+  domain      tasks  passed    credit credit>0 runs   steps med ended by
+  finance        20   0   0%       16%             9         3.5 {}
+  hr             20   0   0%        1%             1         4.0 {}
+  marketing      20   0   0%       20%            13         4.5 {}
+  operations     20   0   0%        8%             5         3.0 {'step cap': 1}
+  sales          20   0   0%        8%             7         3.0 {}
+  support        20   0   0%       11%            11         4.0 {}
+  simple         20  12  60%       68%            15         3.0 {}
+  SCORED ALL    120   0   0%       11%            46         4.0 {'step cap': 1}
+  best scored runs: marketing.podcast_episode_promotion 6/7, marketing.email_blast_suppression 5/6, finance.qb_customer_balance_review 3/5, sales.unreliable_label_account_review 4/7, marketing.guest_post_outreach 9/18, operations.mailroom_package_routing 6/12, finance.qb_void_stale_invoices 4/9, sales.milestone_celebration 3/7
+  summary fields: {'pass_rate': 0.08571428571428572, 'tasks_with_errors': 0, 'tasks_with_empty_responses': 0}
+== ~/lhca-bench-data/automationbench_pilot/qwen2.5-32b-awq-8815803.json  model qwen2.5-32b-awq  toolset limited_zapier  tasks 140  62 min  max steps 50
+  domain      tasks  passed    credit credit>0 runs   steps med ended by
+  finance        20   0   0%       13%             6         2.0 {}
+  hr             20   0   0%        2%             2         3.0 {}
+  marketing      20   0   0%       30%            15         3.0 {}
+  operations     20   2  10%       30%            10         3.0 {}
+  sales          20   0   0%       16%             7         3.5 {}
+  support        20   0   0%       26%            10         4.0 {}
+  simple         20  17  85%       88%            18         2.0 {}
+  SCORED ALL    120   2   2%       19%            50         3.0 {}
+  best scored runs: operations.zoom_project_kickoff 5/5, operations.overtime_threshold_monitoring 7/7, sales.linkedin_job_change 7/8, marketing.email_blast_suppression 5/6, operations.docusign_contractor_offboard 4/5, support.intercom_winback 21/27, support.hiver_team_performance 16/22, support.helpcrunch_trial_nurture 13/18
+  summary fields: {'pass_rate': 0.1357142857142857, 'tasks_with_errors': 0, 'tasks_with_empty_responses': 0}

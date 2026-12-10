@@ -1,0 +1,108 @@
+{
+ "key": "067-3",
+ "stratum": "mixed",
+ "steps": 6,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.6875,
+   0.5625,
+   0.1875,
+   0.25,
+   0.25,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "scanned": [
+   {
+    "step": 2,
+    "candidates": 3,
+    "confirmed": 3,
+    "rescuing": [
+     {
+      "id": "c9f084973e2",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Sure, I can help with that. Could you also provide me with your email address so I can find the correct order ID for you? If you prefer, we can also use your first name, last name, and zip code to find it. Which would you like to use?"
+      },
+      "wins": 12
+     },
+     {
+      "id": "c3a7a88d8e3",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Sure, I can use your email and zip code to find your user ID. Could you please provide me with your email address?"
+      },
+      "wins": 12
+     }
+    ]
+   }
+  ],
+  "flip": 2
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   2,
+   3,
+   5,
+   6
+  ],
+  "scanned": [
+   {
+    "step": 2,
+    "candidates": 3,
+    "screen_wins": 3,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 8,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 2
+ },
+ "calls_by_phase": {
+  "mv": 188,
+  "gtv": 739,
+  "gta": 446,
+  "ma": 144,
+  "proposals": 32
+ }
+}

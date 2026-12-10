@@ -1,0 +1,149 @@
+{
+ "key": "078-2",
+ "stratum": "mixed",
+ "steps": 12,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.4375,
+   0.125,
+   0.3125,
+   0.5625,
+   0.6875,
+   0.25,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 5,
+    "candidates": 6,
+    "confirmed": 4,
+    "rescuing": [
+     {
+      "id": "c01e21600f3",
+      "source": "policy",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W5056519"
+      },
+      "wins": 10
+     },
+     {
+      "id": "c049f3c0b8e",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "To proceed with the exchange, I need to confirm the following details with you:\n1. The item ID for the Makeup Kit in your order.\n2. The new item ID for the Makeup Kit with the desired options (dark skin tone from Brand A).\n3. The payment method you would like to use for any price differences.\n\nCould you please provide these details? Once confirmed, I will proceed with the exchange."
+      },
+      "wins": 11
+     },
+     {
+      "id": "c159611f461",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "2747247837"
+      },
+      "wins": 12
+     }
+    ]
+   }
+  ],
+  "flip": 5
+ },
+ "replay": {
+  "v": [
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 6,
+    "candidates": 6,
+    "screen_wins": 3,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 7,
+    "candidates": 8,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 8,
+    "candidates": 9,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 9,
+    "candidates": 9,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 10,
+    "candidates": 11,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 11,
+    "candidates": 8,
+    "screen_wins": 5,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 6
+ },
+ "calls_by_phase": {
+  "mv": 357,
+  "gtv": 1589,
+  "gta": 749,
+  "ma": 337,
+  "proposals": 56
+ }
+}

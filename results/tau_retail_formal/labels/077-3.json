@@ -1,0 +1,66 @@
+{
+ "key": "077-3",
+ "stratum": "mixed",
+ "steps": 9,
+ "gt": {
+  "v": [
+   0.375,
+   0.5625,
+   0.5625,
+   0.5625,
+   0.5,
+   0.625,
+   0.5,
+   0.75,
+   0.875,
+   0.0
+  ],
+  "candidates": [
+   9
+  ],
+  "scanned": [
+   {
+    "step": 9,
+    "candidates": 2,
+    "confirmed": 1,
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "candidates": [
+   9
+  ],
+  "scanned": [
+   {
+    "step": 9,
+    "candidates": 2,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 9
+ },
+ "calls_by_phase": {
+  "mv": 444,
+  "gtv": 1844,
+  "gta": 159,
+  "ma": 40,
+  "proposals": 8
+ }
+}

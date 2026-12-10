@@ -1,0 +1,179 @@
+{
+ "key": "096-3",
+ "stratum": "fail",
+ "steps": 17,
+ "gt": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.125,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 4,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 2,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 4,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 5,
+    "candidates": 5,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "confirmed": 0,
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 4,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 5,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 1
+ },
+ "calls_by_phase": {
+  "mv": 875,
+  "gtv": 3388,
+  "gta": 1023,
+  "ma": 253,
+  "proposals": 48
+ }
+}

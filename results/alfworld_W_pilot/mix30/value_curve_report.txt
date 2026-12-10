@@ -1,0 +1,30 @@
+====================================================================================================
+/fs/nexus-scratch/weics/credit/alfworld-W/mix30/results/value_curve: policy alfworld-mix30, 8 draws per state; pilot success 57.5% of 400
+====================================================================================================
+053-0 fail  50 steps, complete
+   wins/8 by state: 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 2 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.25 at step 23; smoothed drop 0.05 at step 25; earliest cliff None; persistent cliff None; point of no return 0; uncertain states 0/50
+   split halves: both find a cliff 0%, same earliest cliff 0%; persistent: both 0%, same 0%
+009-2 mixed 50 steps, complete
+   wins/8 by state: 6 8 3 5 3 7 3 4 3 6 5 6 5 4 6 1 2 3 0 0 0 0 0 0 0 1 1 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.62 at step 15; smoothed drop 0.50 at step 15; earliest cliff 15; persistent cliff 15; point of no return 18; uncertain states 10/50
+   split halves: both find a cliff 95%, same earliest cliff 0%; persistent: both 71%, same 46%
+010-1 fail  50 steps, complete
+   wins/8 by state: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.00 at step 50; smoothed drop 0.00 at step 50; earliest cliff None; persistent cliff None; point of no return 0; uncertain states 0/50
+   split halves: both find a cliff 0%, same earliest cliff 0%; persistent: both 0%, same 0%
+045-0 mixed 50 steps, complete
+   wins/8 by state: 7 6 5 6 6 7 6 5 3 6 6 4 4 8 5 7 6 6 7 5 7 7 5 5 5 6 2 2 5 2 6 7 2 4 2 3 5 4 3 3 4 4 8 7 4 3 2 4 0 0
+   largest one-step drop 0.62 at step 32; smoothed drop 0.50 at step 48; earliest cliff 26; persistent cliff None; point of no return 48; uncertain states 22/50
+   split halves: both find a cliff 99%, same earliest cliff 4%; persistent: both 55%, same 0%
+038-3 fail  50 steps, complete
+   wins/8 by state: 2 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.12 at step 11; smoothed drop 0.23 at step 1; earliest cliff None; persistent cliff None; point of no return 0; uncertain states 0/50
+   split halves: both find a cliff 0%, same earliest cliff 0%; persistent: both 0%, same 0%
+092-0 mixed 50 steps, complete
+   wins/8 by state: 2 3 8 3 6 7 2 3 4 6 5 1 5 3 7 3 6 4 4 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   largest one-step drop 0.62 at step 6; smoothed drop 0.55 at step 21; earliest cliff 6; persistent cliff None; point of no return 21; uncertain states 12/50
+   split halves: both find a cliff 98%, same earliest cliff 0%; persistent: both 46%, same 0%
+----------------------------------------------------------------------------------------------------
+fail  complete runs 3: with a cliff 0, with a persistent cliff 0 (at steps []); median largest drop 0.12, smoothed drops 0.05 0.00 0.23; uncertain states 0%; split halves agree on the earliest cliff 0%, on the persistent cliff 0% (mean)
+mixed complete runs 3: with a cliff 3, with a persistent cliff 1 (at steps [15]); median largest drop 0.62, smoothed drops 0.50 0.50 0.55; uncertain states 29%; split halves agree on the earliest cliff 1%, on the persistent cliff 15% (mean)

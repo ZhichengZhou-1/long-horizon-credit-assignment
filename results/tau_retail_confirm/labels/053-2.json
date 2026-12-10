@@ -1,0 +1,176 @@
+{
+ "key": "053-2",
+ "stratum": "mixed",
+ "steps": 20,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.5625,
+   0.5,
+   0.375,
+   0.5625,
+   0.8125,
+   0.6875,
+   0.3125,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "scanned": [
+   {
+    "step": 8,
+    "candidates": 10,
+    "confirmed": 6,
+    "rescuing": [
+     {
+      "id": "cd9e4f93866",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W3916020"
+      },
+      "wins": 11
+     },
+     {
+      "id": "c8a13284d45",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W4689314"
+      },
+      "wins": 9
+     },
+     {
+      "id": "c584d8c90e9",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "1808611083"
+      },
+      "wins": 10
+     },
+     {
+      "id": "c159611f461",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "2747247837"
+      },
+      "wins": 11
+     },
+     {
+      "id": "c3d3133aef7",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "7765186836"
+      },
+      "wins": 11
+     }
+    ]
+   }
+  ],
+  "flip": 8
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "scanned": [
+   {
+    "step": 5,
+    "candidates": 4,
+    "screen_wins": 3,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 8,
+    "candidates": 10,
+    "screen_wins": 6,
+    "accepted": {
+     "id": "cd9e4f93866",
+     "source": "lookup",
+     "name": "get_order_details"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 8,
+  "blame": 8
+ },
+ "calls_by_phase": {
+  "mv": 684,
+  "gtv": 2969,
+  "gta": 1099,
+  "ma": 308,
+  "mc": 66,
+  "proposals": 16
+ }
+}

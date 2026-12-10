@@ -1,0 +1,601 @@
+{
+  "004-3": {
+    "reference_position": 1,
+    "episode_length": 50,
+    "steps": [
+      {
+        "position": 1,
+        "original": "go to countertop 1",
+        "alternatives": 17,
+        "wins": {
+          "go to countertop 1": "0000000000001100",
+          "go to bathtubbasin 1": "0000000000000001",
+          "go to cabinet 1": "0000100010000001",
+          "go to cabinet 2": "0010000111001000",
+          "go to cabinet 3": "0000110010000010",
+          "go to cabinet 4": "0000000100000100",
+          "go to garbagecan 1": "1010111110011111",
+          "go to handtowelholder 1": "0100000010000000",
+          "go to handtowelholder 2": "0011000000000000",
+          "go to shelf 1": "0000000000100010",
+          "go to sinkbasin 1": "1000000100000000",
+          "go to sinkbasin 2": "0001000000000000",
+          "go to toilet 1": "0010000000000000",
+          "go to toiletpaperhanger 1": "0001100000000000",
+          "go to towelholder 1": "0000000000010010",
+          "go to towelholder 2": "0000001000000011",
+          "inventory": "0000000000010001",
+          "look": "0000000000000000"
+        }
+      }
+    ]
+  },
+  "010-2": {
+    "reference_position": 4,
+    "episode_length": 50,
+    "steps": [
+      {
+        "position": 1,
+        "original": "go to countertop 1",
+        "alternatives": 21,
+        "wins": {
+          "go to countertop 1": "0010110010010110"
+        }
+      },
+      {
+        "position": 2,
+        "original": "go to fridge 1",
+        "alternatives": 34,
+        "wins": {
+          "go to fridge 1": "1100101010001010"
+        }
+      },
+      {
+        "position": 3,
+        "original": "open fridge 1",
+        "alternatives": 22,
+        "wins": {
+          "open fridge 1": "0110000110110001"
+        }
+      },
+      {
+        "position": 4,
+        "original": "go to garbagecan 1",
+        "alternatives": 27,
+        "wins": {
+          "go to garbagecan 1": "0111000000010000",
+          "close fridge 1": "0110000000010001",
+          "examine fridge 1": "1000110110011100",
+          "go to cabinet 1": "0111000000010101",
+          "go to cabinet 2": "0000001000000011",
+          "go to cabinet 3": "0100100000000100",
+          "go to cabinet 4": "1001011100100010",
+          "go to cabinet 5": "0101000000011010",
+          "go to cabinet 6": "1100000000000100",
+          "go to cabinet 7": "0000000110000001",
+          "go to cabinet 8": "1011101000000000",
+          "go to coffeemachine 1": "1000101100111110",
+          "go to countertop 1": "0000010000100000",
+          "go to countertop 2": "1010000100010100",
+          "go to microwave 1": "1111101111111111",
+          "go to sinkbasin 1": "1000010100010001",
+          "go to stoveburner 1": "1010011100101000",
+          "go to stoveburner 2": "0100111110110100",
+          "go to stoveburner 3": "0110001001000010",
+          "go to stoveburner 4": "0100010001100100",
+          "go to toaster 1": "1001000010000001",
+          "inventory": "1000011110000000",
+          "look": "0000001100011000",
+          "take bowl 2 from fridge 1": "0010101000001000",
+          "take bread 3 from fridge 1": "0000000000000010",
+          "take egg 1 from fridge 1": "0100100000000010",
+          "take mug 2 from fridge 1": "0010000100000000",
+          "take plate 1 from fridge 1": "0101000011000101"
+        }
+      }
+    ]
+  },
+  "053-2": {
+    "reference_position": 22,
+    "episode_length": 50,
+    "steps": [
+      {
+        "position": 1,
+        "original": "go to diningtable 1",
+        "alternatives": 41,
+        "wins": {
+          "go to diningtable 1": "1011111101101011"
+        }
+      },
+      {
+        "position": 2,
+        "original": "go to diningtable 2",
+        "alternatives": 46,
+        "wins": {
+          "go to diningtable 2": "0101010111111000"
+        }
+      },
+      {
+        "position": 3,
+        "original": "go to countertop 1",
+        "alternatives": 51,
+        "wins": {
+          "go to countertop 1": "1100101100100110"
+        }
+      },
+      {
+        "position": 4,
+        "original": "go to stoveburner 1",
+        "alternatives": 48,
+        "wins": {
+          "go to stoveburner 1": "1111010110111111"
+        }
+      },
+      {
+        "position": 5,
+        "original": "go to diningtable 2",
+        "alternatives": 43,
+        "wins": {
+          "go to diningtable 2": "1111000111010110"
+        }
+      },
+      {
+        "position": 6,
+        "original": "go to countertop 2",
+        "alternatives": 51,
+        "wins": {
+          "go to countertop 2": "0101001101101011"
+        }
+      },
+      {
+        "position": 7,
+        "original": "go to fridge 1",
+        "alternatives": 44,
+        "wins": {
+          "go to fridge 1": "0101110110010001"
+        }
+      },
+      {
+        "position": 8,
+        "original": "open fridge 1",
+        "alternatives": 42,
+        "wins": {
+          "open fridge 1": "0001010011110111"
+        }
+      },
+      {
+        "position": 9,
+        "original": "go to diningtable 1",
+        "alternatives": 48,
+        "wins": {
+          "go to diningtable 1": "1000101111010000"
+        }
+      },
+      {
+        "position": 10,
+        "original": "go to diningtable 2",
+        "alternatives": 46,
+        "wins": {
+          "go to diningtable 2": "1110010111010010"
+        }
+      },
+      {
+        "position": 11,
+        "original": "examine diningtable 2",
+        "alternatives": 51,
+        "wins": {
+          "examine diningtable 2": "0000111111011111"
+        }
+      },
+      {
+        "position": 12,
+        "original": "go to countertop 1",
+        "alternatives": 51,
+        "wins": {
+          "go to countertop 1": "0111100111011000"
+        }
+      },
+      {
+        "position": 13,
+        "original": "go to countertop 2",
+        "alternatives": 48,
+        "wins": {
+          "go to countertop 2": "1100110011110010"
+        }
+      },
+      {
+        "position": 14,
+        "original": "go to fridge 1",
+        "alternatives": 44,
+        "wins": {
+          "go to fridge 1": "1101011111011010"
+        }
+      },
+      {
+        "position": 15,
+        "original": "go to diningtable 1",
+        "alternatives": 48,
+        "wins": {
+          "go to diningtable 1": "0110101111111100"
+        }
+      },
+      {
+        "position": 16,
+        "original": "go to diningtable 2",
+        "alternatives": 46,
+        "wins": {
+          "go to diningtable 2": "0101110110001101"
+        }
+      },
+      {
+        "position": 17,
+        "original": "go to diningtable 1",
+        "alternatives": 51,
+        "wins": {
+          "go to diningtable 1": "0100001011111100"
+        }
+      },
+      {
+        "position": 18,
+        "original": "go to countertop 1",
+        "alternatives": 46,
+        "wins": {
+          "go to countertop 1": "1000110111110110"
+        }
+      },
+      {
+        "position": 19,
+        "original": "go to countertop 2",
+        "alternatives": 48,
+        "wins": {
+          "go to countertop 2": "1100100110101011"
+        }
+      },
+      {
+        "position": 20,
+        "original": "go to diningtable 2",
+        "alternatives": 44,
+        "wins": {
+          "go to diningtable 2": "0010011011101110"
+        }
+      },
+      {
+        "position": 21,
+        "original": "go to garbagecan 1",
+        "alternatives": 51,
+        "wins": {
+          "go to garbagecan 1": "1011111001001010"
+        }
+      },
+      {
+        "position": 22,
+        "original": "go to diningtable 1",
+        "alternatives": 42,
+        "wins": {
+          "go to diningtable 1": "0010010100001000",
+          "examine garbagecan 1": "0110010110000001",
+          "go to cabinet 1": "0111101000100100",
+          "go to cabinet 10": "1010101010110100",
+          "go to cabinet 11": "1000100010001000",
+          "go to cabinet 12": "0001010111001100",
+          "go to cabinet 13": "0001010011110010",
+          "go to cabinet 14": "1011011101110010",
+          "go to cabinet 15": "0010111001100000",
+          "go to cabinet 16": "1010100010000101",
+          "go to cabinet 17": "0010000010000111",
+          "go to cabinet 18": "0000000000010000",
+          "go to cabinet 19": "0010010011011101",
+          "go to cabinet 2": "1100100001110110",
+          "go to cabinet 20": "0100110010001001",
+          "go to cabinet 3": "0011011000110000",
+          "go to cabinet 4": "0000100100000100",
+          "go to cabinet 5": "1000000000111011",
+          "go to cabinet 6": "0000101110110101",
+          "go to cabinet 7": "0100010011110001",
+          "go to cabinet 8": "0110000100111000",
+          "go to cabinet 9": "0000111111000010",
+          "go to coffeemachine 1": "0101000111000101",
+          "go to countertop 1": "0111111010010000",
+          "go to countertop 2": "0001101011110001",
+          "go to diningtable 2": "0101000111100110",
+          "go to drawer 1": "1001110111101110",
+          "go to drawer 2": "1010111101011100",
+          "go to drawer 3": "0010000101000110",
+          "go to drawer 4": "0100111110100110",
+          "go to drawer 5": "0111101011010001",
+          "go to drawer 6": "0010110001001110",
+          "go to fridge 1": "1101100101101011",
+          "go to microwave 1": "1111111011011111",
+          "go to sinkbasin 1": "0001010001011000",
+          "go to stoveburner 1": "1111111011001011",
+          "go to stoveburner 2": "0000100001001101",
+          "go to stoveburner 3": "1010011100000110",
+          "go to stoveburner 4": "0100101000110001",
+          "go to toaster 1": "1110000011111101",
+          "inventory": "0100110010110101",
+          "look": "1011000010011101",
+          "take spraybottle 1 from garbagecan 1": "0000000000000000"
+        }
+      }
+    ]
+  },
+  "081-3": {
+    "reference_position": 32,
+    "episode_length": 50,
+    "steps": [
+      {
+        "position": 1,
+        "original": "go to countertop 1",
+        "alternatives": 15,
+        "wins": {
+          "go to countertop 1": "0110111000111011"
+        }
+      },
+      {
+        "position": 2,
+        "original": "go to toilet 1",
+        "alternatives": 16,
+        "wins": {
+          "go to toilet 1": "1110001111111101"
+        }
+      },
+      {
+        "position": 3,
+        "original": "go to toilet 1",
+        "alternatives": 17,
+        "wins": {
+          "go to toilet 1": "1111111110101101"
+        }
+      },
+      {
+        "position": 4,
+        "original": "go to toilet 1",
+        "alternatives": 17,
+        "wins": {
+          "go to toilet 1": "1111011010110010"
+        }
+      },
+      {
+        "position": 5,
+        "original": "go to countertop 1",
+        "alternatives": 16,
+        "wins": {
+          "go to countertop 1": "1111111111101110"
+        }
+      },
+      {
+        "position": 6,
+        "original": "go to sinkbasin 1",
+        "alternatives": 16,
+        "wins": {
+          "go to sinkbasin 1": "1011100001111110"
+        }
+      },
+      {
+        "position": 7,
+        "original": "go to toilet 1",
+        "alternatives": 15,
+        "wins": {
+          "go to toilet 1": "1111011110001111"
+        }
+      },
+      {
+        "position": 8,
+        "original": "examine toilet 1",
+        "alternatives": 16,
+        "wins": {
+          "examine toilet 1": "1110010011001110"
+        }
+      },
+      {
+        "position": 9,
+        "original": "go to cabinet 1",
+        "alternatives": 16,
+        "wins": {
+          "go to cabinet 1": "1111110110110110"
+        }
+      },
+      {
+        "position": 10,
+        "original": "open cabinet 1",
+        "alternatives": 16,
+        "wins": {
+          "open cabinet 1": "1001111111111111"
+        }
+      },
+      {
+        "position": 11,
+        "original": "go to toilet 1",
+        "alternatives": 18,
+        "wins": {
+          "go to toilet 1": "1111101111011110"
+        }
+      },
+      {
+        "position": 12,
+        "original": "go to countertop 1",
+        "alternatives": 16,
+        "wins": {
+          "go to countertop 1": "0111100010101101"
+        }
+      },
+      {
+        "position": 13,
+        "original": "go to cabinet 2",
+        "alternatives": 16,
+        "wins": {
+          "go to cabinet 2": "1101111011011001"
+        }
+      },
+      {
+        "position": 14,
+        "original": "open cabinet 2",
+        "alternatives": 16,
+        "wins": {
+          "open cabinet 2": "1001111001011111"
+        }
+      },
+      {
+        "position": 15,
+        "original": "go to countertop 1",
+        "alternatives": 16,
+        "wins": {
+          "go to countertop 1": "1110010100100100"
+        }
+      },
+      {
+        "position": 16,
+        "original": "go to toilet 1",
+        "alternatives": 16,
+        "wins": {
+          "go to toilet 1": "1100111001111101"
+        }
+      },
+      {
+        "position": 17,
+        "original": "go to cabinet 1",
+        "alternatives": 16,
+        "wins": {
+          "go to cabinet 1": "1100101111111110"
+        }
+      },
+      {
+        "position": 18,
+        "original": "go to countertop 1",
+        "alternatives": 18,
+        "wins": {
+          "go to countertop 1": "1011101001110111"
+        }
+      },
+      {
+        "position": 19,
+        "original": "go to toilet 1",
+        "alternatives": 16,
+        "wins": {
+          "go to toilet 1": "1001101101111101"
+        }
+      },
+      {
+        "position": 20,
+        "original": "go to countertop 1",
+        "alternatives": 16,
+        "wins": {
+          "go to countertop 1": "1101111110111001"
+        }
+      },
+      {
+        "position": 21,
+        "original": "go to garbagecan 1",
+        "alternatives": 16,
+        "wins": {
+          "go to garbagecan 1": "0111000111001001"
+        }
+      },
+      {
+        "position": 22,
+        "original": "go to countertop 1",
+        "alternatives": 17,
+        "wins": {
+          "go to countertop 1": "1010001101110000"
+        }
+      },
+      {
+        "position": 23,
+        "original": "go to sinkbasin 1",
+        "alternatives": 16,
+        "wins": {
+          "go to sinkbasin 1": "1011010010000111"
+        }
+      },
+      {
+        "position": 24,
+        "original": "go to countertop 1",
+        "alternatives": 15,
+        "wins": {
+          "go to countertop 1": "0001111110100011"
+        }
+      },
+      {
+        "position": 25,
+        "original": "go to sinkbasin 1",
+        "alternatives": 16,
+        "wins": {
+          "go to sinkbasin 1": "1111110001110001"
+        }
+      },
+      {
+        "position": 26,
+        "original": "go to toilet 1",
+        "alternatives": 15,
+        "wins": {
+          "go to toilet 1": "0111110111010101"
+        }
+      },
+      {
+        "position": 27,
+        "original": "go to toiletpaperhanger 1",
+        "alternatives": 16,
+        "wins": {
+          "go to toiletpaperhanger 1": "1001111110000100"
+        }
+      },
+      {
+        "position": 28,
+        "original": "go to countertop 1",
+        "alternatives": 17,
+        "wins": {
+          "go to countertop 1": "1101000110100001"
+        }
+      },
+      {
+        "position": 29,
+        "original": "go to sinkbasin 1",
+        "alternatives": 16,
+        "wins": {
+          "go to sinkbasin 1": "0100100000110001"
+        }
+      },
+      {
+        "position": 30,
+        "original": "go to toilet 1",
+        "alternatives": 15,
+        "wins": {
+          "go to toilet 1": "0000010101001001"
+        }
+      },
+      {
+        "position": 31,
+        "original": "go to toiletpaperhanger 1",
+        "alternatives": 16,
+        "wins": {
+          "go to toiletpaperhanger 1": "0110010010011010"
+        }
+      },
+      {
+        "position": 32,
+        "original": "go to countertop 1",
+        "alternatives": 17,
+        "wins": {
+          "go to countertop 1": "0000011000100100",
+          "examine garbagecan 1": "0000011000010000",
+          "examine toiletpaperhanger 1": "0001100111010110",
+          "go to bathtubbasin 1": "1111111111111111",
+          "go to cabinet 1": "0000100010001111",
+          "go to cabinet 2": "1111100110000000",
+          "go to cabinet 3": "0010110100100110",
+          "go to cabinet 4": "1111111111111101",
+          "go to cabinet 5": "0000000001101001",
+          "go to handtowelholder 1": "0000010010000000",
+          "go to handtowelholder 2": "1100010000000100",
+          "go to sinkbasin 1": "1010100100100001",
+          "go to toilet 1": "0111000000010000",
+          "go to towelholder 1": "1100110000010000",
+          "inventory": "0001110101111100",
+          "look": "1000100100001010",
+          "take spraybottle 2 from garbagecan 1": "0000000000000000",
+          "take toiletpaper 2 from toiletpaperhanger 1": "0000000000000010"
+        }
+      }
+    ]
+  }
+}

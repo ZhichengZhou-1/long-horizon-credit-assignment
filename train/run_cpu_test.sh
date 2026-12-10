@@ -8,4 +8,5 @@ export PATH=$ENV/bin:$PATH JAVA_HOME=$ENV
 export JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=1 -XX:+UseSerialGC" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 RAY_TMPDIR=/tmp/$USER/ray
 cd "$V"
+export PYTHONPATH=$V${PYTHONPATH:+:$PYTHONPATH}  # the env's editable install (.pth) points at credit/verl-agent
 python "$(cd "$(dirname "$0")" && pwd)/test_replay_cpu.py" "$MODEL"

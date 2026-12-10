@@ -1,0 +1,194 @@
+{
+ "key": "070-3",
+ "stratum": "mixed",
+ "steps": 25,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.4375,
+   0.5625,
+   0.375,
+   0.25,
+   0.5,
+   0.5625,
+   0.25,
+   0.0,
+   0.0,
+   0.0625,
+   0.25,
+   0.25,
+   0.4375,
+   0.3125,
+   0.1875,
+   0.125,
+   0.3125,
+   0.4375,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   7,
+   8,
+   9,
+   15,
+   16,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "scanned": [
+   {
+    "step": 7,
+    "candidates": 2,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 8,
+    "candidates": 5,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 9,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 15,
+    "candidates": 3,
+    "confirmed": 2,
+    "rescuing": [
+     {
+      "id": "c8a07d67518",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W3947049"
+      },
+      "wins": 8
+     },
+     {
+      "id": "c029378d1a8",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "6819683148"
+      },
+      "wins": 9
+     }
+    ]
+   }
+  ],
+  "flip": 15
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   1.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   5,
+   6,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "scanned": [
+   {
+    "step": 5,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 16,
+    "candidates": 6,
+    "screen_wins": 3,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 18,
+    "candidates": 10,
+    "screen_wins": 5,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 19,
+    "candidates": 11,
+    "screen_wins": 7,
+    "accepted": {
+     "id": "c48022a6751",
+     "source": "policy",
+     "name": "exchange_delivered_order_items"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 19,
+  "blame": 19
+ },
+ "calls_by_phase": {
+  "mv": 922,
+  "gtv": 3596,
+  "gta": 910,
+  "ma": 277,
+  "mc": 39,
+  "proposals": 72
+ }
+}

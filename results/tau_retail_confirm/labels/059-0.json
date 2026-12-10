@@ -1,0 +1,106 @@
+{
+ "key": "059-0",
+ "stratum": "mixed",
+ "steps": 12,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.625,
+   0.4375,
+   0.4375,
+   0.5,
+   0.3125,
+   0.5625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 7,
+    "candidates": 7,
+    "confirmed": 1,
+    "rescuing": [
+     {
+      "id": "c6333e9e3bd",
+      "source": "policy",
+      "name": "cancel_pending_order",
+      "kwargs": {
+       "order_id": "#W8268610",
+       "reason": "no longer needed"
+      },
+      "wins": 16
+     }
+    ]
+   }
+  ],
+  "flip": 7
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 4,
+    "candidates": 4,
+    "screen_wins": 2,
+    "accepted": {
+     "id": "c73d7bef3ee",
+     "source": "lookup",
+     "name": "get_product_details"
+    },
+    "original": {
+     "wins": 2,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 4,
+  "blame": 4
+ },
+ "calls_by_phase": {
+  "mv": 312,
+  "gtv": 1163,
+  "gta": 213,
+  "ma": 83,
+  "mc": 46,
+  "proposals": 16
+ }
+}

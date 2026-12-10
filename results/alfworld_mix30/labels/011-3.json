@@ -1,0 +1,242 @@
+{
+ "key": "011-3",
+ "steps": 50,
+ "gt": {
+  "v": [
+   0.875,
+   0.8125,
+   0.8125,
+   0.5625,
+   0.875,
+   0.75,
+   0.875,
+   0.75,
+   0.8125,
+   0.9375,
+   0.5,
+   0.625,
+   0.5625,
+   0.75,
+   0.5625,
+   0.6875,
+   0.625,
+   0.5,
+   0.5625,
+   0.5,
+   0.625,
+   0.5,
+   0.625,
+   0.5625,
+   0.625,
+   0.4375,
+   0.625,
+   0.3125,
+   0.25,
+   0.6875,
+   0.5,
+   0.375,
+   0.3125,
+   0.375,
+   0.375,
+   0.25,
+   0.1875,
+   0.0625,
+   0.125,
+   0.0625,
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 35,
+    "alternatives": 14,
+    "confirmed": 6,
+    "best": {
+     "examine alarmclock 1": 8,
+     "move alarmclock 1 to desk 1": 8,
+     "inventory": 7
+    },
+    "rescuing": []
+   },
+   {
+    "step": 36,
+    "alternatives": 15,
+    "confirmed": 6,
+    "best": {
+     "move alarmclock 1 to dresser 1": 13,
+     "inventory": 10,
+     "examine dresser 1": 8
+    },
+    "rescuing": [
+     "move alarmclock 1 to dresser 1"
+    ]
+   }
+  ],
+  "flip": 36
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.0,
+   1.0,
+   0.5,
+   0.0,
+   0.5,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   22,
+   24,
+   28,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 22,
+    "alternatives": 14,
+    "screen_wins": 8,
+    "accepted": [
+     "move alarmclock 1 to desk 1"
+    ],
+    "original": {
+     "wins": 3,
+     "losses": 3,
+     "accepted": false
+    }
+   },
+   {
+    "step": 24,
+    "alternatives": 14,
+    "screen_wins": 8,
+    "accepted": [
+     "move alarmclock 1 to desk 1"
+    ],
+    "original": {
+     "wins": 3,
+     "losses": 4,
+     "accepted": false
+    }
+   },
+   {
+    "step": 28,
+    "alternatives": 14,
+    "screen_wins": 6,
+    "accepted": [],
+    "original": null
+   },
+   {
+    "step": 31,
+    "alternatives": 15,
+    "screen_wins": 5,
+    "accepted": [],
+    "original": null
+   },
+   {
+    "step": 32,
+    "alternatives": 15,
+    "screen_wins": 7,
+    "accepted": [],
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 22
+ },
+ "calls_by_phase": {
+  "mv": 3525,
+  "gtv": 14496,
+  "gta": 3309,
+  "ma": 3556,
+  "mc": 293
+ }
+}

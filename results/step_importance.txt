@@ -1,0 +1,90 @@
+==============================================================================================================
+WebShop, GiGPO-7B (GT_all): 40 failed runs, weighted to 123 by stratum
+==============================================================================================================
+regret  concentration (runs with any positive regret: 34 of 40): largest step  44% [ 34,  55] of the run's total, effective number of steps 4.43 [3.59, 5.22]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.79 [0.70, 0.86] over 33 runs
+        replay M=4 (regret)            Spearman 0.76 [0.67, 0.83] (n=32) | top-3 coverage  69% [ 62,  77]
+        replay adaptive (regret)       Spearman 0.69 [0.58, 0.78] (n=32) | top-3 coverage  68% [ 61,  76]
+        VinePPO-style K=1 (harm)       Spearman 0.13 [-0.08, 0.31] (n=19) | top-3 coverage  54% [ 45,  64]
+        VinePPO-style K=2 (harm)       Spearman 0.23 [0.04, 0.39] (n=22) | top-3 coverage  55% [ 46,  65]
+        VinePPO-style K=4 (harm)       Spearman 0.28 [0.10, 0.43] (n=23) | top-3 coverage  57% [ 49,  66]
+
+harm    concentration (runs with any positive harm: 25 of 40): largest step  69% [ 60,  79] of the run's total, effective number of steps 2.18 [1.74, 2.64]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.51 [0.35, 0.66] over 23 runs
+        replay M=4 (regret)            Spearman 0.30 [0.15, 0.44] (n=24) | top-3 coverage  65% [ 51,  78]
+        replay adaptive (regret)       Spearman 0.27 [0.13, 0.42] (n=24) | top-3 coverage  64% [ 50,  78]
+        VinePPO-style K=1 (harm)       Spearman 0.50 [0.30, 0.68] (n=19) | top-3 coverage  61% [ 48,  75]
+        VinePPO-style K=2 (harm)       Spearman 0.58 [0.44, 0.71] (n=22) | top-3 coverage  70% [ 58,  82]
+        VinePPO-style K=4 (harm)       Spearman 0.59 [0.47, 0.71] (n=23) | top-3 coverage  75% [ 64,  86]
+
+harm vs regret in the ground truth: per-run Spearman 0.40 [0.25, 0.54] (n=25); runs with no positive harm at all (nothing to lose, e.g. always-fail tasks): 15 of 40
+
+==============================================================================================================
+WebShop, GRPO-1.5B (GT_all main sample): 40 failed runs, weighted to 323 by stratum
+==============================================================================================================
+regret  concentration (runs with any positive regret: 38 of 40): largest step  33% [ 27,  40] of the run's total, effective number of steps 5.48 [4.58, 6.53]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.68 [0.63, 0.73] over 37 runs
+        replay M=4 (regret)            Spearman 0.60 [0.51, 0.69] (n=36) | top-3 coverage  60% [ 52,  67]
+        replay adaptive (regret)       Spearman 0.53 [0.44, 0.62] (n=35) | top-3 coverage  58% [ 50,  65]
+        VinePPO-style K=1 (harm)       Spearman 0.35 [0.25, 0.45] (n=28) | top-3 coverage  57% [ 49,  65]
+        VinePPO-style K=2 (harm)       Spearman 0.38 [0.28, 0.48] (n=29) | top-3 coverage  57% [ 49,  65]
+        VinePPO-style K=4 (harm)       Spearman 0.40 [0.32, 0.48] (n=29) | top-3 coverage  55% [ 46,  63]
+
+harm    concentration (runs with any positive harm: 30 of 40): largest step  77% [ 65,  88] of the run's total, effective number of steps 2.19 [1.50, 3.01]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.72 [0.58, 0.85] over 29 runs
+        replay M=4 (regret)            Spearman 0.34 [0.25, 0.42] (n=29) | top-3 coverage  75% [ 61,  88]
+        replay adaptive (regret)       Spearman 0.25 [0.13, 0.36] (n=29) | top-3 coverage  70% [ 56,  83]
+        VinePPO-style K=1 (harm)       Spearman 0.62 [0.42, 0.80] (n=28) | top-3 coverage  78% [ 64,  91]
+        VinePPO-style K=2 (harm)       Spearman 0.65 [0.48, 0.81] (n=29) | top-3 coverage  79% [ 66,  91]
+        VinePPO-style K=4 (harm)       Spearman 0.68 [0.52, 0.83] (n=29) | top-3 coverage  79% [ 66,  90]
+
+harm vs regret in the ground truth: per-run Spearman 0.51 [0.42, 0.58] (n=30); runs with no positive harm at all (nothing to lose, e.g. always-fail tasks): 10 of 40
+
+==============================================================================================================
+WebShop, GRPO-1.5B (GT_all always-fail batch): 32 failed runs, weighted to 86 by stratum
+==============================================================================================================
+regret  concentration (runs with any positive regret: 29 of 32): largest step  70% [ 59,  81] of the run's total, effective number of steps 2.54 [1.80, 3.42]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.75 [0.69, 0.82] over 28 runs
+        replay M=4 (regret)            Spearman 0.67 [0.54, 0.79] (n=28) | top-3 coverage  78% [ 69,  86]
+        replay adaptive (regret)       Spearman 0.74 [0.66, 0.82] (n=26) | top-3 coverage  80% [ 72,  88]
+        VinePPO-style K=1 (harm)       Spearman -0.09 [-0.09, 0.00] (n=1) | top-3 coverage  77% [ 67,  86]
+        VinePPO-style K=2 (harm)       Spearman 0.29 [0.00, 0.46] (n=3) | top-3 coverage  79% [ 71,  86]
+        VinePPO-style K=4 (harm)       Spearman 0.36 [-0.06, 0.80] (n=3) | top-3 coverage  78% [ 70,  86]
+
+harm    concentration (runs with any positive harm: 3 of 32): largest step  61% [  0, 100] of the run's total, effective number of steps 2.26 [0.00, 3.00]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.22 [0.00, 0.28] over 2 runs
+        replay M=4 (regret)            Spearman 0.24 [0.00, 0.37] (n=3) | top-3 coverage  76% [  0, 100]
+        replay adaptive (regret)       Spearman 0.44 [0.00, 0.68] (n=3) | top-3 coverage  86% [  0, 100]
+        VinePPO-style K=1 (harm)       Spearman 0.10 [0.00, 0.10] (n=1) | top-3 coverage  48% [  0, 100]
+        VinePPO-style K=2 (harm)       Spearman 0.40 [0.00, 0.50] (n=2) | top-3 coverage  76% [  0, 100]
+        VinePPO-style K=4 (harm)       Spearman 0.05 [0.00, 0.10] (n=2) | top-3 coverage  48% [  0, 100]
+
+harm vs regret in the ground truth: per-run Spearman 0.33 [0.00, 0.52] (n=3); runs with no positive harm at all (nothing to lose, e.g. always-fail tasks): 29 of 32
+
+==============================================================================================================
+ALFWorld, mix30 (formal sample, mixed games): 30 failed runs
+==============================================================================================================
+harm    concentration (runs with any positive harm: 30 of 30): largest step  21% [ 16,  27] of the run's total, effective number of steps 11.33 [9.63, 12.83]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.09 [0.04, 0.15] over 30 runs
+        VinePPO-style K=1 (harm)       Spearman 0.03 [-0.04, 0.10] (n=29) | top-3 coverage  11% [  7,  16]
+        VinePPO-style K=2 (harm)       Spearman 0.05 [-0.03, 0.13] (n=29) | top-3 coverage  10% [  7,  14]
+        VinePPO-style K=4 (harm)       Spearman 0.04 [-0.04, 0.12] (n=30) | top-3 coverage  12% [  7,  18]
+
+==============================================================================================================
+ALFWorld, mix30, segments of 5 steps: 30 failed runs
+==============================================================================================================
+harm    concentration (runs with any positive harm: 30 of 30): largest step  48% [ 41,  56] of the run's total, effective number of steps 3.42 [2.90, 3.94]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.21 [0.10, 0.33] over 29 runs
+        VinePPO-style K=1 (harm)       Spearman 0.08 [-0.08, 0.23] (n=24) | top-3 coverage  46% [ 36,  56]
+        VinePPO-style K=2 (harm)       Spearman 0.26 [0.10, 0.42] (n=26) | top-3 coverage  50% [ 39,  61]
+        VinePPO-style K=4 (harm)       Spearman 0.26 [0.07, 0.43] (n=28) | top-3 coverage  50% [ 39,  62]
+
+==============================================================================================================
+ALFWorld, mix30, segments of 10 steps: 30 failed runs
+==============================================================================================================
+harm    concentration (runs with any positive harm: 28 of 30): largest step  59% [ 52,  66] of the run's total, effective number of steps 2.45 [2.13, 2.75]
+        ground-truth split-half reliability (Spearman, 8 vs 8 draws): 0.27 [0.12, 0.44] over 26 runs
+        VinePPO-style K=1 (harm)       Spearman 0.23 [0.00, 0.45] (n=23) | top-3 coverage  73% [ 65,  81]
+        VinePPO-style K=2 (harm)       Spearman 0.35 [0.16, 0.56] (n=25) | top-3 coverage  84% [ 78,  89]
+        VinePPO-style K=4 (harm)       Spearman 0.44 [0.23, 0.63] (n=27) | top-3 coverage  82% [ 76,  89]
+

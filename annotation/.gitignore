@@ -1,0 +1,3 @@
+# The anonymous-ID key and the restored runs (with idx, k) must not reach the annotators, e.g. through a
+# commit to a repo they can read. Backup of the key: Zaratan lhca-runs/annotation_restore/.
+private/

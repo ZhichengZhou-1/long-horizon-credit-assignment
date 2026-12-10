@@ -1,0 +1,438 @@
+{
+  "004-3": {
+    "position": 1,
+    "reference_position": 1,
+    "action": "go to countertop 1",
+    "adaptive": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 1,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 2,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 3,
+        "won": false,
+        "calls": 49
+      }
+    ],
+    "reference": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 1,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 2,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 3,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 4,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 5,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 6,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 7,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 8,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 9,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 10,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 11,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 12,
+        "won": true,
+        "calls": 43
+      },
+      {
+        "rep": 13,
+        "won": true,
+        "calls": 37
+      },
+      {
+        "rep": 14,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 15,
+        "won": false,
+        "calls": 49
+      }
+    ]
+  },
+  "010-2": {
+    "position": 1,
+    "reference_position": 4,
+    "action": "go to countertop 1",
+    "adaptive": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 1,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 2,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 3,
+        "won": false,
+        "calls": 49
+      }
+    ],
+    "reference": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 1,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 2,
+        "won": true,
+        "calls": 14
+      },
+      {
+        "rep": 3,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 4,
+        "won": true,
+        "calls": 20
+      },
+      {
+        "rep": 5,
+        "won": true,
+        "calls": 29
+      },
+      {
+        "rep": 6,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 7,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 8,
+        "won": true,
+        "calls": 21
+      },
+      {
+        "rep": 9,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 10,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 11,
+        "won": true,
+        "calls": 45
+      },
+      {
+        "rep": 12,
+        "won": false,
+        "calls": 49
+      },
+      {
+        "rep": 13,
+        "won": true,
+        "calls": 13
+      },
+      {
+        "rep": 14,
+        "won": true,
+        "calls": 28
+      },
+      {
+        "rep": 15,
+        "won": false,
+        "calls": 49
+      }
+    ]
+  },
+  "053-2": {
+    "position": 5,
+    "reference_position": 22,
+    "action": "go to diningtable 2",
+    "adaptive": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 1,
+        "won": true,
+        "calls": 27
+      },
+      {
+        "rep": 2,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 3,
+        "won": false,
+        "calls": 45
+      }
+    ],
+    "reference": [
+      {
+        "rep": 0,
+        "won": true,
+        "calls": 13
+      },
+      {
+        "rep": 1,
+        "won": true,
+        "calls": 29
+      },
+      {
+        "rep": 2,
+        "won": true,
+        "calls": 31
+      },
+      {
+        "rep": 3,
+        "won": true,
+        "calls": 27
+      },
+      {
+        "rep": 4,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 5,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 6,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 7,
+        "won": true,
+        "calls": 36
+      },
+      {
+        "rep": 8,
+        "won": true,
+        "calls": 26
+      },
+      {
+        "rep": 9,
+        "won": true,
+        "calls": 20
+      },
+      {
+        "rep": 10,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 11,
+        "won": true,
+        "calls": 18
+      },
+      {
+        "rep": 12,
+        "won": false,
+        "calls": 45
+      },
+      {
+        "rep": 13,
+        "won": true,
+        "calls": 15
+      },
+      {
+        "rep": 14,
+        "won": true,
+        "calls": 24
+      },
+      {
+        "rep": 15,
+        "won": false,
+        "calls": 45
+      }
+    ]
+  },
+  "081-3": {
+    "position": 12,
+    "reference_position": 32,
+    "action": "go to countertop 1",
+    "adaptive": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 1,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 2,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 3,
+        "won": true,
+        "calls": 21
+      }
+    ],
+    "reference": [
+      {
+        "rep": 0,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 1,
+        "won": true,
+        "calls": 29
+      },
+      {
+        "rep": 2,
+        "won": true,
+        "calls": 7
+      },
+      {
+        "rep": 3,
+        "won": true,
+        "calls": 7
+      },
+      {
+        "rep": 4,
+        "won": true,
+        "calls": 7
+      },
+      {
+        "rep": 5,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 6,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 7,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 8,
+        "won": true,
+        "calls": 11
+      },
+      {
+        "rep": 9,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 10,
+        "won": true,
+        "calls": 7
+      },
+      {
+        "rep": 11,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 12,
+        "won": true,
+        "calls": 16
+      },
+      {
+        "rep": 13,
+        "won": true,
+        "calls": 9
+      },
+      {
+        "rep": 14,
+        "won": false,
+        "calls": 38
+      },
+      {
+        "rep": 15,
+        "won": true,
+        "calls": 12
+      }
+    ]
+  }
+}

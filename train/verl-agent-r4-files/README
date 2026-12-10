@@ -1,0 +1,2 @@
+replay4 code (verl-agent-r4 on gin-worker ~/lhca/code/verl-agent-r4): verl-agent-r3 + r3_to_r4.diff
+(mixed_only, base=all, enum_topup, and a REPLAY_DIAG print in apply()). Not yet in verl-agent-replay.patch.

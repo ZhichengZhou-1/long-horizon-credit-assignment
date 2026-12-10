@@ -1,0 +1,148 @@
+{
+ "key": "061-3",
+ "stratum": "mixed",
+ "steps": 14,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.125,
+   0.25,
+   0.125,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0625,
+   0.1875,
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0625,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 2,
+    "candidates": 3,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "confirmed": 1,
+    "rescuing": [
+     {
+      "id": "c7109fdb138",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W5061109"
+      },
+      "wins": 11
+     }
+    ]
+   }
+  ],
+  "flip": 3
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 3,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 3,
+    "screen_wins": 1,
+    "accepted": {
+     "id": "c7109fdb138",
+     "source": "lookup",
+     "name": "get_order_details"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 3,
+  "blame": 3
+ },
+ "calls_by_phase": {
+  "mv": 592,
+  "gtv": 2329,
+  "gta": 656,
+  "ma": 238,
+  "mc": 85,
+  "proposals": 24
+ }
+}

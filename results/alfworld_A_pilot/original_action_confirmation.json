@@ -1,0 +1,526 @@
+{
+  "adaptive_calls": 23741,
+  "adaptive_seconds_per_call": 0.33471782515491955,
+  "budgets": {
+    "fresh_2": {
+      "false_filtered": 2,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.38319531249999994,
+      "calls": 305,
+      "percent_of_adaptive": 1.2846973589991997,
+      "equivalent_minutes": 1.701482277870841,
+      "decisive_calls": 276,
+      "decisive_draws": 7,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 98,
+          "decisive_draws": 2,
+          "decisive_calls": 98,
+          "reject_fraction_over_subsets": 0.24166666666666667,
+          "remaining_wins": 2,
+          "remaining_draws": 14
+        },
+        "010-2": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 98,
+          "decisive_draws": 2,
+          "decisive_calls": 98,
+          "reject_fraction_over_subsets": 0.7,
+          "remaining_wins": 7,
+          "remaining_draws": 14
+        },
+        "053-2": {
+          "wins": 2,
+          "rejected": true,
+          "calls": 42,
+          "decisive_draws": 1,
+          "decisive_calls": 13,
+          "reject_fraction_over_subsets": 0.875,
+          "remaining_wins": 8,
+          "remaining_draws": 14
+        },
+        "081-3": {
+          "wins": 1,
+          "rejected": true,
+          "calls": 67,
+          "decisive_draws": 2,
+          "decisive_calls": 67,
+          "reject_fraction_over_subsets": 0.825,
+          "remaining_wins": 8,
+          "remaining_draws": 14
+        }
+      }
+    },
+    "pooled_2": {
+      "false_filtered": 2,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.12527539062499998,
+      "calls": 305,
+      "percent_of_adaptive": 1.2846973589991997,
+      "equivalent_minutes": 1.701482277870841,
+      "decisive_calls": 178,
+      "decisive_draws": 5,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 98,
+          "decisive_draws": 1,
+          "decisive_calls": 49,
+          "reject_fraction_over_subsets": 0.008333333333333333,
+          "remaining_wins": 2,
+          "remaining_draws": 14
+        },
+        "010-2": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 98,
+          "decisive_draws": 1,
+          "decisive_calls": 49,
+          "reject_fraction_over_subsets": 0.175,
+          "remaining_wins": 7,
+          "remaining_draws": 14
+        },
+        "053-2": {
+          "wins": 2,
+          "rejected": true,
+          "calls": 42,
+          "decisive_draws": 1,
+          "decisive_calls": 13,
+          "reject_fraction_over_subsets": 0.875,
+          "remaining_wins": 8,
+          "remaining_draws": 14
+        },
+        "081-3": {
+          "wins": 1,
+          "rejected": true,
+          "calls": 67,
+          "decisive_draws": 2,
+          "decisive_calls": 67,
+          "reject_fraction_over_subsets": 0.825,
+          "remaining_wins": 8,
+          "remaining_draws": 14
+        }
+      }
+    },
+    "fresh_4": {
+      "false_filtered": 2,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.4112036299499316,
+      "calls": 538,
+      "percent_of_adaptive": 2.2661218988248177,
+      "equivalent_minutes": 3.0013031655557785,
+      "decisive_calls": 424,
+      "decisive_draws": 12,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 196,
+          "decisive_draws": 3,
+          "decisive_calls": 147,
+          "reject_fraction_over_subsets": 0.05,
+          "remaining_wins": 2,
+          "remaining_draws": 12
+        },
+        "010-2": {
+          "wins": 1,
+          "rejected": false,
+          "calls": 161,
+          "decisive_draws": 4,
+          "decisive_calls": 161,
+          "reject_fraction_over_subsets": 0.6076923076923076,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        },
+        "053-2": {
+          "wins": 4,
+          "rejected": true,
+          "calls": 100,
+          "decisive_draws": 2,
+          "decisive_calls": 42,
+          "reject_fraction_over_subsets": 0.8818681318681318,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        },
+        "081-3": {
+          "wins": 3,
+          "rejected": true,
+          "calls": 81,
+          "decisive_draws": 3,
+          "decisive_calls": 74,
+          "reject_fraction_over_subsets": 0.8076923076923077,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        }
+      }
+    },
+    "pooled_4": {
+      "false_filtered": 2,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.13697655894401456,
+      "calls": 538,
+      "percent_of_adaptive": 2.2661218988248177,
+      "equivalent_minutes": 3.0013031655557785,
+      "decisive_calls": 312,
+      "decisive_draws": 9,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 196,
+          "decisive_draws": 2,
+          "decisive_calls": 98,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 2,
+          "remaining_draws": 12
+        },
+        "010-2": {
+          "wins": 1,
+          "rejected": false,
+          "calls": 161,
+          "decisive_draws": 2,
+          "decisive_calls": 98,
+          "reject_fraction_over_subsets": 0.19230769230769232,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        },
+        "053-2": {
+          "wins": 4,
+          "rejected": true,
+          "calls": 100,
+          "decisive_draws": 2,
+          "decisive_calls": 42,
+          "reject_fraction_over_subsets": 0.8818681318681318,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        },
+        "081-3": {
+          "wins": 3,
+          "rejected": true,
+          "calls": 81,
+          "decisive_draws": 3,
+          "decisive_calls": 74,
+          "reject_fraction_over_subsets": 0.8076923076923077,
+          "remaining_wins": 6,
+          "remaining_draws": 12
+        }
+      }
+    },
+    "fresh_8": {
+      "false_filtered": 3,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.8226818843536042,
+      "calls": 1173,
+      "percent_of_adaptive": 4.940819679036267,
+      "equivalent_minutes": 6.543733481778677,
+      "decisive_calls": 658,
+      "decisive_draws": 19,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 392,
+          "decisive_draws": 6,
+          "decisive_calls": 294,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 2,
+          "remaining_draws": 8
+        },
+        "010-2": {
+          "wins": 3,
+          "rejected": true,
+          "calls": 308,
+          "decisive_draws": 6,
+          "decisive_calls": 210,
+          "reject_fraction_over_subsets": 0.8426573426573427,
+          "remaining_wins": 4,
+          "remaining_draws": 8
+        },
+        "053-2": {
+          "wins": 5,
+          "rejected": true,
+          "calls": 271,
+          "decisive_draws": 3,
+          "decisive_calls": 73,
+          "reject_fraction_over_subsets": 0.9965034965034965,
+          "remaining_wins": 5,
+          "remaining_draws": 8
+        },
+        "081-3": {
+          "wins": 4,
+          "rejected": true,
+          "calls": 202,
+          "decisive_draws": 4,
+          "decisive_calls": 81,
+          "reject_fraction_over_subsets": 0.9797202797202798,
+          "remaining_wins": 5,
+          "remaining_draws": 8
+        }
+      }
+    },
+    "pooled_8": {
+      "false_filtered": 2,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.4881473421683212,
+      "calls": 1173,
+      "percent_of_adaptive": 4.940819679036267,
+      "equivalent_minutes": 6.543733481778677,
+      "decisive_calls": 707,
+      "decisive_draws": 20,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 392,
+          "decisive_draws": 5,
+          "decisive_calls": 245,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 2,
+          "remaining_draws": 8
+        },
+        "010-2": {
+          "wins": 3,
+          "rejected": false,
+          "calls": 308,
+          "decisive_draws": 8,
+          "decisive_calls": 308,
+          "reject_fraction_over_subsets": 0.5,
+          "remaining_wins": 4,
+          "remaining_draws": 8
+        },
+        "053-2": {
+          "wins": 5,
+          "rejected": true,
+          "calls": 271,
+          "decisive_draws": 3,
+          "decisive_calls": 73,
+          "reject_fraction_over_subsets": 0.9965034965034965,
+          "remaining_wins": 5,
+          "remaining_draws": 8
+        },
+        "081-3": {
+          "wins": 4,
+          "rejected": true,
+          "calls": 202,
+          "decisive_draws": 4,
+          "decisive_calls": 81,
+          "reject_fraction_over_subsets": 0.9797202797202798,
+          "remaining_wins": 5,
+          "remaining_draws": 8
+        }
+      }
+    },
+    "fresh_12": {
+      "false_filtered": 3,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.9807692307692307,
+      "calls": 1736,
+      "percent_of_adaptive": 7.312244640074133,
+      "equivalent_minutes": 9.684502407815673,
+      "decisive_calls": 958,
+      "decisive_draws": 27,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 588,
+          "decisive_draws": 9,
+          "decisive_calls": 441,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "010-2": {
+          "wins": 5,
+          "rejected": true,
+          "calls": 472,
+          "decisive_draws": 9,
+          "decisive_calls": 329,
+          "reject_fraction_over_subsets": 0.9807692307692307,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "053-2": {
+          "wins": 8,
+          "rejected": true,
+          "calls": 380,
+          "decisive_draws": 4,
+          "decisive_calls": 100,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "081-3": {
+          "wins": 6,
+          "rejected": true,
+          "calls": 296,
+          "decisive_draws": 5,
+          "decisive_calls": 88,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 3,
+          "remaining_draws": 4
+        }
+      }
+    },
+    "pooled_12": {
+      "false_filtered": 3,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 0.8076923076923077,
+      "calls": 1736,
+      "percent_of_adaptive": 7.312244640074133,
+      "equivalent_minutes": 9.684502407815673,
+      "decisive_calls": 1052,
+      "decisive_draws": 29,
+      "by_key": {
+        "004-3": {
+          "wins": 0,
+          "rejected": false,
+          "calls": 588,
+          "decisive_draws": 8,
+          "decisive_calls": 392,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "010-2": {
+          "wins": 5,
+          "rejected": true,
+          "calls": 472,
+          "decisive_draws": 12,
+          "decisive_calls": 472,
+          "reject_fraction_over_subsets": 0.8076923076923077,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "053-2": {
+          "wins": 8,
+          "rejected": true,
+          "calls": 380,
+          "decisive_draws": 4,
+          "decisive_calls": 100,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 2,
+          "remaining_draws": 4
+        },
+        "081-3": {
+          "wins": 6,
+          "rejected": true,
+          "calls": 296,
+          "decisive_draws": 5,
+          "decisive_calls": 88,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 3,
+          "remaining_draws": 4
+        }
+      }
+    },
+    "fresh_16": {
+      "false_filtered": 3,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 1.0,
+      "calls": 2257,
+      "percent_of_adaptive": 9.506760456594078,
+      "equivalent_minutes": 12.590968856244222,
+      "decisive_calls": 1544,
+      "decisive_draws": 41,
+      "by_key": {
+        "004-3": {
+          "wins": 2,
+          "rejected": false,
+          "calls": 766,
+          "decisive_draws": 12,
+          "decisive_calls": 588,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "010-2": {
+          "wins": 7,
+          "rejected": true,
+          "calls": 611,
+          "decisive_draws": 12,
+          "decisive_calls": 472,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "053-2": {
+          "wins": 10,
+          "rejected": true,
+          "calls": 509,
+          "decisive_draws": 8,
+          "decisive_calls": 271,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "081-3": {
+          "wins": 9,
+          "rejected": true,
+          "calls": 371,
+          "decisive_draws": 9,
+          "decisive_calls": 213,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        }
+      }
+    },
+    "pooled_16": {
+      "false_filtered": 3,
+      "true_retained": 1,
+      "joint_fraction_independent_subsets": 1.0,
+      "calls": 2257,
+      "percent_of_adaptive": 9.506760456594078,
+      "equivalent_minutes": 12.590968856244222,
+      "decisive_calls": 1557,
+      "decisive_draws": 42,
+      "by_key": {
+        "004-3": {
+          "wins": 2,
+          "rejected": false,
+          "calls": 766,
+          "decisive_draws": 11,
+          "decisive_calls": 539,
+          "reject_fraction_over_subsets": 0.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "010-2": {
+          "wins": 7,
+          "rejected": true,
+          "calls": 611,
+          "decisive_draws": 14,
+          "decisive_calls": 534,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "053-2": {
+          "wins": 10,
+          "rejected": true,
+          "calls": 509,
+          "decisive_draws": 8,
+          "decisive_calls": 271,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        },
+        "081-3": {
+          "wins": 9,
+          "rejected": true,
+          "calls": 371,
+          "decisive_draws": 9,
+          "decisive_calls": 213,
+          "reject_fraction_over_subsets": 1.0,
+          "remaining_wins": 0,
+          "remaining_draws": 0
+        }
+      }
+    }
+  }
+}

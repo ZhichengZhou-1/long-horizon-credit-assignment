@@ -1,0 +1,546 @@
+{
+  "half_size": 8,
+  "partitions_per_action": 12870,
+  "split_method": "uniform complementary halves, independent across actions and steps",
+  "source": "reference_split_inputs.json",
+  "trajectories": {
+    "004-3": {
+      "reference_position": 1,
+      "original_wins": 2,
+      "best_alternative_wins": 12,
+      "at_reference": {
+        "both_positive": 0.4307692307692308,
+        "exactly_one_positive": 0.5692307692307692,
+        "neither_positive": 0.0,
+        "marginal_positive": 0.7153846153846154
+      },
+      "earlier_missing_alternative_banks": [],
+      "earlier_potentially_positive_but_unverified": [],
+      "both_certifiably_same_reference_earliest": 0.4307692307692308,
+      "both_same_reference_earliest_upper_bound": 0.4307692307692308,
+      "by_step": [
+        {
+          "position": 1,
+          "logged_actions": 18,
+          "p_both_original_pass": 1.0,
+          "step_label": {
+            "both_positive": 0.4307692307692308,
+            "exactly_one_positive": 0.5692307692307692,
+            "neither_positive": 0.0,
+            "marginal_positive": 0.7153846153846154
+          }
+        }
+      ]
+    },
+    "010-2": {
+      "reference_position": 4,
+      "original_wins": 4,
+      "best_alternative_wins": 15,
+      "at_reference": {
+        "both_positive": 0.4307692307692308,
+        "exactly_one_positive": 0.5692307692307692,
+        "neither_positive": 0.0,
+        "marginal_positive": 0.7153846153846154
+      },
+      "earlier_missing_alternative_banks": [
+        1,
+        2,
+        3
+      ],
+      "earlier_potentially_positive_but_unverified": [
+        1,
+        2,
+        3
+      ],
+      "both_certifiably_same_reference_earliest": 0.13864837675518657,
+      "both_same_reference_earliest_upper_bound": 0.4307692307692308,
+      "by_step": [
+        {
+          "position": 1,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 2,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 3,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 4,
+          "logged_actions": 28,
+          "p_both_original_pass": 0.4307692307692308,
+          "step_label": {
+            "both_positive": 0.4307692307692308,
+            "exactly_one_positive": 0.5692307692307692,
+            "neither_positive": 0.0,
+            "marginal_positive": 0.7153846153846154
+          }
+        }
+      ]
+    },
+    "053-2": {
+      "reference_position": 22,
+      "original_wins": 4,
+      "best_alternative_wins": 14,
+      "at_reference": {
+        "both_positive": 0.4307692307692308,
+        "exactly_one_positive": 0.5692307692307692,
+        "neither_positive": 0.0,
+        "marginal_positive": 0.7153846153846154
+      },
+      "earlier_missing_alternative_banks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "earlier_potentially_positive_but_unverified": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "both_certifiably_same_reference_earliest": 0.12585695095254162,
+      "both_same_reference_earliest_upper_bound": 0.4307692307692308,
+      "by_step": [
+        {
+          "position": 1,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 2,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 3,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 4,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 5,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 6,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 7,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 8,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 9,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 10,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 11,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 12,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 13,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 14,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 15,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 16,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 17,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 18,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 19,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 20,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 21,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 22,
+          "logged_actions": 43,
+          "p_both_original_pass": 0.4307692307692308,
+          "step_label": {
+            "both_positive": 0.4307692307692308,
+            "exactly_one_positive": 0.5692307692307692,
+            "neither_positive": 0.0,
+            "marginal_positive": 0.7153846153846154
+          }
+        }
+      ]
+    },
+    "081-3": {
+      "reference_position": 32,
+      "original_wins": 4,
+      "best_alternative_wins": 16,
+      "at_reference": {
+        "both_positive": 0.4307692307692308,
+        "exactly_one_positive": 0.5692307692307692,
+        "neither_positive": 0.0,
+        "marginal_positive": 0.7153846153846154
+      },
+      "earlier_missing_alternative_banks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "earlier_potentially_positive_but_unverified": [
+        1,
+        4,
+        6,
+        8,
+        12,
+        15,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "both_certifiably_same_reference_earliest": 0.0,
+      "both_same_reference_earliest_upper_bound": 0.4307692307692308,
+      "by_step": [
+        {
+          "position": 1,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 2,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 3,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 4,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 5,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 6,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 7,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 8,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 9,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 10,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 11,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 12,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 13,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 14,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 15,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 16,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 17,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 18,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 19,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 20,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 21,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 22,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 23,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 24,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 25,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 26,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 27,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 28,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 29,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 30,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 31,
+          "logged_actions": 1,
+          "p_both_original_pass": 0.0,
+          "step_label": null
+        },
+        {
+          "position": 32,
+          "logged_actions": 18,
+          "p_both_original_pass": 0.4307692307692308,
+          "step_label": {
+            "both_positive": 0.4307692307692308,
+            "exactly_one_positive": 0.5692307692307692,
+            "neither_positive": 0.0,
+            "marginal_positive": 0.7153846153846154
+          }
+        }
+      ]
+    }
+  }
+}

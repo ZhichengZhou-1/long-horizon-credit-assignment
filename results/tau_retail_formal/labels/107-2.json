@@ -1,0 +1,166 @@
+{
+ "key": "107-2",
+ "stratum": "fail",
+ "steps": 14,
+ "gt": {
+  "v": [
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0625,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 2,
+    "candidates": 3,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 4,
+    "candidates": 1,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 5,
+    "candidates": 2,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 5,
+    "confirmed": 0,
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 2,
+    "candidates": 3,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 4,
+    "candidates": 1,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 5,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 1
+ },
+ "calls_by_phase": {
+  "mv": 511,
+  "gtv": 2075,
+  "gta": 688,
+  "ma": 200,
+  "proposals": 48
+ }
+}

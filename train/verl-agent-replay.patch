@@ -103,10 +103,10 @@ index 0000000..7c34131
 +from .webshop_replay import WebshopReplay
 diff --git a/agent_system/replay/webshop_replay.py b/agent_system/replay/webshop_replay.py
 new file mode 100644
-index 0000000..aac4152
+index 0000000..6facb64
 --- /dev/null
 +++ b/agent_system/replay/webshop_replay.py
-@@ -0,0 +1,309 @@
+@@ -0,0 +1,442 @@
 +"""Replay credit for WebShop training.
 +
 +After each rollout, a few failed trajectories are replayed: the exact state at their earliest search /
@@ -130,6 +130,21 @@ index 0000000..aac4152
 +                    action is judged on one branch while the others get confirm + 1
 +    drop_zero       branch rows with step advantage 0 are not added
 +
++replay3 options (the "is the signal itself useful" run, cost not matched):
++    logged_sample=False  the logged action's Q comes only from fresh forced branches; the logged branch
++                    is not reused (it was selected for failing)
++    enum_products=K at product-choice states, also force one branch for each of the first K products on
++                    the page (late in training the policy samples the logged product ~95% of the time)
++    norm=mean       advantage = (Q(a) - V(s)) * scale, V = mean Q over the on-policy samples (logged + policy
++                    samples); no division by the per-state std, so 1 win of 4 is not worth as much as 4 of 4
++    scale=batch     scale = 1 / std of episode success over the batch (GRPO units); or a number
++    combine=replace the logged row gets the replay advantage instead of GRPO + replay advantage
++    zero_after_flip when an alternative beats the logged action by flip_gap and the logged run never got back
++                    onto a winning product, the later (valid) rows of that run lose their GRPO penalty
++    forced_rows     with norm=mean: enumerated actions with positive advantage that the policy did not sample
++                    become rows too (the policy's reasoning at the state, action swapped); off-policy
++    drop_invalid    policy-sample rows with an invalid action are not added (their penalty would be lost)
++
 +Usage in the trainer: `batch, metrics = replay.run(batch, ...)` right after the rollout,
 +`batch = replay.apply(batch)` right after compute_advantage.
 +"""
@@ -141,6 +156,7 @@ index 0000000..aac4152
 +
 +import numpy as np
 +import ray
++import torch
 +
 +from verl import DataProto
 +from verl.protocol import pad_dataproto_to_divisor, unpad_dataproto
@@ -290,6 +306,44 @@ index 0000000..aac4152
 +            running = [s for s in running if not s['done']]
 +        stats['branches'] += len(slots)
 +
++    # ---------------------------------------------------------------- replay3 helpers
++    def _page_products(self, prompt_ids):
++        """Product links on the current page, in page order, read from the admissible-action list of the
++        logged prompt (the same list the policy saw)."""
++        text = self.tokenizer.decode(prompt_ids, skip_special_tokens=True)
++        block = text.rsplit('Your admissible actions of the current situation are:', 1)[-1].split('\n].', 1)[0]
++        out = []
++        for a in re.findall(r"'(click\[[^\]\n]*\])',", block):
++            a = a.lower()
++            if PRODUCT.match(a) and a not in out:
++                out.append(a)
++        return out
++
++    def _with_action(self, row, action):
++        """Tensors of `row` (a policy sample at the replayed state) with its <action> replaced by
++        `action`; the reasoning text is kept. None if the new response does not fit."""
++        P, R = row['prompts'].shape[-1], row['responses'].shape[-1]
++        n_old = int(row['attention_mask'][P:].sum())
++        text = self.tokenizer.decode(row['responses'][:n_old], skip_special_tokens=True)
++        new, k = re.subn(r'<action>.*?</action>', f'<action>{action}</action>', text, count=1, flags=re.S)
++        if not k:
++            new = text + f'<action>{action}</action>'
++        ids = self.tokenizer.encode(new, add_special_tokens=False)
++        last = int(row['responses'][n_old - 1]) if n_old else None
++        if last is not None and last in self.tokenizer.all_special_ids:
++            ids.append(last)  # the end-of-turn token the policy emitted
++        if len(ids) > R:
++            return None
++        pad = self.tokenizer.pad_token_id
++        resp = torch.full((R,), pad, dtype=row['responses'].dtype)
++        resp[:len(ids)] = torch.tensor(ids, dtype=row['responses'].dtype)
++        attn = row['attention_mask'].clone()
++        attn[P:] = 0
++        attn[P:P + len(ids)] = 1
++        out = dict(row)
++        out.update(responses=resp, input_ids=torch.cat([row['prompts'], resp]), attention_mask=attn)
++        return out
++
 +    # ---------------------------------------------------------------- public
 +    def run(self, batch, actor_rollout_wg, meta_info):
 +        cfg, nt = self.cfg, batch.non_tensor_batch
@@ -297,12 +351,23 @@ index 0000000..aac4152
 +        nt['replay_key'] = np.array([''] * n, dtype=object)
 +        nt['replay_row'] = np.array([False] * n, dtype=object)
 +        nt['replay_adv'] = np.array([0.0] * n, dtype=object)
++        nt['replay_op'] = np.array([''] * n, dtype=object)  # add | set | zero, read by apply()
++        logged_sample = cfg.get('logged_sample', True)
++        n_enum = int(cfg.get('enum_products', 0))
++        norm = cfg.get('norm', 'std')
++        combine = cfg.get('combine', 'add')
 +
 +        trajs = defaultdict(dict)  # traj_uid -> {step: row}
 +        for i in range(n):
 +            trajs[nt['traj_uid'][i]][int(nt['step_idx'][i])] = i
 +        failed = [u for u, rows in trajs.items() if float(nt['episode_rewards'][rows[0]]) <= 0]
 +        chosen = [failed[j] for j in self.rng.permutation(len(failed))[:cfg.n_traj]]
++
++        scale = cfg.get('scale', 1.0)
++        if scale == 'batch':  # Q differences in GRPO units: 1 / std of episode success over the batch
++            succ = [float(nt['episode_rewards'][rows[0]]) > 0 for rows in trajs.values()]
++            scale = 1.0 / max(float(np.std(succ, ddof=1)) if len(succ) > 1 else 0.0, 0.25)
++        scale = float(scale)
 +
 +        states = []
 +        for u in chosen:
@@ -313,11 +378,13 @@ index 0000000..aac4152
 +                    break
 +                if t < self.max_steps - 1 and bool(nt['is_action_valid'][i]) and is_decision(nt['env_action'][i]):
 +                    prefix = [nt['env_action'][rows[s]] for s in range(t)]
-+                    states.append(dict(row=i, t=t, prefix=prefix, key=f'{u}:{t}'))
++                    states.append(dict(row=i, t=t, prefix=prefix, key=f'{u}:{t}', uid=u,
++                                       logged_acts=[nt['env_action'][rows[s]] for s in sorted(rows) if s >= t]))
 +                    picked += 1
 +
 +        stats = defaultdict(float)
 +        stats['trajectories'], stats['states'] = len(chosen), len(states)
++        stats['scale'] = scale
 +
 +        def branch_outcome(s):
 +            return float(s['won']), last_product(r[1] for r in s.get('records', [])[s['state']['t']:])
@@ -328,19 +395,30 @@ index 0000000..aac4152
 +                        goal_idx=int(nt['goal_idx'][i]), data_source=nt['data_source'][i],
 +                        src_prompt=batch.batch['prompts'][i].numpy())
 +
-+        # round 1: n_cand policy samples per state, one branch each
-+        round1 = [slot(st) for st in states for _ in range(cfg.n_cand)]
++        # round 1: n_cand policy samples per state, one branch each; optionally one forced branch for the
++        # logged action (instead of reusing the logged branch, which was selected for failing) and for
++        # every product on the page (the policy rarely samples a second product)
++        round1 = []
++        for st in states:
++            orig = nt['env_action'][st['row']]
++            forced = [] if logged_sample else [orig]
++            if n_enum and PRODUCT.match(orig):
++                forced += [a for a in self._page_products(batch.batch['prompts'][st['row']])[:n_enum] if a != orig]
++            st['forced'] = forced
++            round1 += [slot(st) for _ in range(cfg.n_cand)] + [slot(st, force=a) for a in forced]
 +        self._branches(round1, actor_rollout_wg, meta_info, stats)
 +        for st in states:
-+            st['slots'] = [s for s in round1 if s['state'] is st]
-+            st['ok'] = not any(s['bad'] for s in st['slots'])
++            mine = [s for s in round1 if s['state'] is st]
++            st['slots'] = [s for s in mine if s['force'] is None]  # policy samples: these become rows
++            st['ok'] = not any(s['bad'] for s in mine)
 +            stats['restore_fail'] += not st['ok']
 +            outcomes = defaultdict(list)  # action -> [(won, last product clicked)] of its branches
-+            logged = [nt['env_action'][j] for t, j in sorted(trajs[st['key'].rsplit(':', 1)[0]].items()) if t >= st['t']]
-+            outcomes[nt['env_action'][st['row']]].append((0.0, last_product(logged)))  # the logged branch, which failed
-+            for s in st['slots']:
++            if logged_sample:
++                outcomes[nt['env_action'][st['row']]].append((0.0, last_product(st['logged_acts'])))  # the logged branch, which failed
++            for s in mine:
 +                outcomes[s['first_act']].append(branch_outcome(s))
 +            st['outcomes'] = outcomes
++            stats['alt_actions'] += len(set(outcomes) - {nt['env_action'][st['row']]})
 +
 +        # round 2: confirm every action whose branch succeeded; with min_samples, top up every action
 +        # at a state with a success
@@ -357,7 +435,7 @@ index 0000000..aac4152
 +
 +        self.calls += 1
 +        dump = open(cfg.dump, 'a') if cfg.get('dump') else None  # one JSON line per replayed state, for analysis
-+        new_rows = []
++        new_rows, zero = [], set()
 +        for st in states:
 +            if not st['ok']:
 +                continue
@@ -368,33 +446,77 @@ index 0000000..aac4152
 +                q = {a: float(np.mean([w for w, _ in o])) for a, o in st['outcomes'].items()}
 +            orig = nt['env_action'][st['row']]
 +            stats['states_with_success'] += max(q.values()) > 0
-+            stats['flips'] += max((v for a, v in q.items() if a != orig), default=0.0) >= 0.75
-+            adv = step_advantages([q[orig]] + [q[s['first_act']] for s in st['slots']])
++            alt = max((v for a, v in q.items() if a != orig), default=0.0)
++            stats['flips'] += alt >= 0.75
++            on_policy = [q[orig]] + [q[s['first_act']] for s in st['slots']]
++            if norm == 'std':
++                adv = step_advantages(on_policy)
++                adv_of = None
++            else:  # Q(a) - V(s), V = mean Q over the on-policy samples (logged + policy samples), in GRPO units
++                base = float(np.mean(on_policy))
++                adv_of = {a: (v - base) * scale for a, v in q.items()}
++                adv = np.array([adv_of[orig]] + [adv_of[s['first_act']] for s in st['slots']])
++            # the decision at t is to blame and the logged run never got back onto a winning product:
++            # the later steps of the logged run could not have saved it, so they keep no penalty
++            lost = not (last_product(st['logged_acts']) in won_products)
++            flip = alt - q[orig] >= cfg.get('flip_gap', 0.5)
++            zeroed = []
++            if cfg.get('zero_after_flip', False) and flip and lost:
++                zeroed = [j for t, j in trajs[st['uid']].items() if t > st['t']]
++                zero.update(zeroed)
++            stats['flips_zeroing'] += bool(zeroed)
 +            i = st['row']
 +            if dump is not None:
 +                dump.write(json.dumps(dict(
 +                    call=self.calls, key=st['key'], goal_seed=int(nt['goal_seed'][i]), goal_idx=int(nt['goal_idx'][i]),
 +                    t=st['t'], task=st['slots'][0].get('task'), prefix=list(st['prefix']), logged=orig,
-+                    logged_traj=[nt['env_action'][j] for _, j in sorted(trajs[st['key'].rsplit(':', 1)[0]].items())],
++                    logged_traj=[nt['env_action'][j] for _, j in sorted(trajs[st['uid']].items())],
 +                    outcomes={a: [w for w, _ in o] for a, o in st['outcomes'].items()},
 +                    products={a: [p for _, p in o] for a, o in st['outcomes'].items()}, q=q, adv_logged=float(adv[0]),
++                    forced=st['forced'], adv_of=adv_of, flip=bool(flip), lost=bool(lost), zeroed=len(zeroed),
 +                    cands=[dict(act=s['first_act'], won=bool(s['won']), adv=float(a), branch=[r[1] for r in s['records'][st['t']:]],
 +                                text=self.tokenizer.decode(s['row']['responses'], skip_special_tokens=True))
 +                           for s, a in zip(st['slots'], adv[1:])])) + '\n')
 +            nt['replay_key'][i], nt['replay_adv'][i] = st['key'], cfg.step_advantage_w * adv[0]
++            nt['replay_op'][i] = 'set' if combine == 'replace' else 'add'
 +            state_uid = str(uuid.uuid4())
-+            for s, a in zip(st['slots'], adv[1:]):
-+                if cfg.get('drop_zero', False) and a == 0:
-+                    continue
-+                row = {k: s['row'][k] for k in batch.batch.keys()}
-+                over = dict(uid=state_uid, traj_uid=str(uuid.uuid4()), step_idx=st['t'], env_action=s['first_act'],
-+                            is_action_valid=bool(s['valid']), active_masks=True, rewards=0.0,
-+                            episode_rewards=10.0 * s['won'], anchor_obs=s['row'].get('anchor_obs', nt['anchor_obs'][i]),
-+                            replay_key=st['key'], replay_row=True, replay_adv=cfg.step_advantage_w * a)
++
++            def add_row(s_row, act, valid, won, a):
++                row = {k: s_row[k] for k in batch.batch.keys()}
++                over = dict(uid=state_uid, traj_uid=str(uuid.uuid4()), step_idx=st['t'], env_action=act,
++                            is_action_valid=bool(valid), active_masks=True, rewards=0.0,
++                            episode_rewards=10.0 * won, anchor_obs=s_row.get('anchor_obs', nt['anchor_obs'][i]),
++                            replay_key=st['key'], replay_row=True, replay_adv=cfg.step_advantage_w * a, replay_op='set')
 +                for k in nt:  # same element types as the logged rows (np.bool_, not bool: the trainer calls .astype)
 +                    x = nt[k][i]
 +                    row[k] = (type(x)(over[k]) if isinstance(x, (np.generic, int, float)) else over[k]) if k in over else x
 +                new_rows.append(row)
++
++            for s, a in zip(st['slots'], adv[1:]):
++                if cfg.get('drop_zero', False) and a == 0:
++                    continue
++                if cfg.get('drop_invalid', False) and not s['valid']:
++                    stats['dropped_invalid'] += 1
++                    continue
++                add_row(s['row'], s['first_act'], s['valid'], s['won'], a)
++            if cfg.get('forced_rows', False) and adv_of is not None:
++                # enumerated actions the policy did not sample but that beat V(s): the policy's own
++                # reasoning at this state with the better action swapped in
++                sampled = {orig} | {s['first_act'] for s in st['slots']}
++                tmpl = next((s['row'] for s in st['slots'] if s['valid']), None)
++                for act in st['forced']:
++                    if act in sampled or adv_of[act] <= 0 or tmpl is None:
++                        continue
++                    r = self._with_action(tmpl, act)
++                    if r is None:
++                        stats['forced_too_long'] += 1
++                        continue
++                    add_row(r, act, True, q[act] > 0, adv_of[act])
++                    stats['forced_rows'] += 1
++        for j in zero:
++            if nt['replay_op'][j] == '' and bool(nt['is_action_valid'][j]):  # keep the invalid-action penalty
++                nt['replay_op'][j] = 'zero'
++        stats['rows_zeroed'] = sum(nt['replay_op'][j] == 'zero' for j in zero)
 +        stats['rows_added'] = len(new_rows)
 +        if dump is not None:
 +            dump.close()
@@ -405,22 +527,33 @@ index 0000000..aac4152
 +
 +    @staticmethod
 +    def apply(batch):
-+        """Overwrite / add the replay step advantages after compute_advantage."""
++        """Overwrite / add the replay step advantages after compute_advantage.
++        op add: GRPO + replay; set: replay only; zero: GRPO with its penalty removed (max(adv, 0))."""
 +        nt = batch.non_tensor_batch
 +        if 'replay_key' not in nt:
 +            return batch
 +        adv, mask = batch.batch['advantages'], batch.batch['response_mask']
-+        for i in np.nonzero(nt['replay_key'] != '')[0]:
++        keyed = nt['replay_key'] != ''
++        if 'replay_op' in nt:
++            ops = np.where(keyed & (nt['replay_op'] == ''), 'add', nt['replay_op'])
++        else:
++            ops = np.where(keyed, np.where(nt['replay_row'].astype(bool), 'set', 'add'), '')
++        for i in np.nonzero(ops != '')[0]:
 +            v = float(nt['replay_adv'][i]) * mask[i]
-+            adv[i] = v if nt['replay_row'][i] else adv[i] + v
++            if ops[i] == 'set':
++                adv[i] = v
++            elif ops[i] == 'add':
++                adv[i] = adv[i] + v
++            elif ops[i] == 'zero':
++                adv[i] = torch.clamp(adv[i], min=0.0)
 +        batch.batch['advantages'] = adv
 +        batch.batch['returns'] = adv.clone()
 +        return batch
 diff --git a/verl/trainer/config/ppo_trainer.yaml b/verl/trainer/config/ppo_trainer.yaml
-index d0f68ba..a129f8f 100644
+index d0f68ba..bbadcf4 100644
 --- a/verl/trainer/config/ppo_trainer.yaml
 +++ b/verl/trainer/config/ppo_trainer.yaml
-@@ -252,6 +252,17 @@ algorithm:
+@@ -252,6 +252,26 @@ algorithm:
      mode: "mean_norm" # "mean_norm" or "mean_std_norm"
      enable_similarity: False # whether to use similarity-based anchor state grouping in GiGPO (supported for text-only tasks)
      similarity_thresh: 0.95 # similarity threshold for GiGPO (0.0, 1.0)
@@ -434,6 +567,15 @@ index d0f68ba..a129f8f 100644
 +    credit: won       # won | product: a branch also counts if it ended on a product another branch won with
 +    min_samples: 0    # at states with a success, top up every action (the logged one too) to this many branches
 +    drop_zero: False  # do not add branch rows whose step advantage is 0
++    logged_sample: True   # reuse the logged (failed) branch in Q of the logged action; replay3: False
++    enum_products: 0      # also force each of the first K products on the page at product states
++    norm: std             # std: (Q-mean)/std over on-policy samples | mean: (Q - V) * scale
++    scale: 1.0            # with norm=mean: a number or 'batch' (1 / std of episode success)
++    combine: add          # add: logged row = GRPO + replay | replace: replay only
++    zero_after_flip: False  # drop the GRPO penalty of later valid rows once an earlier flip is confirmed
++    flip_gap: 0.5         # Q(best alternative) - Q(logged) that counts as a flip for zero_after_flip
++    forced_rows: False    # with norm=mean: add rows for enumerated actions with positive advantage
++    drop_invalid: False   # do not add policy-sample rows whose action is invalid
 +    dump: ''          # if set, append one JSON line per replayed state to this file
    filter_groups: # DAPO from https://arxiv.org/abs/2503.14476
      enable: False

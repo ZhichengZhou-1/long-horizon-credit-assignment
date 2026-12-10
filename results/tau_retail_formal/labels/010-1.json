@@ -1,0 +1,144 @@
+{
+ "key": "010-1",
+ "stratum": "mixed",
+ "steps": 12,
+ "gt": {
+  "v": [
+   0.5,
+   0.3125,
+   0.25,
+   0.1875,
+   0.4375,
+   0.3125,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   2,
+   3,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 2,
+    "candidates": 0,
+    "confirmed": 0,
+    "rescuing": []
+   },
+   {
+    "step": 3,
+    "candidates": 2,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "confirmed": 2,
+    "rescuing": [
+     {
+      "id": "c3f76fa0a8e",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Great, I understand you want to return order #W5490111 using the credit card and order #W7387996 using PayPal. Let's start with the return for order #W5490111.\n\nTo return the items, I need the list of item IDs for the order. Could you provide me with those, please? If you're not sure, I can guide you through finding them.\nAlso, confirm the item IDs for order #W7387996 for the return process."
+      },
+      "wins": 12
+     }
+    ]
+   }
+  ],
+  "flip": 6
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.5,
+   0.0,
+   1.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 4,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 7,
+    "candidates": 8,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 8,
+    "candidates": 5,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 9,
+    "candidates": 6,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 10,
+    "candidates": 7,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 4
+ },
+ "calls_by_phase": {
+  "mv": 287,
+  "gtv": 1340,
+  "gta": 358,
+  "ma": 159,
+  "proposals": 64
+ }
+}

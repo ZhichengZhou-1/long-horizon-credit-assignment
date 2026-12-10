@@ -1,0 +1,23 @@
+alfworld matched cost: /Users/zhichengzhou/lhca-bench-data/matched_copy/alfworld-W/mix30/matched; 30 of 30 runs with a label; replay variant: replay
+runs 30 (30 tasks), with a ground-truth flip 21
+replay cost per run: mean 5318, min 2121, max 11668; replay / (VinePPO K=4 cost): min 0.60, median 1.05, max 2.29
+VinePPO at matched cost: draws per state mean 4.83 (min 2.34, max 9.14); spent / budget mean 0.997; capped (passes ran out first) 0 runs []
+
+method (runs with a ground-truth flip)      calls/run   runs | exact              within 1           within 2          
+replay                                           5318     21 |  24% [  5,  43]     33% [ 14,  52]     43% [ 24,  62]   
+VinePPO-style, matched cost                      5306     21 |  14% [  0,  29]     24% [  5,  43]     24% [  5,  43]   
+VinePPO-style, matched cost, smoothed            5306     21 |  14% [  0,  29]     29% [ 10,  52]     33% [ 14,  57]   
+VinePPO-style K=1                                1080     21 |  10% [  0,  24]     19% [  5,  38]     19% [  5,  38]   
+VinePPO-style K=2                                2143     21 |  10% [  0,  24]     19% [  5,  38]     24% [ 10,  43]   
+VinePPO-style K=3                                3204     21 |  14% [  0,  29]     19% [  5,  38]     19% [  5,  38]   
+VinePPO-style K=4                                4260     21 |   0% [  0,   0]      5% [  0,  14]      5% [  0,  14]   
+VinePPO-style K=5                                5651      8 |  12% [  0,  38]     38% [ 12,  75]     38% [ 12,  75]   
+VinePPO-style K=6                                7076      4 |  25% [  0,  75]     50% [  0, 100]     50% [  0, 100]   
+VinePPO-style K=7                                8210      2 |   0% [  0,   0]     50% [  0, 100]     50% [  0, 100]   
+VinePPO-style K=8                                9674      1 |   0% [  0,   0]    100% [100, 100]    100% [100, 100]   
+
+PRIMARY   [replay] - [VinePPO-style, matched cost]: tol 0 +10 [-14, +33]   tol 1 +10 [-19, +38]   tol 2 +19 [-5, +43]
+secondary [replay] - [VinePPO-style, matched cost, smoothed]: tol 0 +10 [-10, +29]   tol 1 +5 [-14, +29]   tol 2 +10 [-10, +29]
+
+by task kind (exact):
+  None         runs  21 (21 tasks) | replay  24% [  5,  43] | matched  14% [  0,  29] | diff +10 [-14, +33]

@@ -1,0 +1,187 @@
+{
+ "key": "005-1",
+ "stratum": "mixed",
+ "steps": 28,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.125,
+   0.5,
+   0.3125,
+   0.5625,
+   0.5,
+   0.4375,
+   0.625,
+   0.5625,
+   0.5625,
+   0.5,
+   0.5,
+   0.25,
+   0.125,
+   0.4375,
+   0.0625,
+   0.375,
+   0.1875,
+   0.125,
+   0.0625,
+   0.0625,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   11,
+   12,
+   14,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "scanned": [
+   {
+    "step": 11,
+    "candidates": 11,
+    "confirmed": 6,
+    "rescuing": [
+     {
+      "id": "c5160481a15",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Certainly! We can return the water bottle and then exchange it for a larger one. Let's start by identifying the water bottle in your recent orders. Could you provide the order ID for the water bottle, or any additional details about it, such as the product ID or item ID? If you're unsure, I can try to find it based on the description you provide."
+      },
+      "wins": 8
+     },
+     {
+      "id": "cf497a1e2e5",
+      "source": "policy",
+      "name": "get_user_details",
+      "kwargs": {
+       "user_id": "mei_kovacs_8020"
+      },
+      "wins": 9
+     }
+    ]
+   }
+  ],
+  "flip": 11
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   14,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "scanned": [
+   {
+    "step": 14,
+    "candidates": 10,
+    "screen_wins": 2,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 15,
+    "candidates": 7,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 17,
+    "candidates": 13,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 18,
+    "candidates": 10,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 19,
+    "candidates": 10,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 20,
+    "candidates": 11,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 14
+ },
+ "calls_by_phase": {
+  "mv": 1214,
+  "gtv": 4892,
+  "gta": 1569,
+  "ma": 661,
+  "proposals": 56
+ }
+}

@@ -13,14 +13,12 @@ Usage:
 import argparse
 import collections
 import concurrent.futures as cf
-import hashlib
 import json
 import os
 import sys
-import threading
 import time
 
-import requests
+from policy_client import call_llm, stable_seed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -28,7 +26,6 @@ from agent import MAX_STEPS, AgentState, project, project_lenient  # noqa: E402
 from webshop_env import h, make_env  # noqa: E402
 from web_agent_site.envs.web_agent_text_env import WebAgentTextEnv  # noqa: E402
 
-_local = threading.local()
 
 
 def parse_tasks(spec):
@@ -37,32 +34,6 @@ def parse_tasks(spec):
         a, _, b = part.partition('-')
         out += list(range(int(a), int(b) + 1)) if b else [int(a)]
     return out
-
-
-def stable_seed(*parts):
-    return int(hashlib.sha1(json.dumps(parts).encode()).hexdigest()[:8], 16) % (2 ** 31)
-
-
-def call_llm(args, prompt, seed):
-    if not hasattr(_local, 'session'):
-        _local.session = requests.Session()
-    body = {'model': args.model, 'messages': [{'role': 'user', 'content': prompt}],
-            'temperature': args.temperature, 'top_p': 1.0, 'max_tokens': args.max_tokens, 'seed': seed,
-            # verl-agent rollout sampling (top_k=-1, no repetition penalty). Set explicitly: by default
-            # vLLM fills unset params from the model's generation_config (Qwen2.5: top_k=20,
-            # repetition_penalty=1.05), which made 7B write "[action>" and 1.5B reason in Chinese.
-            'top_k': -1, 'repetition_penalty': 1.0}
-    try:
-        r = _local.session.post(f'{args.base_url}/chat/completions', json=body, timeout=900)
-        r.raise_for_status()
-        d = r.json()
-        c = d['choices'][0]
-        return {'text': c['message']['content'] or '', 'finish': c['finish_reason'],
-                'prompt_tokens': d['usage']['prompt_tokens'],
-                'completion_tokens': d['usage']['completion_tokens'], 'error': None}
-    except Exception as e:  # e.g. prompt longer than max-model-len: counts as an invalid action
-        return {'text': '', 'finish': 'error', 'prompt_tokens': 0, 'completion_tokens': 0,
-                'error': f'{type(e).__name__}: {str(e)[:300]}'}
 
 
 class Episode:

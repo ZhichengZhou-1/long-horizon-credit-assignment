@@ -1,0 +1,154 @@
+{
+ "key": "025-0",
+ "stratum": "mixed",
+ "steps": 15,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.6875,
+   0.5625,
+   0.5625,
+   0.6875,
+   0.625,
+   0.625,
+   0.625,
+   0.4375,
+   0.5,
+   0.25,
+   0.1875,
+   0.375,
+   0.375,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   9,
+   10,
+   13,
+   14,
+   15
+  ],
+  "scanned": [
+   {
+    "step": 9,
+    "candidates": 7,
+    "confirmed": 3,
+    "rescuing": [
+     {
+      "id": "c99b2a2a4e1",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W2575533"
+      },
+      "wins": 13
+     },
+     {
+      "id": "c68649d5323",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W5565470"
+      },
+      "wins": 8
+     },
+     {
+      "id": "c591c0deab9",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W7181492"
+      },
+      "wins": 10
+     }
+    ]
+   }
+  ],
+  "flip": 9
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   9,
+   10,
+   13,
+   14,
+   15
+  ],
+  "scanned": [
+   {
+    "step": 9,
+    "candidates": 7,
+    "screen_wins": 4,
+    "accepted": {
+     "id": "c591c0deab9",
+     "source": "lookup",
+     "name": "get_order_details"
+    },
+    "original": {
+     "wins": 3,
+     "losses": 5,
+     "accepted": false
+    }
+   },
+   {
+    "step": 10,
+    "candidates": 9,
+    "screen_wins": 5,
+    "accepted": {
+     "id": "cf0cf4778ae",
+     "source": "policy",
+     "name": "respond"
+    },
+    "original": {
+     "wins": 3,
+     "losses": 1,
+     "accepted": false
+    }
+   },
+   {
+    "step": 13,
+    "candidates": 8,
+    "screen_wins": 5,
+    "accepted": {
+     "id": "c6c89c12bf4",
+     "source": "policy",
+     "name": "respond"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 13,
+  "blame": 13
+ },
+ "calls_by_phase": {
+  "mv": 508,
+  "gtv": 1950,
+  "gta": 545,
+  "ma": 289,
+  "mc": 97,
+  "proposals": 24
+ }
+}

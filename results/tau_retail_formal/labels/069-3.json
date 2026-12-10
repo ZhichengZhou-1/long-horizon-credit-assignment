@@ -1,0 +1,121 @@
+{
+ "key": "069-3",
+ "stratum": "mixed",
+ "steps": 16,
+ "gt": {
+  "v": [
+   0.1875,
+   0.25,
+   0.375,
+   0.4375,
+   0.375,
+   0.25,
+   0.5,
+   0.125,
+   0.4375,
+   0.5,
+   0.5625,
+   0.375,
+   0.4375,
+   0.6875,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   14,
+   15,
+   16
+  ],
+  "scanned": [
+   {
+    "step": 14,
+    "candidates": 5,
+    "confirmed": 5,
+    "rescuing": [
+     {
+      "id": "cd22178d052",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Certainly, we can cancel the pending order `#W2417020`. To confirm, you want to cancel this order because you no longer need it. The reason for cancellation should be either 'no longer needed' or 'ordered by mistake'. \n\nCould you please confirm the order ID and the reason for cancellation? Please type \"yes\" to confirm the cancellation.\nOrder ID: `#W2417020`\nReason: `no longer needed`"
+      },
+      "wins": 16
+     },
+     {
+      "id": "c38c95babbe",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Certainly! We can cancel the pending order `#W2417020`. Before we proceed, could you confirm the order ID `#W2417020` and the reason for cancellation? The reasons could be either \"no longer needed\" or \"ordered by mistake.\"\n\nPlease confirm by typing \"yes\" to proceed, and provide the reason for cancellation.\nAlso, let me know if you have a preferred payment method for the refund, either a gift card or a credit card."
+      },
+      "wins": 16
+     },
+     {
+      "id": "c78e4c9e773",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W5605613"
+      },
+      "wins": 14
+     }
+    ]
+   }
+  ],
+  "flip": 14
+ },
+ "replay": {
+  "v": [
+   1.0,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   14,
+   15,
+   16
+  ],
+  "scanned": [
+   {
+    "step": 14,
+    "candidates": 5,
+    "screen_wins": 4,
+    "accepted": {
+     "id": "cd22178d052",
+     "source": "policy",
+     "name": "respond"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 14,
+  "blame": 14
+ },
+ "calls_by_phase": {
+  "mv": 599,
+  "gtv": 2667,
+  "gta": 279,
+  "ma": 32,
+  "mc": 15,
+  "proposals": 8
+ }
+}

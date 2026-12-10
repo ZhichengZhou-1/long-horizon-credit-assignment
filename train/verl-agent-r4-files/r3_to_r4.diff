@@ -1,0 +1,106 @@
+--- verl-agent-r3/verl/trainer/config/ppo_trainer.yaml	2026-11-25 18:40:40.000000000 +0000
++++ verl-agent-r4/verl/trainer/config/ppo_trainer.yaml	2026-11-27 14:57:00.079688716 +0000
+@@ -271,6 +271,9 @@
+     flip_gap: 0.5         # Q(best alternative) - Q(logged) that counts as a flip for zero_after_flip
+     forced_rows: False    # with norm=mean: add rows for enumerated actions with positive advantage
+     drop_invalid: False   # do not add policy-sample rows whose action is invalid
++    mixed_only: False     # replay only failed trajectories whose group has a success
++    base: on_policy       # with norm=mean: V over on_policy samples | all actions tried (enumerated too)
++    enum_topup: True      # False: min_samples skips enumerated products that lost their one branch
+     dump: ''          # if set, append one JSON line per replayed state to this file
+   filter_groups: # DAPO from https://arxiv.org/abs/2503.14476
+     enable: False
+--- verl-agent-r3/agent_system/replay/webshop_replay.py	2026-11-25 18:40:40.000000000 +0000
++++ verl-agent-r4/agent_system/replay/webshop_replay.py	2026-11-27 14:57:00.076598964 +0000
+@@ -36,6 +36,15 @@
+                     become rows too (the policy's reasoning at the state, action swapped); off-policy
+     drop_invalid    policy-sample rows with an invalid action are not added (their penalty would be lost)
+ 
++replay4 options (replay3f replayed half its states on tasks no branch could solve, and at product states the
++policy samples the logged product ~4.5 of 5 times, so Q(logged) = V and the logged row got advantage 0):
++    mixed_only      replay only failed trajectories whose group (same task) has a success
++    base=all        with norm=mean: V = mean Q over every action tried at the state, the enumerated
++                    products too (default on_policy: logged + policy samples)
++    enum_topup=False min_samples tops up only the on-policy actions and the enumerated products that won;
++                    an enumerated product that lost its one branch keeps it (in the first replay4 check a
++                    third of all branches were top-ups of such products, all of them lost)
++
+ Usage in the trainer: `batch, metrics = replay.run(batch, ...)` right after the rollout,
+ `batch = replay.apply(batch)` right after compute_advantage.
+ """
+@@ -251,7 +260,10 @@
+         trajs = defaultdict(dict)  # traj_uid -> {step: row}
+         for i in range(n):
+             trajs[nt['traj_uid'][i]][int(nt['step_idx'][i])] = i
+-        failed = [u for u, rows in trajs.items() if float(nt['episode_rewards'][rows[0]]) <= 0]
++        won = lambda rows: float(nt['episode_rewards'][rows[0]]) > 0
++        solved = {nt['uid'][rows[0]] for rows in trajs.values() if won(rows)}  # groups with a success
++        failed = [u for u, rows in trajs.items() if not won(rows)
++                  and (not cfg.get('mixed_only', False) or nt['uid'][rows[0]] in solved)]
+         chosen = [failed[j] for j in self.rng.permutation(len(failed))[:cfg.n_traj]]
+ 
+         scale = cfg.get('scale', 1.0)
+@@ -275,6 +287,7 @@
+ 
+         stats = defaultdict(float)
+         stats['trajectories'], stats['states'] = len(chosen), len(states)
++        stats['failed_candidates'] = len(failed)
+         stats['scale'] = scale
+ 
+         def branch_outcome(s):
+@@ -317,9 +330,12 @@
+         for st in states:
+             if not st['ok'] or not any(w for o in st['outcomes'].values() for w, _ in o):
+                 continue
++            onpol = {nt['env_action'][st['row']]} | {s['first_act'] for s in st['slots']}
+             for a, o in st['outcomes'].items():
+-                k = cfg.confirm if any(w for w, _ in o) else 0
+-                round2 += [slot(st, force=a) for _ in range(max(k, cfg.get('min_samples', 0) - len(o)))]
++                won_any = any(w for w, _ in o)
++                k = cfg.confirm if won_any else 0
++                m = cfg.get('min_samples', 0) if (cfg.get('enum_topup', True) or a in onpol or won_any) else 0
++                round2 += [slot(st, force=a) for _ in range(max(k, m - len(o)))]
+         self._branches(round2, actor_rollout_wg, meta_info, stats)
+         for s in round2:
+             s['state']['outcomes'][s['force']].append(branch_outcome(s))
+@@ -344,7 +360,7 @@
+                 adv = step_advantages(on_policy)
+                 adv_of = None
+             else:  # Q(a) - V(s), V = mean Q over the on-policy samples (logged + policy samples), in GRPO units
+-                base = float(np.mean(on_policy))
++                base = float(np.mean(list(q.values()) if cfg.get('base', 'on_policy') == 'all' else on_policy))
+                 adv_of = {a: (v - base) * scale for a, v in q.items()}
+                 adv = np.array([adv_of[orig]] + [adv_of[s['first_act']] for s in st['slots']])
+             # the decision at t is to blame and the logged run never got back onto a winning product:
+@@ -424,6 +440,7 @@
+         if 'replay_key' not in nt:
+             return batch
+         adv, mask = batch.batch['advantages'], batch.batch['response_mask']
++        before = adv.clone()
+         keyed = nt['replay_key'] != ''
+         if 'replay_op' in nt:
+             ops = np.where(keyed & (nt['replay_op'] == ''), 'add', nt['replay_op'])
+@@ -439,4 +456,23 @@
+                 adv[i] = torch.clamp(adv[i], min=0.0)
+         batch.batch['advantages'] = adv
+         batch.batch['returns'] = adv.clone()
++        # DIAG: how much of the token-mean policy-gradient weight sum |A| comes from replay
++        m = mask.float()
++        added = nt['replay_row'].astype(bool)
++        orig = ~added
++        def S(a, rows):
++            r = torch.as_tensor(np.asarray(rows, dtype=bool))
++            return float((a[r].abs() * m[r]).sum()) if r.any() else 0.0
++        def nz(a, rows):
++            r = torch.as_tensor(np.asarray(rows, dtype=bool))
++            return int(((a[r].abs() * m[r]).sum(-1) > 0).sum()) if r.any() else 0
++        is_set = orig & (ops == 'set'); is_add = orig & (ops == 'add'); is_zero = ops == 'zero'
++        d = dict(rows=len(adv), orig_rows=int(orig.sum()), added_rows=int(added.sum()), tokens=float(m.sum()),
++                 tok_added=float(m[torch.as_tensor(added)].sum()),
++                 S_after=S(adv, np.ones(len(adv), bool)), S_grpo_orig=S(before, orig), S_after_orig=S(adv, orig),
++                 S_added=S(adv, added), S_set_before=S(before, is_set), S_set_after=S(adv, is_set),
++                 S_add_after=S(adv, is_add), S_zero_before=S(before, is_zero), S_zero_after=S(adv, is_zero),
++                 change_orig=S(adv - before, orig), n_set=int(is_set.sum()), n_zero=int(is_zero.sum()),
++                 nz_grpo_orig=nz(before, orig), nz_added=nz(adv, added), nz_set_after=nz(adv, is_set))
++        print('REPLAY_DIAG ' + json.dumps(d), flush=True)
+         return batch

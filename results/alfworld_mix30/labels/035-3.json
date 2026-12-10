@@ -1,0 +1,252 @@
+{
+ "key": "035-3",
+ "steps": 50,
+ "gt": {
+  "v": [
+   0.75,
+   0.6875,
+   0.8125,
+   0.75,
+   0.875,
+   0.75,
+   0.625,
+   0.875,
+   0.625,
+   0.8125,
+   0.9375,
+   0.8125,
+   1.0,
+   0.625,
+   0.625,
+   0.625,
+   0.4375,
+   0.6875,
+   0.6875,
+   0.8125,
+   0.5625,
+   0.875,
+   0.6875,
+   0.5625,
+   0.75,
+   0.75,
+   0.6875,
+   0.5625,
+   0.625,
+   0.75,
+   0.9375,
+   0.8125,
+   0.4375,
+   0.25,
+   0.125,
+   0.125,
+   0.0,
+   0.0625,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0625,
+   0.375,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 33,
+    "alternatives": 19,
+    "confirmed": 8,
+    "best": {
+     "examine toilet 1": 10,
+     "take soapbar 1 from toilet 1": 10,
+     "take soapbar 3 from toilet 1": 10
+    },
+    "rescuing": []
+   },
+   {
+    "step": 34,
+    "alternatives": 18,
+    "confirmed": 6,
+    "best": {
+     "take soapbar 1 from toilet 1": 10,
+     "take soapbar 2 from toilet 1": 10,
+     "examine toilet 1": 9
+    },
+    "rescuing": []
+   },
+   {
+    "step": 35,
+    "alternatives": 13,
+    "confirmed": 4,
+    "best": {
+     "go to toilet 1": 9,
+     "go to cabinet 2": 4,
+     "go to cabinet 1": 3
+    },
+    "rescuing": []
+   },
+   {
+    "step": 36,
+    "alternatives": 13,
+    "confirmed": 0,
+    "best": {},
+    "rescuing": []
+   },
+   {
+    "step": 37,
+    "alternatives": 15,
+    "confirmed": 1,
+    "best": {
+     "go to toilet 1": 6
+    },
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   0.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   32,
+   38,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 32,
+    "alternatives": 15,
+    "screen_wins": 7,
+    "accepted": [
+     "go to sinkbasin 1"
+    ],
+    "original": {
+     "wins": 3,
+     "losses": 4,
+     "accepted": false
+    }
+   },
+   {
+    "step": 38,
+    "alternatives": 13,
+    "screen_wins": 1,
+    "accepted": [],
+    "original": null
+   },
+   {
+    "step": 40,
+    "alternatives": 15,
+    "screen_wins": 0,
+    "accepted": [],
+    "original": null
+   },
+   {
+    "step": 41,
+    "alternatives": 15,
+    "screen_wins": 1,
+    "accepted": [],
+    "original": null
+   },
+   {
+    "step": 42,
+    "alternatives": 15,
+    "screen_wins": 0,
+    "accepted": [],
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 32
+ },
+ "calls_by_phase": {
+  "mv": 3437,
+  "gtv": 14035,
+  "gta": 7473,
+  "ma": 1095,
+  "mc": 109
+ }
+}

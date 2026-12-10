@@ -1,0 +1,51 @@
+WebShop matched cost: GT /Users/zhichengzhou/lhca-bench-data/grpo1.5b_s0_150/reeval_all; 40 failed runs in the GT sample, 33 with a GT flip
+adaptive replay cost per run (mean over draws): mean 662; VinePPO rollouts per state at matched cost: mean 15.8 (min 9.2, max 19.8); spent / budget mean 0.955
+capped (pools ran out before the budget on at least one draw): 20 of 40 runs; with a GT flip: 18; share of all draws capped: 0.25
+
+ties random (PRIMARY)
+  adaptive replay                   662 calls | first flip 23.2/33   70% [ 55,  84] | any flip 29.2/33   88% [ 78,  96]
+  VinePPO-style, matched cost       634 calls | first flip 23.5/33   71% [ 55,  85] | any flip 25.2/33   77% [ 62,  90]
+  replay - VinePPO: first flip   -1 pts [ -14,  +12], any flip  +12 pts [  -4,  +28]
+    on always-fail ( 7 runs with a flip): first flip replay  84% [ 54, 100], VinePPO  61% [ 24, 100], diff  +23 pts [  -7,  +57]
+    on mixed       (26 runs with a flip): first flip replay  66% [ 49,  83], VinePPO  74% [ 56,  90], diff   -7 pts [ -22,   +6]
+
+ties earliest
+  adaptive replay                   662 calls | first flip 23.5/33   71% [ 56,  84] | any flip 29.3/33   89% [ 78,  97]
+  VinePPO-style, matched cost       634 calls | first flip 25.0/33   76% [ 60,  90] | any flip 26.3/33   80% [ 66,  92]
+  replay - VinePPO: first flip   -5 pts [ -21,  +12], any flip   +8 pts [  -6,  +24]
+    on always-fail ( 7 runs with a flip): first flip replay  86% [ 63, 100], VinePPO  57% [ 17, 100], diff  +29 pts [  -7,  +67]
+    on mixed       (26 runs with a flip): first flip replay  67% [ 49,  83], VinePPO  81% [ 64,  96], diff  -15 pts [ -32,   +2]
+
+WebShop matched cost: GT /Users/zhichengzhou/lhca-bench-data/grpo1.5b_s0_150/reeval_all_af; 32 failed runs in the GT sample, 25 with a GT flip
+adaptive replay cost per run (mean over draws): mean 442; VinePPO rollouts per state at matched cost: mean 13.4 (min 3.3, max 19.6); spent / budget mean 0.993
+capped (pools ran out before the budget on at least one draw): 4 of 32 runs; with a GT flip: 4; share of all draws capped: 0.01
+
+ties random (PRIMARY)
+  adaptive replay                   442 calls | first flip 22.6/25   90% [ 79,  98] | any flip 23.6/25   94% [ 87,  99]
+  VinePPO-style, matched cost       439 calls | first flip 10.7/25   43% [ 28,  58] | any flip 10.9/25   44% [ 28,  59]
+  replay - VinePPO: first flip  +47 pts [ +30,  +64], any flip  +51 pts [ +34,  +67]
+    on always-fail (25 runs with a flip): first flip replay  90% [ 79,  98], VinePPO  43% [ 28,  58], diff  +47 pts [ +30,  +64]
+
+ties earliest
+  adaptive replay                   442 calls | first flip 22.4/25   90% [ 79,  98] | any flip 23.4/25   94% [ 86,  99]
+  VinePPO-style, matched cost       439 calls | first flip 8.7/25    35% [ 16,  55] | any flip 8.7/25    35% [ 16,  55]
+  replay - VinePPO: first flip  +55 pts [ +32,  +77], any flip  +59 pts [ +39,  +79]
+    on always-fail (25 runs with a flip): first flip replay  90% [ 79,  98], VinePPO  35% [ 16,  55], diff  +55 pts [ +32,  +77]
+
+WebShop matched cost: GT /Users/zhichengzhou/lhca-bench-data/reeval_all; 40 failed runs in the GT sample, 32 with a GT flip
+adaptive replay cost per run (mean over draws): mean 670; VinePPO rollouts per state at matched cost: mean 14.3 (min 6.3, max 19.7); spent / budget mean 0.924
+capped (pools ran out before the budget on at least one draw): 18 of 40 runs; with a GT flip: 18; share of all draws capped: 0.29
+
+ties random (PRIMARY)
+  adaptive replay                   670 calls | first flip 26.5/32   83% [ 69,  94] | any flip 27.1/32   84% [ 71,  96]
+  VinePPO-style, matched cost       633 calls | first flip 17.2/32   53% [ 37,  69] | any flip 20.6/32   64% [ 49,  78]
+  replay - VinePPO: first flip  +30 pts [ +10,  +49], any flip  +21 pts [  +4,  +38]
+    on always-fail (14 runs with a flip): first flip replay  93% [ 77, 100], VinePPO  26% [ 11,  45], diff  +68 pts [ +47,  +84]
+    on mixed       (18 runs with a flip): first flip replay  74% [ 53,  91], VinePPO  74% [ 53,  93], diff   -1 pts [ -23,  +22]
+
+ties earliest
+  adaptive replay                   670 calls | first flip 26.5/32   82% [ 69,  94] | any flip 27.1/32   84% [ 71,  96]
+  VinePPO-style, matched cost       633 calls | first flip 15.1/32   46% [ 29,  65] | any flip 18.1/32   56% [ 38,  74]
+  replay - VinePPO: first flip  +36 pts [ +14,  +58], any flip  +29 pts [  +9,  +49]
+    on always-fail (14 runs with a flip): first flip replay  93% [ 77, 100], VinePPO  14% [  0,  36], diff  +79 pts [ +55, +100]
+    on mixed       (18 runs with a flip): first flip replay  74% [ 53,  91], VinePPO  72% [ 49,  91], diff   +2 pts [ -22,  +27]

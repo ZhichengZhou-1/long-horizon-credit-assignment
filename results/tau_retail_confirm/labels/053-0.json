@@ -1,0 +1,106 @@
+{
+ "key": "053-0",
+ "stratum": "mixed",
+ "steps": 15,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5625,
+   0.4375,
+   0.125,
+   0.1875,
+   0.25,
+   0.5,
+   0.8125,
+   0.375,
+   0.6875,
+   0.5625,
+   0.375,
+   0.25,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "scanned": [
+   {
+    "step": 11,
+    "candidates": 2,
+    "confirmed": 1,
+    "rescuing": [
+     {
+      "id": "c022555622e",
+      "source": "policy",
+      "name": "get_user_details",
+      "kwargs": {
+       "user_id": "sofia_li_9219"
+      },
+      "wins": 15
+     }
+    ]
+   }
+  ],
+  "flip": 11
+ },
+ "replay": {
+  "v": [
+   0.0,
+   1.0,
+   0.5,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "scanned": [
+   {
+    "step": 11,
+    "candidates": 2,
+    "screen_wins": 2,
+    "accepted": {
+     "id": "c022555622e",
+     "source": "policy",
+     "name": "get_user_details"
+    },
+    "original": {
+     "wins": 1,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 11,
+  "blame": 11
+ },
+ "calls_by_phase": {
+  "mv": 574,
+  "gtv": 2036,
+  "gta": 146,
+  "ma": 90,
+  "mc": 37,
+  "proposals": 8
+ }
+}

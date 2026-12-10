@@ -1,0 +1,137 @@
+{
+ "key": "065-0",
+ "stratum": "mixed",
+ "steps": 30,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.875,
+   0.8125,
+   0.8125,
+   0.75,
+   0.6875,
+   0.75,
+   0.5,
+   0.75,
+   0.6875,
+   0.6875,
+   0.8125,
+   0.75,
+   0.75,
+   0.9375,
+   0.6875,
+   0.6875,
+   0.5625,
+   0.875,
+   0.6875,
+   0.8125,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.9375,
+   0.8125,
+   0.5625,
+   0.4375,
+   0.0
+  ],
+  "candidates": [
+   30
+  ],
+  "scanned": [
+   {
+    "step": 30,
+    "candidates": 4,
+    "confirmed": 2,
+    "rescuing": [
+     {
+      "id": "c5a982f97ef",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Great! Now that the order status has been updated to 'return requested', the next step is to process the refund to your gift card.\n\nSince we can't directly process the refund through the available functions, I will guide you through the manual process:\n\n1. **Wait for Processing:**\n   - The support team will review your request and process the refund. This typically takes 5-7 business days.\n\n2. **Monitor Your Gift Card Balance:**\n   - Keep an eye on your gift card balance to ensure the refund is credited.\n\nIf you need any further assistance or have any questions during this process, feel free to reach out. Safe returning!\n\nThank you for your patience and cooperation."
+      },
+      "wins": 15
+     },
+     {
+      "id": "c6ee58e0b74",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Great! Since the support team has updated the order status to 'return requested', the next step is to process the refund to your gift card.\n\nHere’s what will happen next:\n\n1. **Refund Processing:**\n   - The refund will be processed to your gift card `gift_card_2582853` within 5-7 business days.\n\n2. **Confirmation:**\n   - You will receive an email confirming the return and the expected refund date.\n\nIf you haven’t received the email within a few days, you can check your account or contact our support team for further confirmation.\n\nThank you for your patience, and I hope this helps! If you have any other questions or need further assistance, feel free to ask. Safe returning!"
+      },
+      "wins": 15
+     }
+    ]
+   }
+  ],
+  "flip": 30
+ },
+ "replay": {
+  "v": [
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   0.5,
+   1.0,
+   0.5,
+   0.0
+  ],
+  "candidates": [
+   30
+  ],
+  "scanned": [
+   {
+    "step": 30,
+    "candidates": 4,
+    "screen_wins": 2,
+    "accepted": {
+     "id": "c5a982f97ef",
+     "source": "policy",
+     "name": "respond"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true,
+     "terminal": true
+    }
+   }
+  ],
+  "flip": 30,
+  "blame": 30
+ },
+ "calls_by_phase": {
+  "mv": 1257,
+  "gtv": 4872,
+  "gta": 0,
+  "ma": 0,
+  "proposals": 8
+ }
+}

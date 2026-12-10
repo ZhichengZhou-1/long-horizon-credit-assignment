@@ -1,0 +1,161 @@
+{
+ "key": "075-2",
+ "stratum": "mixed",
+ "steps": 20,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.375,
+   0.1875,
+   0.25,
+   0.25,
+   0.25,
+   0.375,
+   0.0625,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "scanned": [
+   {
+    "step": 3,
+    "candidates": 7,
+    "confirmed": 2,
+    "rescuing": [
+     {
+      "id": "cbe73406542",
+      "source": "lookup",
+      "name": "get_user_details",
+      "kwargs": {
+       "user_id": "liam_moore_4057"
+      },
+      "wins": 8
+     }
+    ]
+   }
+  ],
+  "flip": 3
+ },
+ "replay": {
+  "v": [
+   1.0,
+   0.0,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   1.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "scanned": [
+   {
+    "step": 9,
+    "candidates": 10,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 10,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 11,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 12,
+    "candidates": 6,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 13,
+    "candidates": 8,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 14,
+    "candidates": 5,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 9
+ },
+ "calls_by_phase": {
+  "mv": 1010,
+  "gtv": 3794,
+  "gta": 524,
+  "ma": 472,
+  "proposals": 56
+ }
+}

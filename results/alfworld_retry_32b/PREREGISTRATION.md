@@ -1,0 +1,66 @@
+# ALFWorld with the 32B policy (format retry) — fixed before running
+
+Written 2026-12-09, before the sample was drawn and before any draw of this run was made.
+
+**Why.** This tests whether replay still localizes better than VinePPO-style at the same cost on ALFWorld when the
+policy is a large model: untrained Qwen2.5-32B-Instruct-AWQ, the ALFWorld 32B cell of the model grid in
+`results/matched_cost/PLAN.md`. It is the ALFWorld counterpart of `results/tau_retail_32b`. The ground truth, replay
+and VinePPO-style rules are those of the mix30 run (`results/alfworld_mix30/PREREGISTRATION.md`); only the policy and
+the sample change. The mix30 run at matched cost gave replay 24% vs VinePPO-style 14% exact, +10 [-14, +33], 21 runs
+with a flip (`results/matched_cost/RESULTS.md`). The paper does not claim a trend across model sizes (decided with the
+user 2026-12-09). The user asked on 2026-12-09 to run this after the tau-bench 32B run.
+
+**Hypothesis.** On mixed-game failed runs of the 32B policy, replay finds the earliest flip exactly more often than
+VinePPO-style at matched cost (largest one-step drop).
+
+**Policy.** The 32B retry pilot (`alfworld-W/retry/32b/results`, job 8829113): 100 valid_seen games x 4, 61.5%
+success; games 24 always-fail, 28 mixed, 48 always-win; 1.21 policy calls per step; 106 of 11,667 steps (0.9%) still
+invalid after 5 attempts. Qwen2.5-32B-Instruct-AWQ (float16, 4k window), verl-agent ALFWorld prompt (history 2),
+temperature 1.0, top_p 1, max 512 tokens, 50 steps; an output that does not parse to an admissible action is sampled
+again with a new seed derived from the step's seed, up to 4 more times (`credit/alfworld_retry.py`, RETRIES = 4); if
+every attempt fails the last one is kept. The ground truth and all methods use this policy. vLLM 0.8.5.post1, one RTX
+A6000 per job.
+
+**Sample (fixed).** `sample.json` in this folder, drawn by
+`credit/alfworld_retry.py sample --n-mixed 28 --n-fail 0` (seed 20261206, the mix30 rule): all 28 mixed games
+(1-3 of 4 episodes failed), one failed run per game chosen at random (sha256
+4cb331754aaffae981aaa926a75a7fe86cfa7ea0c9f9a7fbe365dc0996360dbb, job 8832249; all 28 runs time out at 50 steps).
+No game is excluded: no value curve of this
+policy was looked at. Always-fail games are left out, as in mix30. Runs are not added, dropped or replaced.
+
+**Ground truth (as mix30).** Steps are 1-based: step j is the logged action in state s_{j-1}. V(s) = policy success
+rate from s (16 draws per state, phase `gtv`). Candidate steps: V(s_j) <= 0.25 and the mean of V(s_j) .. V(s_{j+4})
+<= 0.25 (V of the final state of a failed run = 0). Scan the first 5 candidates in order; at s_{j-1} every other
+admissible action gets 4 draws, those with >= 2 wins get 12 more (phase `gta`); a flip needs one alternative with
+>= 12 of 16 wins. Earliest flip = the first scanned candidate with a flip; runs without one have no flip.
+
+**Methods (independent seeds).**
+- **Replay (as mix30):** its own value curve with 2 draws per state (phase `mv`, reps 0-1) and the same candidate
+  rule; at each of its first 5 candidates, one draw per alternative; a winning alternative continues until 6 wins
+  (accept) or 2 losses (reject); after an accepted alternative, fresh draws of the logged action's value V(s_j) until
+  6 losses (accept) or 3 wins (reject). Blame = first candidate with both accepted; else its first candidate; else
+  none. Cost B_r = its value draws (reps 0-1), alternative draws and check draws, in policy calls including retries.
+- **VinePPO-style at matched cost (primary comparison):** per run, the method value draws in random passes over the
+  states until B_r is spent (`results/matched_cost/PLAN.md`: pass order seeded by run key and pass, stop before the
+  first draw that would exceed the budget, up to 10 passes, V of the final state = 0); blame = largest one-step drop,
+  ties to the earliest step.
+- Secondary: the same at matched cost with the 5-state smoothed drop; VinePPO-style at a fixed K = 1..4 draws per
+  state.
+
+**Primary outcome.** Runs with a ground-truth flip: exact hit of the earliest flip, replay minus VinePPO-style at
+matched cost, paired, 95% interval from a bootstrap over runs (one run per game; 2000 resamples, seed 0). Confirmed if
+the lower bound is above 0. With 28 runs and mix30's flip rate (21 of 30) about 20 runs are expected to have a flip,
+so only a large difference can be confirmed.
+
+**Key secondary.** The same against the smoothed drop at matched cost. The write-up says replay beats VinePPO-style at
+matched cost only if the primary lower bound is above 0, and says separately whether it beats the smoothed one.
+
+**Other secondary.** Hits within 1 and 2 steps; all methods' rates; flip rate and positions; cost per run (policy
+steps and retries); draws per state VinePPO got and how many runs ran out of passes before the budget.
+
+**Reporting.** All 28 runs are run and reported in this form whatever the result, alongside the mix30 run. Report
+script `analysis/matched_cost_report.py alfworld DIR` (used on mix30, 2026-12-09). Code: `credit/alfworld_retry.py`
+(wrapping `credit/alfworld_formal.py` and `credit/alfworld_topup.py`, both unchanged),
+`cluster/nexus/alfworld_sizes.sbatch` mode `formal-topup-retry` (the formal run, then the extra method value passes up
+to 10, in place), `SIZE=32b`, output `alfworld-W/retry/32b/formal`, 4 shards of 7 runs, queued after the tau-bench
+32B jobs.

@@ -1,0 +1,145 @@
+{
+ "key": "012-3",
+ "stratum": "mixed",
+ "steps": 12,
+ "gt": {
+  "v": [
+   0.3125,
+   0.5625,
+   0.375,
+   0.0625,
+   0.3125,
+   0.125,
+   0.125,
+   0.4375,
+   0.1875,
+   0.125,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   3,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 3,
+    "candidates": 5,
+    "confirmed": 2,
+    "rescuing": []
+   },
+   {
+    "step": 5,
+    "candidates": 4,
+    "confirmed": 2,
+    "rescuing": []
+   },
+   {
+    "step": 6,
+    "candidates": 4,
+    "confirmed": 3,
+    "rescuing": [
+     {
+      "id": "cb8153d1f08",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Got it. Let's first identify the items in each order that are not related to gaming. Then we can proceed with returning them.\n\nHere are the items in each order:\n\n**Order #W5490111:**\n- Item ID: 1008292230 (Gaming Console)\n- Item ID: 1008292231 (Action Figure)\n- Item ID: 1008292232 (Gaming Headset)\n- Item ID: 1008292233 (Non-Gaming Book)\n\n**Order #W7387996:**\n- Item ID: 1008292234 (Gaming Controller)\n- Item ID: 1008292235 (Gaming Keyboard)\n- Item ID: 1008292236 (Gaming Mouse)\n- Item ID: 1008292237 (Non-Gaming Stationery Set)\n\nBased on this, the non-gaming items are:\n- Order #W5490111: Item ID 1008292233 (Non-Gaming Book)\n- Order #W7387996: Item ID 1008292237 (Non-Gaming Stationery Set)\n\nNow, I will return these items for you. Please confirm if this is correct, and we can proceed with the return.\n\nWould you like to return both items, or do you want to specify which one(s) you want to return?"
+      },
+      "wins": 12
+     }
+    ]
+   }
+  ],
+  "flip": 6
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "scanned": [
+   {
+    "step": 2,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 5,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 4,
+    "candidates": 1,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 4,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 7,
+    "candidates": 4,
+    "screen_wins": 1,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 8,
+    "candidates": 8,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 2
+ },
+ "calls_by_phase": {
+  "mv": 416,
+  "gtv": 1641,
+  "gta": 1295,
+  "ma": 272,
+  "proposals": 56
+ }
+}

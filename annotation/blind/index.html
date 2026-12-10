@@ -1,0 +1,236 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WebShop annotation</title><style>
+:root { --bg:#fbfbfa; --fg:#1d1d1f; --muted:#6b6b70; --card:#ffffff; --line:#dcdcde; --page:#f4f5f7;
+        --btn:#e8eefc; --btnline:#9db3e6; --act:#0b5cad; --warn:#9a3b00; --goal:#fff7e0; --goalline:#e6c35c; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#18181a; --fg:#e8e8ea; --muted:#a0a0a8; --card:#222226; --line:#3a3a40; --page:#1d1e22;
+          --btn:#22304d; --btnline:#4d6aa8; --act:#8fc1ff; --warn:#ffb37a; --goal:#2d2716; --goalline:#7a6326; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial,
+       "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+a { color: var(--act); }
+h1 { font-size: 24px; margin: 8px 0 12px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+.nav { font-size: 14px; color: var(--muted); display:flex; gap:14px; flex-wrap:wrap; }
+.goal { background: var(--goal); border: 1px solid var(--goalline); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
+.lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 10px 0 4px; }
+.page { background: var(--page); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+        font-size: 14px; }
+.page div { padding: 1px 0; overflow-wrap: anywhere; }
+.page .hdr { color: var(--muted); font-style: italic; }
+.page .prod { display: grid; grid-template-columns: max-content 1fr max-content; gap: 8px; align-items: baseline;
+              padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.page .prod .price { color: var(--muted); white-space: nowrap; }
+.b { display: inline-block; background: var(--btn); border: 1px solid var(--btnline); border-radius: 4px;
+     padding: 0 6px; font-size: 13px; }
+.cut { color: var(--muted); font-style: italic; }
+.think { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.action { margin-top: 8px; font-size: 15px; }
+.action code { color: var(--act); font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.note { color: var(--warn); font-size: 14px; margin-top: 4px; }
+.raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; color: var(--muted); }
+.end { border-top: 2px solid var(--line); margin-top: 20px; padding-top: 10px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+table.list { border-collapse: collapse; margin: 8px 0 24px; }
+table.list td, table.list th { border-bottom: 1px solid var(--line); padding: 4px 14px 4px 0; text-align: left; }
+.instr { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; margin: 12px 0; }
+.instr blockquote { border-left: 3px solid var(--goalline); margin: 8px 0; padding: 2px 12px; }
+details > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+</style></head>
+<body><main>
+<h1>WebShop trajectory annotation / WebShop 轨迹标注</h1><p>50 trajectories, 443 steps in total. Read the instructions first. 共 50 条轨迹、443 步。请先读标注说明。</p><details class="instr" open><summary>标注说明（中文）</summary><p>谢谢你帮忙标注！请先把这份说明完整读一遍，再开始标。英文版 <code>INSTRUCTIONS_en.md</code> 内容相同。</p>
+<h3>1. 材料是什么</h3>
+<p>这里有 50 条轨迹。每条轨迹记录一个购物 agent（一个大语言模型）在 WebShop 模拟购物网站上完成一个购物任务的全过程。购物目标是一句话，例如“找一双黑色、9 码、价格低于 60 美元的跑鞋”。</p>
+<p>agent 每一步先看当前网页的文字版，再写一段推理（英文），然后做一个动作：</p>
+<ul>
+<li><code>search[关键词]</code>：在搜索页输入关键词搜索；</li>
+<li><code>click[某一项]</code>：点击当前页面上的一个可点击项，例如商品编号（如 <code>B09XXXXXXX</code>）、商品选项（颜色、尺码等）、<code>Next &gt;</code>、<code>&lt; Prev</code>、<code>Back to Search</code>、<code>Description</code>、<code>Features</code>、<code>Reviews</code>、<code>Buy Now</code>。</li>
+</ul>
+<p>每一步，agent 除了当前页面，还能看到它前两步的页面和动作。</p>
+<p>agent 点 <code>Buy Now</code> 时轨迹结束，环境把买到的商品和目标比较后打分（0 到 1）：商品类型、属性、选中的选项（颜色、尺码等）和价格越符合目标，得分越高。<b>只有得分 1.0 才算成功</b>，低于 1.0 都算失败。如果 15 步之内没有购买，轨迹也结束，得分为 0。</p>
+<p><b>轨迹页上不显示每条轨迹的得分和成败</b>，请看完全部步骤后自己判断（见第 2 节）。</p>
+<h3>2. 要标什么</h3>
+<p>每条轨迹分两步标。</p>
+<p><b>第一步：判断成败</b>（<code>judged_outcome</code>）。</p>
+<ul>
+<li><code>success</code>：agent 买了东西，而且你认为买到的商品在类型、属性、选项（颜色、尺码等）和价格上都完全符合目标；</li>
+<li><code>failure</code>：15 步之内没有购买，或者买到的商品有任何一处不符合目标；</li>
+<li><code>unsure</code>：你判断不了，例如页面上看不到目标要求的某个属性。</li>
+</ul>
+<p><b>第二步：找决定性错误</b>（<code>decisive_step</code>）。判断为 <code>success</code> 的轨迹，填 <code>NONE</code>。判断为 <code>failure</code> 或 <code>unsure</code> 的，按失败来找它的<b>决定性错误</b>：</p>
+<blockquote><b>决定性错误</b>是满足下面两个条件的<b>最早</b>那一步：</blockquote>
+<ol>
+<li>agent 在这一步做的动作，让它之后很难成功；</li>
+<li>如果只把这一步换成当时能做的另一个动作，之后仍由同一个 agent 按它平常的方式继续，这条轨迹<b>很可能成功</b>（得分 1.0）。</li>
+</ol>
+<p>几点说明：</p>
+<ul>
+<li>只换<b>这一步</b>的动作，后面的步骤仍由 agent 自己走，不能假设它之后每一步都做对。</li>
+<li>换成的动作必须是当时能做的：点当时页面上的另一项；如果当时在搜索页，可以换一个搜索词。</li>
+<li>如果有好几步都满足条件，标<b>最早</b>的那一步。</li>
+<li>决定性错误可能出现在任何位置，开头、中间或最后一步都有可能。请只根据轨迹本身判断。</li>
+<li>如果你认为它失败了，但<b>没有单一的决定性错误步</b>，也标 <code>NONE</code>。例如：至少要改两步才可能成功；或者换哪一步的动作都不太可能成功。</li>
+</ul>
+<p>下面几个例子是虚构的，不来自这批轨迹，只用来说明规则：</p>
+<ul>
+<li>目标是黑色跑鞋。第 2 步的搜索结果里有一双符合要求的黑色跑鞋，agent 却点进了一双白色的，后来就买了这双白色的。→ 标第 2 步。</li>
+<li>agent 已经进了正确的商品页，第 4 步却选了 8 码（目标是 9 码），然后买了。→ 标第 4 步。</li>
+<li>agent 在最后一步没有选颜色就点了 <code>Buy Now</code>；如果这一步先去选颜色，它很可能会选对再买。→ 标最后一步。</li>
+<li>第 1 步的搜索词太宽，搜出来的商品都不对；换一个更具体的搜索词就能搜到目标商品。→ 标第 1 步。</li>
+<li>agent 在第 3 步和第 6 步各犯了一个错误，只改其中任何一个都不够。→ 标 <code>NONE</code>。</li>
+</ul>
+<h3>3. 每条轨迹填什么</h3>
+<p>复制一份 <code>labels_template.csv</code>，改名为 <code>labels_&lt;你的名字缩写&gt;.csv</code>，每条轨迹填一行：</p>
+<ul>
+<li><code>anon_id</code>：轨迹编号，已经填好（T01–T50），不要改。</li>
+<li><code>judged_outcome</code>：你判断的成败，填 <code>success</code>、<code>failure</code> 或 <code>unsure</code>。</li>
+<li><code>decisive_step</code>：决定性错误的步号，即轨迹页上的 Step 编号（从 1 开始）；或者填 <code>NONE</code>。</li>
+<li><code>confidence</code>：你对 <code>decisive_step</code> 这个判断的把握，填 <code>NONE</code> 时也要填。1 = 不太确定，有较多猜测；2 = 比较确定；3 = 很确定。</li>
+<li><code>notes</code>：备注。写你认为那一步应该换成什么动作、为什么；标 <code>NONE</code> 时简单写原因；判断成败时拿不准的地方也可以写在这里。请尽量写，一两句即可。</li>
+</ul>
+<p>可以用 Excel、Numbers、Google Sheets 或文本编辑器填写，保存时保持 CSV 格式（UTF-8）。</p>
+<h3>4. 规则</h3>
+<ul>
+<li>两位标注者<b>各自独立</b>标注。交表之前，不要和任何人讨论这些轨迹，包括另一位标注者。</li>
+<li>只看这份材料。如果你能访问这个项目的代码仓库（repo），标完之前<b>不要打开 repo 里的 <code>results/</code> 目录</b>，也不要看任何实验输出、分析报告、论文草稿或幻灯片，里面有我们方法得出的结论，会影响你的判断。</li>
+<li>不要用 ChatGPT、Claude 等 AI 工具帮你判断。</li>
+<li>可以分几次标完，建议按编号顺序。一共约 440 步；每条大约 3–6 分钟，全部大约 3–5 小时。</li>
+<li>如果某条轨迹的页面显示有问题（乱码、内容缺失），在备注里写明，并告诉组织者。只说技术问题，不讨论怎么标。</li>
+<li>标完后把你的 CSV 发给组织者。</li>
+</ul>
+<h3>5. 怎么看轨迹页</h3>
+<p>用浏览器打开 <code>index.html</code>，点编号进入每条轨迹。每页最上面是购物目标，下面按顺序列出每一步。agent 最后一个动作之后的页面不显示，得分和成败也不显示：</p>
+<ul>
+<li><b>Page / 页面</b>：agent 这一步看到的网页文字。带边框的是可点击项。</li>
+<li><b>Reasoning / 推理</b>：agent 写的推理原文。少数几步的输出格式不规整、分不出推理部分，就整段显示输出原文。</li>
+<li><b>Action / 动作</b>：环境实际收到的动作。如果这个动作在当时的页面上做不了（例如点了页面上没有的东西，或者输出里没有有效动作），环境什么也不做，页面不变，页面上会注明。</li>
+</ul>
+<p>另外：</p>
+<ul>
+<li>动作会被转成小写，例如商品编号 <code>B09XXXXXXX</code> 会显示成 <code>click[b09xxxxxxx]</code>。</li>
+<li>点选项（颜色、尺码等）之后，页面文字不会变化，页面上也不会标出哪些选项已经选中。要知道 agent 选了什么，请看它前面几步的动作。</li>
+</ul></details><details class="instr"><summary>Instructions (English)</summary><p>Thank you for helping! Please read these instructions completely before you start. The Chinese version <code>INSTRUCTIONS_zh.md</code> says the same.</p>
+<h3>1. What you are looking at</h3>
+<p>There are 50 trajectories. Each one records how a shopping agent (a large language model) tried to complete one shopping task on WebShop, a simulated shopping website. The goal is one sentence, for example &quot;find black running shoes in size 9, price lower than 60 dollars&quot;.</p>
+<p>At every step the agent reads a text version of the current web page, writes its reasoning (in English), and then takes one action:</p>
+<ul>
+<li><code>search[query]</code>: type a query on the search page;</li>
+<li><code>click[item]</code>: click one clickable item on the current page, such as a product ID (e.g. <code>B09XXXXXXX</code>), a product option (color, size, ...), <code>Next &gt;</code>, <code>&lt; Prev</code>, <code>Back to Search</code>, <code>Description</code>, <code>Features</code>, <code>Reviews</code>, <code>Buy Now</code>.</li>
+</ul>
+<p>At every step the agent also sees the pages and actions of its two previous steps.</p>
+<p>When the agent clicks <code>Buy Now</code> the trajectory ends and the environment scores the purchased product against the goal (0 to 1): the better the product type, attributes, selected options (color, size, ...) and price match the goal, the higher the score. <b>Only a score of 1.0 counts as success</b>; anything below 1.0 is a failure. If the agent has not bought anything within 15 steps, the trajectory also ends, with score 0.</p>
+<p><b>The trajectory pages do not show any trajectory&#x27;s score or outcome.</b> Judge it yourself after reading all the steps (see section 2).</p>
+<h3>2. What to label</h3>
+<p>Label each trajectory in two parts.</p>
+<p><b>First, judge the outcome</b> (<code>judged_outcome</code>).</p>
+<ul>
+<li><code>success</code>: the agent bought something, and you think the product fully matches the goal in type, attributes, options (color, size, ...) and price;</li>
+<li><code>failure</code>: the agent bought nothing within 15 steps, or the product it bought does not match the goal in some respect;</li>
+<li><code>unsure</code>: you cannot tell, e.g. the pages do not show an attribute the goal asks for.</li>
+</ul>
+<p><b>Then, find the decisive error</b> (<code>decisive_step</code>). For a trajectory you judged <code>success</code>, write <code>NONE</code>. For one you judged <code>failure</code> or <code>unsure</code>, treat it as a failure and find its <b>decisive error</b>:</p>
+<blockquote>The <b>decisive error</b> is the <b>earliest</b> step that meets both conditions:</blockquote>
+<ol>
+<li>the action the agent took at this step made later success unlikely;</li>
+<li>if only this step&#x27;s action were replaced by another action available at that moment, and the same agent then continued in its usual way, the trajectory would <b>very likely succeed</b> (score 1.0).</li>
+</ol>
+<p>Notes:</p>
+<ul>
+<li>Only the action at <b>this step</b> changes. The later steps are still taken by the agent itself; do not assume it gets every later step right.</li>
+<li>The replacement must be possible at that moment: clicking another item on that page, or, if the agent was on the search page, a different query.</li>
+<li>If several steps meet the conditions, label the <b>earliest</b> one.</li>
+<li>A decisive error can be anywhere: at the start, in the middle, or at the last step. Judge only from the trajectory itself.</li>
+<li>If you think it failed but there is <b>no single decisive step</b>, also label <code>NONE</code>. For example: at least two steps would have to change; or no single change would make success likely.</li>
+</ul>
+<p>The examples below are made up (not from this set) and only illustrate the rule:</p>
+<ul>
+<li>The goal asks for black running shoes. At step 2 the search results include a matching black pair, but the agent opens a white pair and later buys it. → step 2.</li>
+<li>The agent is already on the right product page, but at step 4 it selects size 8 (the goal says 9) and then buys. → step 4.</li>
+<li>At the last step the agent clicks <code>Buy Now</code> without having selected the color; had it selected the color at this step instead, it would very likely have picked the right one and then bought. → the last step.</li>
+<li>The query at step 1 is too broad and returns only unsuitable products; a more specific query would have found the target product. → step 1.</li>
+<li>The agent makes one mistake at step 3 and another at step 6, and fixing either one alone is not enough. → <code>NONE</code>.</li>
+</ul>
+<h3>3. What to fill in</h3>
+<p>Copy <code>labels_template.csv</code>, rename it to <code>labels_&lt;your initials&gt;.csv</code>, and fill in one row per trajectory:</p>
+<ul>
+<li><code>anon_id</code>: the trajectory ID, already filled in (T01–T50); do not change it.</li>
+<li><code>judged_outcome</code>: your judgment of the outcome: <code>success</code>, <code>failure</code> or <code>unsure</code>.</li>
+<li><code>decisive_step</code>: the step number of the decisive error, i.e. the Step number shown on the trajectory page (starting from 1), or <code>NONE</code>.</li>
+<li><code>confidence</code>: how sure you are about <code>decisive_step</code>, also when it is <code>NONE</code>. 1 = not sure, partly a guess; 2 = fairly sure; 3 = very sure.</li>
+<li><code>notes</code>: what the agent should have done instead at that step and why; for <code>NONE</code>, briefly why; anything you were unsure about when judging the outcome. Please write something whenever you can; one or two sentences are enough.</li>
+</ul>
+<p>You can use Excel, Numbers, Google Sheets or a text editor; keep the file in CSV format (UTF-8) when saving.</p>
+<h3>4. Rules</h3>
+<ul>
+<li>The two annotators work <b>independently</b>. Until you have handed in your file, do not discuss these trajectories with anyone, including the other annotator.</li>
+<li>Use only this material. If you have access to the project&#x27;s code repository, <b>do not open the repo&#x27;s <code>results/</code> folder</b> until you are done, and do not look at any experiment output, analysis report, paper draft or slides: they contain our methods&#x27; conclusions and would bias your judgment.</li>
+<li>Do not use AI tools (ChatGPT, Claude, ...) to help you decide.</li>
+<li>You can work in several sessions; going in ID order is recommended. There are about 440 steps in total; expect about 3–6 minutes per trajectory, about 3–5 hours overall.</li>
+<li>If a trajectory page looks broken (garbled or missing text), say so in <code>notes</code> and tell the organizer. Talk only about the technical problem, not about how to label.</li>
+<li>When you are done, send your CSV to the organizer.</li>
+</ul>
+<h3>5. Reading a trajectory page</h3>
+<p>Open <code>index.html</code> in a web browser and click an ID. Each page starts with the shopping goal, followed by the steps in order. Pages after the agent&#x27;s last action are not shown, and neither is the score or the outcome:</p>
+<ul>
+<li><b>Page</b>: the text of the web page the agent saw at this step. Framed items are clickable.</li>
+<li><b>Reasoning</b>: the agent&#x27;s own reasoning, verbatim. In the few steps where the output is not well formed and the reasoning cannot be separated, the whole output is shown verbatim.</li>
+<li><b>Action</b>: the action the environment received. If that action was not possible on the page (e.g. it clicked something that is not on the page, or its output contained no valid action), the environment did nothing and the page stayed the same; the page says so.</li>
+</ul>
+<p>Also:</p>
+<ul>
+<li>Actions are lower-cased, so the product ID <code>B09XXXXXXX</code> appears as <code>click[b09xxxxxxx]</code>.</li>
+<li>Clicking an option (color, size, ...) does not change the page text, and the page does not show which options are selected. To know what the agent selected, look at its earlier actions.</li>
+</ul></details><h2>Trajectories / 轨迹</h2><table class="list"><tr><th>ID</th><th>steps / 步数</th></tr><tr><td><a href="trajectories/T01.html">T01</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T02.html">T02</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T03.html">T03</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T04.html">T04</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T05.html">T05</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T06.html">T06</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T07.html">T07</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T08.html">T08</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T09.html">T09</a></td><td>8</td></tr>
+<tr><td><a href="trajectories/T10.html">T10</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T11.html">T11</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T12.html">T12</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T13.html">T13</a></td><td>4</td></tr>
+<tr><td><a href="trajectories/T14.html">T14</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T15.html">T15</a></td><td>7</td></tr>
+<tr><td><a href="trajectories/T16.html">T16</a></td><td>4</td></tr>
+<tr><td><a href="trajectories/T17.html">T17</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T18.html">T18</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T19.html">T19</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T20.html">T20</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T21.html">T21</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T22.html">T22</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T23.html">T23</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T24.html">T24</a></td><td>4</td></tr>
+<tr><td><a href="trajectories/T25.html">T25</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T26.html">T26</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T27.html">T27</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T28.html">T28</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T29.html">T29</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T30.html">T30</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T31.html">T31</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T32.html">T32</a></td><td>10</td></tr>
+<tr><td><a href="trajectories/T33.html">T33</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T34.html">T34</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T35.html">T35</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T36.html">T36</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T37.html">T37</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T38.html">T38</a></td><td>11</td></tr>
+<tr><td><a href="trajectories/T39.html">T39</a></td><td>6</td></tr>
+<tr><td><a href="trajectories/T40.html">T40</a></td><td>12</td></tr>
+<tr><td><a href="trajectories/T41.html">T41</a></td><td>4</td></tr>
+<tr><td><a href="trajectories/T42.html">T42</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T43.html">T43</a></td><td>12</td></tr>
+<tr><td><a href="trajectories/T44.html">T44</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T45.html">T45</a></td><td>5</td></tr>
+<tr><td><a href="trajectories/T46.html">T46</a></td><td>4</td></tr>
+<tr><td><a href="trajectories/T47.html">T47</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T48.html">T48</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T49.html">T49</a></td><td>15</td></tr>
+<tr><td><a href="trajectories/T50.html">T50</a></td><td>5</td></tr></table>
+</main></body></html>

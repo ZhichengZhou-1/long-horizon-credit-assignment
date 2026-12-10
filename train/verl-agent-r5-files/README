@@ -1,0 +1,40 @@
+replay5 code (verl-agent-r5 on gin-worker ~/lhca/code/verl-agent-r5): verl-agent-r4 + r4_to_r5.diff.
+New options (all default to replay4's behaviour, so ARM=replay4 runs the same on this code):
+  tree / tree_w         subtree credit: later steps of the branches become rows, adv = tree_w * (won - Q(first action)) * scale
+  mix_rows              added rows spread evenly among the rollout rows (verl cuts PPO mini-batches in batch order)
+  pick=per_task         failed trajectories chosen round-robin over tasks (env workers are per task)
+  forced_action_only    forced rows credited on their <action> tokens only, not on the copied <think>
+  match_updates=N       the PPO update takes ceil(rollout rows / N) optimizer steps (GRPO's count at mini-batch N);
+                        the rows replay adds enlarge the mini-batches instead of adding steps. apply() sets
+                        meta_info['ppo_num_mini_batches']; dp_actor.py (patched verl actor) splits each rank's rows
+                        into that many near-equal mini-batches, each step the mean over its micro-batches. Without the
+                        key the actor is unchanged (it only logs actor/num_mini_batches).
+Also: round-2 branches whose restore failed are skipped instead of counted as losses; REPLAY_DIAG gains
+tree_rows / tok_tree / S_tree / S_tree_pos / S_tree_neg (both as magnitudes) / n_updates.
+ppo_trainer.yaml here is the full r4 config + those options. Deploy with train/deploy_r5_gin.sh (starts nothing).
+ARMs in train_session.sh: replay5 (GRPO base) and replay5g (GiGPO base, replay scale 10), both with tree_w 0.5,
+mix_rows, per_task, forced_action_only, match_updates 64; ppo_mini_batch_size 64 for every arm.
+Why match_updates: the 2-step diag from replay4_s0 step 150 (11-29) gave 755 / 110 tree rows (estimate was
+1200-2000), so the fixed mini-batch of 128 planned for replay5 gave 8-14 optimizer steps vs GRPO's 13-15.
+Tested: test_replay_cpu.py on the VM (all cases incl. replay5) before match_updates; that diag ran (exit 0).
+Not yet in verl-agent-replay.patch.
+
+The following arms use GRPO and the same warmup checkpoint as replay5.
+  replay5_notree         Same branch sampling, action rows and original-trajectory credit as replay5.
+                         Omit later branch rows from PPO. This control still pays for the continuations.
+  replay5_redistribute   Same sampling and added first-action rows as replay5_notree. On failed trajectories
+                         in mixed groups, move negative GRPO advantage between the logged action spans.
+                         A donor has >75% fresh original-action wins (at least 4 trials). A recipient has
+                         <=25% original wins (at least 4 trials) and >=75% held-out wins (at least 3 trials)
+                         for the alternative chosen during screening. Both must occur on the same trajectory.
+                         Move at most the recipient's existing negative mass and the donor's available mass.
+                         REPLAY_DIAG reports trajectories_redistributed and penalty_mass_moved.
+  replay_allfail_pair    Separate GRPO experiment. Screen the first eligible product choice per selected
+                         failed trajectory of an all-failed group. Confirm the chosen alternative and original
+                         in 4 fresh branches each. With >=3/4 alternative wins and <=1/4 original wins, apply
+                         -gap to the logged action and +gap to the swapped action, where gap is their held-out
+                         win-rate difference. Budget per batch in generated actions: PAIR_CALL_BUDGET (512).
+                         Track replay/llm_calls, replay/confirmed_pairs and replay/pairs_per_1000_calls.
+
+train/deploy_r5_gin.sh installs the files and writes run_<arm>_s0.sh for each arm under ~/lhca/train on
+gin-worker. Each script uses its own run directory. The new arms require replay_credit.py next to webshop_replay.py.

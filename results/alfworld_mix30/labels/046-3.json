@@ -1,0 +1,243 @@
+{
+ "key": "046-3",
+ "steps": 50,
+ "gt": {
+  "v": [
+   0.5625,
+   0.5,
+   0.25,
+   0.4375,
+   0.5625,
+   0.3125,
+   0.25,
+   0.125,
+   0.1875,
+   0.25,
+   0.1875,
+   0.125,
+   0.0625,
+   0.125,
+   0.5625,
+   0.4375,
+   0.25,
+   0.1875,
+   0.1875,
+   0.1875,
+   0.5,
+   0.3125,
+   0.375,
+   0.5,
+   0.5,
+   0.5,
+   0.75,
+   0.625,
+   0.6875,
+   0.4375,
+   0.4375,
+   0.75,
+   0.6875,
+   0.0625,
+   0.125,
+   0.0,
+   0.0,
+   0.0,
+   0.0625,
+   0.0,
+   0.0625,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 6,
+    "alternatives": 25,
+    "confirmed": 7,
+    "best": {
+     "go to drawer 8": 9,
+     "go to drawer 1": 7,
+     "go to countertop 1": 6
+    },
+    "rescuing": []
+   },
+   {
+    "step": 7,
+    "alternatives": 24,
+    "confirmed": 8,
+    "best": {
+     "move toiletpaper 1 to toilet 1": 10,
+     "go to handtowelholder 2": 7,
+     "go to drawer 4": 6
+    },
+    "rescuing": []
+   },
+   {
+    "step": 8,
+    "alternatives": 24,
+    "confirmed": 5,
+    "best": {
+     "inventory": 9,
+     "move toiletpaper 1 to toilet 1": 9,
+     "go to countertop 2": 7
+    },
+    "rescuing": []
+   },
+   {
+    "step": 9,
+    "alternatives": 24,
+    "confirmed": 5,
+    "best": {
+     "examine countertop 1": 6,
+     "go to drawer 2": 6,
+     "inventory": 5
+    },
+    "rescuing": []
+   },
+   {
+    "step": 10,
+    "alternatives": 24,
+    "confirmed": 5,
+    "best": {
+     "go to handtowelholder 1": 5,
+     "go to sinkbasin 1": 5,
+     "go to countertop 2": 4
+    },
+    "rescuing": []
+   }
+  ],
+  "flip": null
+ },
+ "replay": {
+  "v": [
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   1.0,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   8,
+   14,
+   16,
+   33,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "scanned": [
+   {
+    "step": 8,
+    "alternatives": 24,
+    "screen_wins": 7,
+    "accepted": [
+     "move toiletpaper 1 to toilet 1"
+    ],
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true
+    }
+   }
+  ],
+  "flip": 8,
+  "blame": 8
+ },
+ "calls_by_phase": {
+  "mv": 4296,
+  "gtv": 17316,
+  "gta": 32443,
+  "ma": 1704,
+  "mc": 252
+ }
+}

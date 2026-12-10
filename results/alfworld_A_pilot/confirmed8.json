@@ -1,0 +1,212 @@
+{
+  "trials": [
+    {
+      "key": "004-3",
+      "original_position": 1,
+      "confirmed_position": 1,
+      "reference_position": 1,
+      "original_calls": 1551,
+      "extra_screen_calls": 0,
+      "confirmation_calls": 338,
+      "original_draws": 33,
+      "extra_screen_draws": 0,
+      "confirmation_draws": 7,
+      "added_calls": 338,
+      "total_calls": 1889,
+      "decisions": [
+        {
+          "position": 1,
+          "wins": 1,
+          "n": 7,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "key": "010-2",
+      "original_position": 1,
+      "confirmed_position": 8,
+      "reference_position": 4,
+      "original_calls": 1638,
+      "extra_screen_calls": 12509,
+      "confirmation_calls": 933,
+      "original_draws": 43,
+      "extra_screen_draws": 337,
+      "confirmation_draws": 26,
+      "added_calls": 13442,
+      "total_calls": 15080,
+      "decisions": [
+        {
+          "position": 1,
+          "wins": 3,
+          "n": 5,
+          "accepted": false
+        },
+        {
+          "position": 2,
+          "wins": 3,
+          "n": 5,
+          "accepted": false
+        },
+        {
+          "position": 6,
+          "wins": 3,
+          "n": 8,
+          "accepted": false
+        },
+        {
+          "position": 8,
+          "wins": 2,
+          "n": 8,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "key": "081-3",
+      "original_position": 12,
+      "confirmed_position": 33,
+      "reference_position": 32,
+      "original_calls": 6843,
+      "extra_screen_calls": 10739,
+      "confirmation_calls": 540,
+      "original_draws": 281,
+      "extra_screen_draws": 590,
+      "confirmation_draws": 30,
+      "added_calls": 11279,
+      "total_calls": 18122,
+      "decisions": [
+        {
+          "position": 12,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 13,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 15,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 22,
+          "wins": 3,
+          "n": 7,
+          "accepted": false
+        },
+        {
+          "position": 25,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 31,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 33,
+          "wins": 2,
+          "n": 8,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "key": "053-2",
+      "original_position": 5,
+      "confirmed_position": 28,
+      "reference_position": 22,
+      "original_calls": 13709,
+      "extra_screen_calls": 51096,
+      "confirmation_calls": 899,
+      "original_draws": 408,
+      "extra_screen_draws": 2004,
+      "confirmation_draws": 37,
+      "added_calls": 51995,
+      "total_calls": 65704,
+      "decisions": [
+        {
+          "position": 5,
+          "wins": 3,
+          "n": 6,
+          "accepted": false
+        },
+        {
+          "position": 6,
+          "wins": 3,
+          "n": 4,
+          "accepted": false
+        },
+        {
+          "position": 12,
+          "wins": 3,
+          "n": 6,
+          "accepted": false
+        },
+        {
+          "position": 13,
+          "wins": 3,
+          "n": 3,
+          "accepted": false
+        },
+        {
+          "position": 19,
+          "wins": 3,
+          "n": 5,
+          "accepted": false
+        },
+        {
+          "position": 26,
+          "wins": 3,
+          "n": 5,
+          "accepted": false
+        },
+        {
+          "position": 28,
+          "wins": 2,
+          "n": 8,
+          "accepted": true
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "original_calls": 23741,
+    "extra_screen_calls": 74344,
+    "confirmation_calls": 2710,
+    "added_calls": 77054,
+    "total_calls": 100795,
+    "original_draws": 765,
+    "extra_screen_draws": 2931,
+    "confirmation_draws": 100
+  },
+  "call_increase_percent": 324.5608862305716,
+  "exact_hits": 1,
+  "nexus_allocation": {
+    "parent_job": 8743790,
+    "gpu": "RTX A5000",
+    "new_gpu_hours": 8.459722222222222,
+    "wall_hours": 5.2625,
+    "per_job_seconds": {
+      "8743790_0": 524,
+      "8743790_1": 6111,
+      "8743790_2": 4875,
+      "8743790_3": 18945
+    },
+    "verified_http_calls": [
+      338,
+      13442,
+      11279,
+      51995
+    ]
+  }
+}

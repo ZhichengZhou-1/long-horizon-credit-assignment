@@ -1,0 +1,140 @@
+{
+ "key": "044-3",
+ "stratum": "mixed",
+ "steps": 11,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.5,
+   0.8125,
+   0.5,
+   0.4375,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "scanned": [
+   {
+    "step": 4,
+    "candidates": 3,
+    "confirmed": 2,
+    "rescuing": [
+     {
+      "id": "c7448141d67",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "The available options for the Desk Lamp product include:\n\n- Item ID: `9083642334`, Price: $164.28\n- Item ID: `7624783998`, Price: $154.17\n- Item ID: `5320792178`, Price: $135.24\n- Item ID: `6805564527`, Price: $158.41\n- Item ID: `1569765161`, Price: $143.02\n- Item ID: `7453605304`, Price: $150.01\n\nThe cheapest available option is Item ID `5320792178` with a price of $135.24.\n\nNow, I will proceed to modify the item in your order to this cheaper option. We will use the gift card `gift_card_7245904` as the payment method since you prefer to use a gift card for the price difference.\n\nBefore we proceed, let me explain the changes and ask for your confirmation.\n1. Current item: Desk Lamp (Item ID: `9190635437`, Price: $153.23)\n2. New item: Desk Lamp (Item ID: `5320792178`, Price: $135.24)\n3. Payment method: Gift Card (`gift_card_7245904`)\n\nDo you confirm these details are correct and want to proceed with the modification?"
+      },
+      "wins": 13
+     },
+     {
+      "id": "c88ab68b34b",
+      "source": "lookup",
+      "name": "get_user_details",
+      "kwargs": {
+       "user_id": "aarav_anderson_8794"
+      },
+      "wins": 9
+     }
+    ]
+   }
+  ],
+  "flip": 4
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "candidates": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "scanned": [
+   {
+    "step": 2,
+    "candidates": 0,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 4,
+    "candidates": 3,
+    "screen_wins": 3,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 5,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 6,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 7,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 8,
+    "candidates": 4,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   }
+  ],
+  "flip": null,
+  "blame": 2
+ },
+ "calls_by_phase": {
+  "mv": 180,
+  "gtv": 819,
+  "gta": 132,
+  "ma": 96,
+  "proposals": 48
+ }
+}

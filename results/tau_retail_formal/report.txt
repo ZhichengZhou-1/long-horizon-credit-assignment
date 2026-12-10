@@ -1,0 +1,78 @@
+tau-bench retail formal run: ~/lhca-bench-data/tau_retail_formal; 34 of 34 runs finished
+draws whose continuation outgrew the agent context window (scored as losses): 2 {'gtv': 1, 'ma': 1}, in runs ['002-3']
+
+================================================================================================================
+MIXED TASKS (primary): 24 runs; ground-truth flip in 8; earliest flip steps {6: 3, 7: 1, 12: 1, 14: 1, 18: 1, 25: 1}
+================================================================================================================
+ground-truth cost 4249 calls per run; runs with no lost-and-stays-lost step 0
+per run: key | GT flip (first candidate steps) | replay flip / blame | VinePPO K=4 | GT curve drop
+  000-0  7 steps | None [1, 2, 3, 4]     | None / 1    | 3    | 3
+  001-0 11 steps | None [1, 2, 3, 4]     | 2    / 2    | 1    | 1
+  010-1 12 steps | 6    [2, 3, 6, 7]     | None / 4    | 4    | 6
+  012-3 12 steps | 6    [3, 5, 6, 8]     | None / 2    | 8    | 3
+  013-3  6 steps | None [3, 5, 6]        | None / 2    | 1    | 5
+  014-3 23 steps | None [1, 3, 4, 5]     | None / 1    | 1    | 12
+  018-1 18 steps | None [11, 12, 13, 14] | 11   / 11   | 10   | 11
+  038-2 12 steps | None [2, 4, 5, 6]     | None / 2    | 2    | 2
+  040-2  4 steps | None [1, 3, 4]        | None / 1    | 3    | 3
+  046-0 17 steps | None [1, 2, 3, 4]     | None / 2    | 4    | 2
+  048-3 20 steps | 18   [18, 19, 20]     | 18   / 18   | 3    | 18
+  049-2 14 steps | None [1, 2, 3, 4]     | None / 7    | 7    | 2
+  050-3 30 steps | 25   [25, 26, 27, 28] | 28   / 28   | 4    | 16
+  057-1 11 steps | None [4, 5, 6, 7]     | None / 3    | 3    | 3
+  069-3 16 steps | 14   [14, 15, 16]     | 14   / 14   | 14   | 14
+  073-0  7 steps | None [2, 3, 4, 6]     | None / 1    | 4    | 6
+  077-3  9 steps | None [9]              | None / 9    | 9    | 9
+  084-3 15 steps | 7    [6, 7, 8, 9]     | 4    / 4    | 2    | 6
+  087-1 14 steps | None [1, 2, 3, 4]     | None / 1    | 1    | 2
+  088-0 15 steps | 12   [12, 13, 14, 15] | 13   / 13   | 9    | 12
+  093-1 17 steps | None [1, 2, 3, 4]     | None / 3    | 14   | 11
+  095-0 13 steps | None [1, 2, 3, 4]     | None / 1    | 3    | 3
+  106-0 10 steps | None [4, 5, 6, 7]     | None / 2    | 1    | 4
+  109-1 21 steps | 6    [1, 2, 3, 4]     | None / 1    | 1    | 8
+method (runs with a ground-truth flip)          calls/run | exact              within 1           within 2          
+replay                                                749 |  25% [  0,  62]     38% [  0,  75]     50% [ 12,  88]   
+replay, flips only                                    749 |  25% [  0,  62]     38% [  0,  75]     38% [  0,  75]   
+VinePPO-style K=1                                     182 |   0% [  0,   0]     12% [  0,  38]     12% [  0,  38]   
+VinePPO-style K=2                                     368 |   0% [  0,   0]      0% [  0,   0]     12% [  0,  38]   
+VinePPO-style K=4                                     754 |  12% [  0,  38]     12% [  0,  38]     38% [ 12,  75]   
+VinePPO-style K=4, smoothed                           754 |  25% [  0,  62]     38% [  0,  75]     50% [ 12,  88]   
+always step 1                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+always step 2                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+always step 3                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+best fixed position (oracle: step 6)                    0 |  38% [ 12,  75]     50% [ 12,  88]     50% [ 12,  88]   
+GT value curve, largest drop (diagnostic)            3018 |  50% [ 12,  88]     62% [ 25,  88]     75% [ 38, 100]   
+[replay] - [VinePPO-style K=4]: tol 0 +12 [+0, +38]   tol 1 +25 [+0, +62]   tol 2 +12 [-25, +50]
+[replay] - [VinePPO-style K=4, smoothed]: tol 0 +0 [+0, +0]   tol 1 +0 [+0, +0]   tol 2 +0 [+0, +0]
+[replay] - [VinePPO-style K=2]: tol 0 +25 [+0, +62]   tol 1 +38 [+0, +75]   tol 2 +38 [+0, +75]
+replay confirmed a flip on 2 of 16 runs without a ground-truth flip, and on 5 of 8 with one
+rescuing candidates at ground-truth flips came from: {'policy': 3, 'both': 3, 'lookup': 2}; replay's confirmed flips used: {'lookup': 3, 'policy': 4}
+ground-truth value just before the flip step, V(s_{j-1}): [0.0, 0.12, 0.25, 0.31, 0.44, 0.56, 0.69, 0.81]
+
+================================================================================================================
+ALWAYS-FAIL TASKS: 10 runs; ground-truth flip in 0; earliest flip steps {}
+================================================================================================================
+ground-truth cost 5253 calls per run; runs with no lost-and-stays-lost step 0
+
+================================================================================================================
+POOLED: 34 runs; ground-truth flip in 8; earliest flip steps {6: 3, 7: 1, 12: 1, 14: 1, 18: 1, 25: 1}
+================================================================================================================
+ground-truth cost 4545 calls per run; runs with no lost-and-stays-lost step 0
+method (runs with a ground-truth flip)          calls/run | exact              within 1           within 2          
+replay                                                783 |  25% [  0,  62]     38% [  0,  75]     50% [ 12,  88]   
+replay, flips only                                    783 |  25% [  0,  62]     38% [  0,  75]     38% [  0,  75]   
+VinePPO-style K=1                                     200 |   0% [  0,   0]     12% [  0,  38]     12% [  0,  38]   
+VinePPO-style K=2                                     403 |   0% [  0,   0]      0% [  0,   0]     12% [  0,  38]   
+VinePPO-style K=4                                     813 |  12% [  0,  38]     12% [  0,  38]     38% [ 12,  75]   
+VinePPO-style K=4, smoothed                           813 |  25% [  0,  62]     38% [  0,  75]     50% [ 12,  88]   
+always step 1                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+always step 2                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+always step 3                                           0 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+best fixed position (oracle: step 6)                    0 |  38% [ 12,  75]     50% [ 12,  88]     50% [ 12,  88]   
+GT value curve, largest drop (diagnostic)            3280 |  50% [ 12,  88]     62% [ 25,  88]     75% [ 38, 100]   
+[replay] - [VinePPO-style K=4]: tol 0 +12 [+0, +38]   tol 1 +25 [+0, +62]   tol 2 +12 [-25, +50]
+[replay] - [VinePPO-style K=4, smoothed]: tol 0 +0 [+0, +0]   tol 1 +0 [+0, +0]   tol 2 +0 [+0, +0]
+[replay] - [VinePPO-style K=2]: tol 0 +25 [+0, +62]   tol 1 +38 [+0, +75]   tol 2 +38 [+0, +75]
+replay confirmed a flip on 2 of 26 runs without a ground-truth flip, and on 5 of 8 with one
+rescuing candidates at ground-truth flips came from: {'policy': 3, 'both': 3, 'lookup': 2}; replay's confirmed flips used: {'lookup': 3, 'policy': 4}
+ground-truth value just before the flip step, V(s_{j-1}): [0.0, 0.12, 0.25, 0.31, 0.44, 0.56, 0.69, 0.81]

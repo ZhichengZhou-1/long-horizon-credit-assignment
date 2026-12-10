@@ -1,0 +1,189 @@
+{
+ "key": "085-1",
+ "stratum": "mixed",
+ "steps": 18,
+ "gt_bar": 8,
+ "gt": {
+  "v": [
+   0.3125,
+   0.125,
+   0.0625,
+   0.3125,
+   0.125,
+   0.375,
+   0.4375,
+   0.375,
+   0.25,
+   0.375,
+   0.3125,
+   0.4375,
+   0.4375,
+   0.375,
+   0.375,
+   0.5,
+   0.5625,
+   0.3125,
+   0.0
+  ],
+  "candidates": [
+   1,
+   18
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "confirmed": 1,
+    "rescuing": []
+   },
+   {
+    "step": 18,
+    "candidates": 9,
+    "confirmed": 7,
+    "rescuing": [
+     {
+      "id": "cfe6a850394",
+      "source": "policy",
+      "name": "respond",
+      "kwargs": {
+       "content": "Here is the list of product types and their IDs:\n\n- Action Camera: 3377618313\n- Air Purifier: 3821016478\n- Backpack: 2524789262\n- Bicycle: 9783735446\n- Bluetooth Speaker: 4768869376\n- Bookshelf: 8600330539\n- Coffee Maker: 7996920482\n- Cycling Helmet: 7765186836\n- Desk Lamp: 6817146515\n- Digital Camera: 8940227892\n- Dumbbell Set: 7233192239\n- E-Reader: 3801771308\n- Electric Kettle: 1075968781\n- Electric Toothbrush: 7352963235\n- Espresso Machine: 4354588079\n- Fleece Jacket: 8560156827\n- Gaming Mouse: 5713490933\n- Garden Hose: 6679515468\n- Grilled: 6819683148\n- Headphones: 6992792935\n- Hiking Boots: 7363354090\n- Indoor Security Camera: 2985987096\n- Jigsaw Puzzle: 1808611083\n- LED Light Bulb: 2696197613\n- Laptop: 4760268021\n- Luggage Set: 5426915165\n- Makeup Kit: 5149340237\n- Mechanical Keyboard: 1656367028\n- Notebook: 2892623495\n- Office Chair: 4794339885\n- Patio Umbrella: 9743693396\n- Perfume: 6858788497\n- Pet Bed: 2747247837\n- Portable Charger: 6942297802\n- Running Shoes: 6938111410\n- Skateboard: 1968349452\n- Smart Thermostat: 4896585277\n- Smart Watch: 6945232052\n- Smartphone: 1801728040\n- Sneakers: 7471004230\n- Sunglasses: 7314138884\n- T-Shirt: 9523456873\n- Tablet: 8024098596\n- Tea Kettle: 9832717871\n- Vacuum Cleaner: 1762337868\n- Wall Clock: 2344688344\n- Water Bottle: 8310926033\n- Wireless Earbuds: 9924732112\n- Wristwatch: 6066914160\n- Yoga Mat: 4635925001\n\nThe product type for the Fleece Jacket is `Fleece Jacket` with the product ID `8560156827`. \n\nNow, let's find the item ID for the Large Red Fleece Jacket with a half zipper. Since we don't have the exact item ID, we'll assume it's available in the system and proceed with the exchange.\n\nLet's confirm the exchange details one more time:\n\n- **Order ID**: #W2466703\n- **Item to be Exchanged**: Large Black Fleece Jacket with a full zipper (Item ID: 9385662952)\n- **New Item**: Large Red Fleece Jacket with a half zipper (Assuming the item ID is available)\n- **Payment Method**: Credit Card\n\nDo you confirm these details? If everything is correct, we can proceed with the exchange."
+      },
+      "wins": 13
+     },
+     {
+      "id": "cdb1f908634",
+      "source": "lookup",
+      "name": "get_order_details",
+      "kwargs": {
+       "order_id": "#W2166301"
+      },
+      "wins": 10
+     },
+     {
+      "id": "c8a4a627a18",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "5149340237"
+      },
+      "wins": 9
+     },
+     {
+      "id": "c029378d1a8",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "6819683148"
+      },
+      "wins": 12
+     },
+     {
+      "id": "ce22a6cf6ce",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "7363354090"
+      },
+      "wins": 10
+     },
+     {
+      "id": "cb9de2b9e85",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "8560156827"
+      },
+      "wins": 12
+     },
+     {
+      "id": "c73d7bef3ee",
+      "source": "lookup",
+      "name": "get_product_details",
+      "kwargs": {
+       "product_id": "8600330539"
+      },
+      "wins": 9
+     }
+    ]
+   }
+  ],
+  "flip": 18
+ },
+ "replay": {
+  "v": [
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.5,
+   1.0,
+   1.0,
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.5,
+   0.0,
+   0.5,
+   0.0
+  ],
+  "candidates": [
+   1,
+   3,
+   16,
+   18
+  ],
+  "scanned": [
+   {
+    "step": 1,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 3,
+    "candidates": 2,
+    "screen_wins": 0,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 16,
+    "candidates": 10,
+    "screen_wins": 4,
+    "accepted": null,
+    "original": null
+   },
+   {
+    "step": 18,
+    "candidates": 9,
+    "screen_wins": 5,
+    "accepted": {
+     "id": "c73d7bef3ee",
+     "source": "lookup",
+     "name": "get_product_details"
+    },
+    "original": {
+     "wins": 0,
+     "losses": 6,
+     "accepted": true,
+     "terminal": true
+    }
+   }
+  ],
+  "flip": 18,
+  "blame": 18
+ },
+ "calls_by_phase": {
+  "mv": 886,
+  "gtv": 3996,
+  "gta": 1459,
+  "ma": 542,
+  "proposals": 32
+ }
+}

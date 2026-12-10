@@ -1,0 +1,24 @@
+--- a/verl/utils/checkpoint/fsdp_checkpoint_manager.py
++++ b/verl/utils/checkpoint/fsdp_checkpoint_manager.py
+@@ -150,6 +150,21 @@
+         # record the previous global step
+         self.previous_global_step = global_step
+ 
++        # A requeued Slurm worker has an empty in-memory history. Recover the
++        # history from this run's save directory so the configured retention
++        # also applies after preemption. The external warmup is never listed.
++        if max_ckpt_to_keep and max_ckpt_to_keep > 0 and not self.previous_saved_paths:
++            step_dir, component = os.path.split(os.path.normpath(local_path))
++            run_dir, step_name = os.path.split(step_dir)
++            if step_name == f"global_step_{global_step}" and os.path.isdir(run_dir):
++                previous = []
++                for name in os.listdir(run_dir):
++                    prefix, _, number = name.rpartition("_")
++                    path = os.path.join(run_dir, name, component)
++                    if prefix == "global_step" and number.isdecimal() and int(number) < global_step and os.path.isdir(path):
++                        previous.append((int(number), path))
++                self.previous_saved_paths = [path for _, path in sorted(previous)]
++
+         # remove previous local_path
+         if max_ckpt_to_keep and isinstance(max_ckpt_to_keep, int) and max_ckpt_to_keep > 0 and len(self.previous_saved_paths) >= max_ckpt_to_keep:
+             keep_start = len(self.previous_saved_paths) - max_ckpt_to_keep + 1

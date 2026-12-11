@@ -1,0 +1,207 @@
+{
+ "note": "draws.jsonl lines 1..lines of each run were drawn on RTX A6000 (one GPU per model); later lines on RTX A5000 (each model split over two, tensor parallel), from the 2026-12-11 scavenger jobs on",
+ "written": "2026-12-11T11:47:45",
+ "total": 11769,
+ "runs": {
+  "000-2": {
+   "lines": 548,
+   "sha256": "3d535bd9670e6479fad173c8f5f012ec10ba5bc6c2386984448a198bd01451be",
+   "labelled": true
+  },
+  "001-3": {
+   "lines": 375,
+   "sha256": "4a8ceae967f0178741fca0648fb1281e2c14670ca3e9d0eceff9e131de2b0533",
+   "labelled": true
+  },
+  "007-0": {
+   "lines": 351,
+   "sha256": "ecf5b4005369cfa010549e1f181e3180ee9ab0b08d6e2887bb3dc268feeb6860",
+   "labelled": true
+  },
+  "008-0": {
+   "lines": 632,
+   "sha256": "7cd16925793435e0eb37795084a3e4842a729f47888b4aa8b4e7421a0eb85235",
+   "labelled": true
+  },
+  "012-2": {
+   "lines": 324,
+   "sha256": "b340f83c9315464d73173dd3ff67aa8ad182de4fd45162782e691be4fef914d1",
+   "labelled": true
+  },
+  "013-1": {
+   "lines": 359,
+   "sha256": "c870150a3b7cf82f09e4f8dac4e6586345ba1257e7440c613a3eef8fde13119e",
+   "labelled": true
+  },
+  "019-3": {
+   "lines": 347,
+   "sha256": "6a4dd2aad9ef5b16e58041e7ad9de47fab3a857d1d947b43cf38def4b0068e3d",
+   "labelled": true
+  },
+  "021-0": {
+   "lines": 416,
+   "sha256": "2673ee4b808cdc0f79f4ef6108e6e2935e8d395c05dc9ba7edbadbeeddfdca68",
+   "labelled": true
+  },
+  "022-3": {
+   "lines": 435,
+   "sha256": "e3b0525f8f9ab1831293df728336c173a435cf716d67f654a0d4bcc6f8c80170",
+   "labelled": true
+  },
+  "023-1": {
+   "lines": 776,
+   "sha256": "183b1492d995a1bb33bcbdc002fd488b2755f38727644c025b2d8bf2953c178e",
+   "labelled": false
+  },
+  "025-2": {
+   "lines": 575,
+   "sha256": "d9892825c81d77c983a04db6dc5c44f08a50567dce58bc798cee0648c5e23c04",
+   "labelled": true
+  },
+  "031-0": {
+   "lines": 275,
+   "sha256": "3507ad2fed1af81b9fa7ffe89e62499a5d7bb3913aab300852b69021f39bbb47",
+   "labelled": true
+  },
+  "033-0": {
+   "lines": 346,
+   "sha256": "c5b9620bddff281e7c12b237bbbf90b7498486411ca0f09cd8e12660a67172dc",
+   "labelled": true
+  },
+  "035-1": {
+   "lines": 340,
+   "sha256": "db53f6e915d56f0faec8ffb0797ab420575e1e70126e917efc552a88be7eb40b",
+   "labelled": true
+  },
+  "038-0": {
+   "lines": 568,
+   "sha256": "c9dfb869072797458d371a98e0b0de33e8fb96c6dc23b4eca94579d26da3a408",
+   "labelled": true
+  },
+  "042-3": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "043-2": {
+   "lines": 475,
+   "sha256": "76d2f625b61bfb5434c303cdf070bb214501e73391416ec5256d51874ae11391",
+   "labelled": true
+  },
+  "045-0": {
+   "lines": 428,
+   "sha256": "68205d8a8759d83855d2ad756c3613e72463ad6dc06757652f7f2f2afd362c60",
+   "labelled": false
+  },
+  "046-0": {
+   "lines": 522,
+   "sha256": "791a7aabd8b21bd4df96fa242c260ff9cb272c8bd819ad533453993298883df2",
+   "labelled": true
+  },
+  "049-2": {
+   "lines": 328,
+   "sha256": "e9324cadf9461c17d30c48d387c3fde3e6dd8f70d276a08d67aaf0aac660699c",
+   "labelled": false
+  },
+  "054-1": {
+   "lines": 495,
+   "sha256": "80812cd5abb0b48eefe0d52c29a38ef6e48f1fb5bdda878248435e6edae2de17",
+   "labelled": true
+  },
+  "055-1": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "058-3": {
+   "lines": 416,
+   "sha256": "2dce45ea9fe2afd2f7c6ef6e1abe360e45447447226542e351935af4121c898c",
+   "labelled": true
+  },
+  "059-0": {
+   "lines": 230,
+   "sha256": "2a73a9faa2d16eb8657e2b8400cbc5e4ae2d64fe5afb05fe48bdef6375ae5e3f",
+   "labelled": false
+  },
+  "062-0": {
+   "lines": 427,
+   "sha256": "692530ab2d626dee9d2620a51ab0b3cab9fe960f2fea61cdfe72dc2edbefade3",
+   "labelled": true
+  },
+  "063-0": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "066-2": {
+   "lines": 373,
+   "sha256": "ef49ca578f31676e4127a9a68dcc3c4ce56b86ea42db421dfdf7d98d09288be1",
+   "labelled": true
+  },
+  "067-0": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "069-2": {
+   "lines": 379,
+   "sha256": "8cb0f2f3ea469a0fdf8bf4414a4ceca6bb31581f5878ab9f16241f97a0743c5a",
+   "labelled": false
+  },
+  "080-2": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "082-2": {
+   "lines": 444,
+   "sha256": "ead24e7a1499c6b50ae996ed126dcf38a189910f2a23a3cd6ea1348579de7bc5",
+   "labelled": true
+  },
+  "083-3": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "084-0": {
+   "lines": 313,
+   "sha256": "254e9fe47edd8f21682fda392921b71adee1ac4529614d326c9d221e82539f7b",
+   "labelled": false
+  },
+  "087-3": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "093-3": {
+   "lines": 216,
+   "sha256": "300558c0ed7593bc23ca5d13ae43b32eab698f08b93afaaafff6df0156c31b61",
+   "labelled": false
+  },
+  "095-0": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "100-3": {
+   "lines": 56,
+   "sha256": "a5ba16a4133ce2c78af3c4e3878a228b9cffa886f26531221d0edbd7c10041f3",
+   "labelled": false
+  },
+  "107-3": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "109-3": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  },
+  "112-0": {
+   "lines": 0,
+   "sha256": null,
+   "labelled": false
+  }
+ }
+}

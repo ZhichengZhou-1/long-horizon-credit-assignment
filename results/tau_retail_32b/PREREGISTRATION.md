@@ -62,3 +62,29 @@ then the extra method value passes up to 10), `FORMAL_OUT=formal-32b`, two shard
 slower. It was cancelled after 111 saved draws (all method value draws, phase mv; 0 context overflows) and resubmitted
 with prefix caching on (8831180/8831186, after two tries on tron03 stopped at the /tmp check). The 111 draws are kept:
 same models, sampling settings and per-draw seeds; prefix caching only reuses the cache of identical prompt prefixes.
+
+**Job layout (2026-12-10, no change to the method).** Shard 1 ran at about two thirds of shard 0's speed (longer
+runs) and would have passed the 2-day limit, so it was cancelled after 19.5 h (2 of its 20 runs labelled) and its runs
+were split over two jobs with `--only`: 8850585 (16 runs, started at once) and 8850586 (063-0, 112-0, 042-3, 055-1,
+starting when shard 0 ends). Saved draws are kept; the runs resume from them.
+
+
+**Move to the scavenger partition (2026-12-10 19:36, no change to the method).** The four tron GPUs these jobs held are
+the per-user limit of an account shared with others, so all tau and ALFWorld 32B jobs were cancelled (8831180 after
+28.5 h, 8850585 after 8.9 h, 8850586 not started). At that point 21 of 40 runs were labelled and 11,768 draws saved;
+every draws.jsonl line parsed (no line cut by the cancel). The rest was resubmitted to scavenger (preemptible, requeued
+on preemption, same RTX A6000 GPUs, same code and settings incl. `PREFIX_CACHE=1`), 3 jobs with `--only`: 8859284
+(shard 0, all 20), 8859285 (shard 1: 023-1, 059-0, 042-3, 055-1, 063-0, 067-0, 001-3, 008-0, 013-1), 8859286 (shard 1:
+045-0, 049-2, 080-2, 083-3, 087-3, 095-0, 107-3, 112-0, 021-0, 031-0, 035-1). Runs resume from their saved draws.
+
+**Move to RTX A5000 (2026-12-11, before any result was looked at).** On scavenger the A6000 jobs (8859284-86) did not
+start in 16 h, and the scheduler expected them to start on 12-19. No scavenger job was running on any A6000, and most
+scavenger A6000 jobs that did start in the previous two days were preempted within two hours. They were cancelled and
+resubmitted on RTX A5000s (24 GB), each 32B model split over two of them (vLLM `--tensor-parallel-size 2`, `TP=2` in
+`tau_retail.sbatch`; 4 GPUs per job): 8871964 (shard 0, all 20), 8871965 and 8871966 (shard 1, the same `--only`
+groups as above). Same weights, sampling settings, per-draw seeds and code. Splitting a model over two GPUs changes the
+order of floating-point sums, so a draw can differ from what an A6000 would have given. Draws are still from the same
+policy and simulated user. One more draw was saved while the cancelled 8850585 shut down: 11,769 draws (not 11,768),
+all made on A6000. `formal-32b/hardware_cut.json` records each run's line count and file hash at the switch (lines
+after that count come from A5000). The report states how many draws came from each GPU type and, as a descriptive
+check only, the win rate of the value draws (ground truth and method) on each.

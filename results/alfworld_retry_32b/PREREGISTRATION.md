@@ -64,3 +64,16 @@ script `analysis/matched_cost_report.py alfworld DIR` (used on mix30, 2026-12-09
 `cluster/nexus/alfworld_sizes.sbatch` mode `formal-topup-retry` (the formal run, then the extra method value passes up
 to 10, in place), `SIZE=32b`, output `alfworld-W/retry/32b/formal`, 4 shards of 7 runs, queued after the tau-bench
 32B jobs.
+
+**Move to the scavenger partition (2026-12-10, before any draw).** The tron jobs 8832253-56 (queued after tau, never
+started) were cancelled to free the shared account's tron GPUs and resubmitted to scavenger (preemptible, requeued on
+preemption; runs resume from their saved draws): 8859287-90, `SHARD=0/4..3/4`, 1x RTX A6000 each, 3-day limit, no
+longer waiting for tau (scavenger has no per-user GPU limit). Same code and settings; `alfworld_sizes.sbatch` now also
+removes stale /tmp and /dev/shm stages left by this user's preempted jobs.
+
+**Move to RTX A5000 (2026-12-11, before any draw).** The scavenger A6000 jobs 8859287-90 had not started (scheduler
+estimate 12-20; A6000s rarely free on scavenger). They were cancelled and resubmitted on two RTX A5000s per shard, with
+the 32B model split over both (vLLM `--tensor-parallel-size 2`, `TP=2` in `alfworld_sizes.sbatch`): 8871967-70,
+`SHARD=0/4..3/4`, 52 GB host memory, 3-day limit. The policy weights, sampling settings, retry rule and seeds are
+unchanged. The pilot that defined the sample ran on one A6000. Every formal draw (ground truth, replay, VinePPO-style
+and top-up) runs on this A5000 setup.

@@ -88,3 +88,29 @@ policy and simulated user. One more draw was saved while the cancelled 8850585 s
 all made on A6000. `formal-32b/hardware_cut.json` records each run's line count and file hash at the switch (lines
 after that count come from A5000). The report states how many draws came from each GPU type and, as a descriptive
 check only, the win rate of the value draws (ground truth and method) on each.
+
+**Added secondary analysis: decisive range (2026-12-11, before any 32B result was looked at).** Added at the user's
+request: a range-level view of where a failed run is decided, next to the earliest flip. It is secondary and
+descriptive. The hypothesis, primary outcome, key secondary and the write-up rule above are unchanged, and the
+write-up does not use this analysis to say replay beats VinePPO-style.
+- *Definition (decisive range = collapse range).* From the ground-truth value curve (16 draws per state, phase gtv;
+  V(s_T) = 0; step j is the logged action in s_{j-1}): W = ceil(T / 10) steps; the range is the W consecutive steps
+  a .. a+W-1 with the largest drop V(s_{a-1}) - V(s_{a+W-1}), ties to the earliest a. A run has a range only if that
+  drop is at least 0.25; runs without one are counted and left out of this analysis.
+- *Scoring.* A method hits the range when its blamed step (the blames above, unchanged) lies in it. Chance = W / T,
+  a step drawn uniformly from 1 .. T.
+- *Reported.* Every method's in-range rate over runs with a range, and over runs with a range and a ground-truth
+  flip; replay with looser accept minus VinePPO-style at matched cost (largest one-step drop), and minus the smoothed
+  drop, paired, with the primary outcome's cluster bootstrap over tasks; chance; how many runs have a range, W and the
+  drop; where the earliest flip lies relative to the range (inside, before, after). Sensitivity: W = ceil(T / 5). No
+  directional hypothesis. Reported in full whatever it shows.
+- *What was known when this was written.* The 7B results had been seen, including hits within 1 and 2 steps (7B
+  confirmation, replay minus VinePPO-style at matched cost: +21 exact, +9 within 1, -6 within 2). No 32B result had
+  been looked at: only checks that the saved draws parse and which runs are labelled. W and the 0.25 minimum drop were
+  chosen from the shapes of the 7B ground-truth curves only (range width; how many runs reach a 0.25 drop), not from
+  any method's in-range hits. A first idea, the steps from the last state with V >= 0.5 to the first lost state, was
+  dropped because in most 7B runs no state before the run is lost reaches 0.5 (22 of 34 formal, 24 of 46
+  confirmation). The same analysis on the 7B cells is reported as post hoc.
+- *Code.* `analysis/range_report.py tau DIR --looser` (sha256 92e989b088e2735b7e14cb70142e3bf9e4a13c4b357a25d74e57efd0982e7dae). It computes the blames as
+  `matched_cost_report.py` does; checked by reproducing the 7B exact-hit rates (formal 25% vs 12%, confirmation 48%
+  vs 27%) before it was run for in-range hits.

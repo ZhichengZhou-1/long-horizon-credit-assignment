@@ -64,3 +64,43 @@ script `analysis/matched_cost_report.py alfworld DIR` (used on mix30, 2026-12-09
 `cluster/nexus/alfworld_sizes.sbatch` mode `formal-topup-retry` (the formal run, then the extra method value passes up
 to 10, in place), `SIZE=32b`, output `alfworld-W/retry/32b/formal`, 4 shards of 7 runs, queued after the tau-bench
 32B jobs.
+
+**Move to the scavenger partition (2026-12-10, before any draw).** The tron jobs 8832253-56 (queued after tau, never
+started) were cancelled to free the shared account's tron GPUs and resubmitted to scavenger (preemptible, requeued on
+preemption; runs resume from their saved draws): 8859287-90, `SHARD=0/4..3/4`, 1x RTX A6000 each, 3-day limit, no
+longer waiting for tau (scavenger has no per-user GPU limit). Same code and settings; `alfworld_sizes.sbatch` now also
+removes stale /tmp and /dev/shm stages left by this user's preempted jobs.
+
+**Move to RTX A5000 (2026-12-11, before any draw).** The scavenger A6000 jobs 8859287-90 had not started (scheduler
+estimate 12-20; A6000s rarely free on scavenger). They were cancelled and resubmitted on two RTX A5000s per shard, with
+the 32B model split over both (vLLM `--tensor-parallel-size 2`, `TP=2` in `alfworld_sizes.sbatch`): 8871967-70,
+`SHARD=0/4..3/4`, 52 GB host memory, 3-day limit. The policy weights, sampling settings, retry rule and seeds are
+unchanged. The pilot that defined the sample ran on one A6000. Every formal draw (ground truth, replay, VinePPO-style
+and top-up) runs on this A5000 setup.
+
+**Added secondary analysis: decisive range (2026-12-11, before any draw of this run).** Added at the user's request:
+a range-level view of where a failed run is decided, next to the earliest flip. It is secondary and descriptive. The
+hypothesis, primary outcome, key secondary and the write-up rule above are unchanged, and the write-up does not use
+this analysis to say replay beats VinePPO-style.
+- *Definition (decisive range = collapse range).* From the ground-truth value curve (16 draws per state, phase gtv;
+  V of the final state of a failed run = 0; step j is the logged action in s_{j-1}): W = ceil(T / 10) steps (5 for a
+  50-step run); the range is the W consecutive steps a .. a+W-1 with the largest drop V(s_{a-1}) - V(s_{a+W-1}), ties
+  to the earliest a. A run has a range only if that drop is at least 0.25; runs without one are counted and left out
+  of this analysis.
+- *Scoring.* A method hits the range when its blamed step (the blames above, unchanged) lies in it. Chance = W / T,
+  a step drawn uniformly from 1 .. T.
+- *Reported.* Every method's in-range rate over runs with a range, and over runs with a range and a ground-truth
+  flip; replay minus VinePPO-style at matched cost (largest one-step drop), and minus the smoothed drop, paired, with
+  the primary outcome's bootstrap over runs; chance; how many runs have a range, W and the drop; where the earliest
+  flip lies relative to the range (inside, before, after). Sensitivity: W = ceil(T / 5) (10 steps). No directional
+  hypothesis. Reported in full whatever it shows.
+- *What was known when this was written.* The 7B results had been seen, including hits within 1 and 2 steps (mix30,
+  replay minus VinePPO-style at matched cost: +10 exact, +10 within 1, +19 within 2), and mix30's value drops are
+  spread out (largest single step 21% of a run's drop; 10-step segments 59%; `results/step_importance.txt`). No draw
+  of this 32B run existed. W and the 0.25 minimum drop were chosen from the shapes of the 7B ground-truth curves only
+  (range width; how many runs reach a 0.25 drop), not from any method's in-range hits. A first idea, the steps from
+  the last state with V >= 0.5 to the first lost state, was dropped because in most 7B tau-bench runs no state before
+  the run is lost reaches 0.5 (22 of 34, 24 of 46), so it could not be used in both environments. The same analysis
+  on mix30 is reported as post hoc.
+- *Code.* `analysis/range_report.py alfworld DIR` (sha256 92e989b088e2735b7e14cb70142e3bf9e4a13c4b357a25d74e57efd0982e7dae). It computes the blames as `matched_cost_report.py`
+  does; checked by reproducing mix30's exact-hit rates (24% vs 14%) before it was run for in-range hits.

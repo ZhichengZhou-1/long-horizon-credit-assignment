@@ -1,0 +1,28 @@
+ALFWorld 32B (untrained Qwen2.5-32B-Instruct-AWQ, format retry), run 2026-12-15 after all four A5000 shards finished (8902767, 8902769, 8951301, 8951302). Data copy: lhca-bench-data/matched_copy/alfworld-W/retry-32b (from nexus alfworld-W/retry/32b/formal, 28/28 labelled, 51,590 draw lines, all parse; sample sha256 4cb33175...).
+Pre-registered report: analysis/matched_cost_report.py alfworld DIR
+
+alfworld matched cost: /Users/zhichengzhou/lhca-bench-data/matched_copy/alfworld-W/retry-32b; 28 of 28 runs with a label; replay variant: replay
+runs 28 (28 tasks), with a ground-truth flip 21
+replay cost per run: mean 7989, min 3309, max 19354; replay / (VinePPO K=4 cost): min 0.73, median 1.39, max 3.72
+VinePPO at matched cost: draws per state mean 6.08 (min 3.00, max 10.00); spent / budget mean 0.972; capped (passes ran out first) 4 runs ['001-3', '007-0', '008-3', '097-1']
+
+method (runs with a ground-truth flip)      calls/run   runs | exact              within 1           within 2          
+replay                                           7989     21 |  14% [  0,  29]     38% [ 19,  57]     52% [ 29,  71]   
+VinePPO-style, matched cost                      7530     21 |  14% [  0,  29]     24% [  5,  43]     29% [ 10,  48]   
+VinePPO-style, matched cost, smoothed            7530     21 |   5% [  0,  14]     19% [  5,  38]     19% [  5,  38]   
+VinePPO-style K=1                                1234     21 |   5% [  0,  14]     14% [  0,  29]     24% [  5,  43]   
+VinePPO-style K=2                                2464     21 |  10% [  0,  24]     19% [  5,  38]     38% [ 19,  57]   
+VinePPO-style K=3                                3675     21 |   5% [  0,  14]     14% [  0,  29]     24% [ 10,  43]   
+VinePPO-style K=4                                4900     21 |   5% [  0,  14]     14% [  0,  29]     19% [  5,  38]   
+VinePPO-style K=5                                6061     15 |   0% [  0,   0]      7% [  0,  20]     13% [  0,  33]   
+VinePPO-style K=6                                7387      9 |  22% [  0,  56]     33% [  0,  67]     44% [ 11,  78]   
+VinePPO-style K=7                                8861      7 |  29% [  0,  57]     43% [ 14,  86]     57% [ 14,  86]   
+VinePPO-style K=8                               10298      5 |  20% [  0,  60]     40% [  0,  80]     40% [  0,  80]   
+VinePPO-style K=9                               11738      4 |  25% [  0,  75]     50% [  0, 100]     50% [  0, 100]   
+VinePPO-style K=10                              12784      3 |  33% [  0, 100]     67% [  0, 100]     67% [  0, 100]   
+
+PRIMARY   [replay] - [VinePPO-style, matched cost]: tol 0 +0 [-19, +19]   tol 1 +14 [-10, +38]   tol 2 +24 [+0, +48]
+secondary [replay] - [VinePPO-style, matched cost, smoothed]: tol 0 +10 [+0, +24]   tol 1 +19 [+0, +38]   tol 2 +33 [+10, +57]
+
+by task kind (exact):
+  mixed        runs  21 (21 tasks) | replay  14% [  0,  29] | matched  14% [  0,  29] | diff +0 [-19, +19]

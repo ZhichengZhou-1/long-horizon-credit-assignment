@@ -104,3 +104,18 @@ this analysis to say replay beats VinePPO-style.
   on mix30 is reported as post hoc.
 - *Code.* `analysis/range_report.py alfworld DIR` (sha256 92e989b088e2735b7e14cb70142e3bf9e4a13c4b357a25d74e57efd0982e7dae). It computes the blames as `matched_cost_report.py`
   does; checked by reproducing mix30's exact-hit rates (24% vs 14%) before it was run for in-range hits.
+
+**Accidental cancel and resume (2026-12-12 23:42, mid-run, no result looked at).** Jobs 8871967-70 were cancelled
+by mistake after about 30 h. 12 of the 28 runs had their label; 12 more had saved draws (every `draws.jsonl` line
+complete); 4 had not started. They were resubmitted at 2026-12-13 00:04 with the same command, script
+(`alfworld_sizes.sbatch` md5 703601da…) and settings (2x RTX A5000, `TP=2`, 4 CPUs, 52 GB, 3-day limit, nice 1000):
+8902767-70, `SHARD=0/4..3/4`. `alfworld_formal.py run` skips runs that have a label and reuses saved draws by id, so
+no draw is repeated or redrawn. Draws in flight at the cancel were lost and are drawn again from the same seed
+specification.
+
+**Preemptions and the finish (2026-12-14/15, no result looked at).** 8902767 and 8902769 completed. 8902768 and
+8902770 were preempted on 12-14 at 15:46 (27 of 28 runs labelled by then). Their 3-day limit could not start before the
+12-17 maintenance, so it was lowered to 36 h. Both requeued jobs then landed on vulcan33, whose /tmp was too full, and
+exited at once (exit 3). They were resubmitted with the same command, a 36 h limit and vulcan33 excluded: 8951301
+(shard 1) and 8951302 (shard 3), both completed (top-up done). Final data: 28/28 labelled, 51,590 draw lines, all
+parse. Reports run on 2026-12-15 with the pre-registered scripts: `matched_cost.txt`, `range.txt`.

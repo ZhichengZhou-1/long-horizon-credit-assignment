@@ -1,0 +1,61 @@
+tau-bench retail 32B, run 2026-12-12 after all three A5000 jobs finished (8871964/65/66). Data copy: lhca-bench-data/matched_copy/tau-retail/formal-32b (from nexus tau-retail/formal-32b, 40/40 labelled).
+Pre-registered report: analysis/matched_cost_report.py tau DIR --looser
+
+tau matched cost: /Users/zhichengzhou/lhca-bench-data/matched_copy/tau-retail/formal-32b; 40 of 40 runs with a label; replay variant: replay, looser accept
+runs 40 (40 tasks), with a ground-truth flip 28
+replay cost per run: mean 870, min 220, max 3736; replay / (VinePPO K=4 cost): min 0.57, median 0.94, max 1.97
+VinePPO at matched cost: draws per state mean 4.09 (min 2.29, max 7.47); spent / budget mean 0.988; capped (passes ran out first) 1 runs ['043-2']
+
+method (runs with a ground-truth flip)      calls/run   runs | exact              within 1           within 2          
+replay, looser accept                             870     28 |  71% [ 54,  86]     79% [ 61,  93]     86% [ 71,  96]   
+VinePPO-style, matched cost                       861     28 |  39% [ 21,  57]     57% [ 39,  75]     61% [ 43,  79]   
+VinePPO-style, matched cost, smoothed             861     28 |  61% [ 43,  79]     89% [ 75, 100]     89% [ 75, 100]   
+VinePPO-style K=1                                 209     28 |  11% [  0,  25]     14% [  4,  29]     14% [  4,  29]   
+VinePPO-style K=2                                 422     28 |  25% [ 11,  43]     36% [ 18,  54]     36% [ 18,  54]   
+VinePPO-style K=3                                 628     28 |  39% [ 21,  57]     54% [ 36,  71]     57% [ 39,  75]   
+VinePPO-style K=4                                 843     28 |  32% [ 14,  50]     43% [ 25,  61]     43% [ 25,  61]   
+VinePPO-style K=5                                 957     13 |  38% [ 15,  62]     46% [ 23,  77]     54% [ 31,  77]   
+VinePPO-style K=6                                1384      7 |  29% [  0,  57]     43% [ 14,  86]     43% [ 14,  86]   
+VinePPO-style K=7                                2070      4 |  50% [  0, 100]     75% [ 25, 100]     75% [ 25, 100]   
+VinePPO-style K=8                                2023      1 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+
+PRIMARY   [replay, looser accept] - [VinePPO-style, matched cost]: tol 0 +32 [+11, +54]   tol 1 +21 [+0, +43]   tol 2 +25 [+4, +50]
+secondary [replay, looser accept] - [VinePPO-style, matched cost, smoothed]: tol 0 +11 [-11, +32]   tol 1 -11 [-25, +4]   tol 2 -4 [-18, +11]
+
+by task kind (exact):
+  mixed        runs  28 (28 tasks) | replay  71% [ 54,  86] | matched  39% [ 21,  57] | diff +32 [+11, +54]
+
+=== secondary: replay as pre-registered in the first 7B run (6 wins, then the logged-action check): matched_cost_report.py tau DIR
+tau matched cost: /Users/zhichengzhou/lhca-bench-data/matched_copy/tau-retail/formal-32b; 40 of 40 runs with a label; replay variant: replay
+runs 40 (40 tasks), with a ground-truth flip 28
+replay cost per run: mean 870, min 220, max 3736; replay / (VinePPO K=4 cost): min 0.57, median 0.94, max 1.97
+VinePPO at matched cost: draws per state mean 4.09 (min 2.29, max 7.47); spent / budget mean 0.988; capped (passes ran out first) 1 runs ['043-2']
+
+method (runs with a ground-truth flip)      calls/run   runs | exact              within 1           within 2          
+replay                                            870     28 |  61% [ 43,  79]     71% [ 54,  86]     82% [ 68,  96]   
+VinePPO-style, matched cost                       861     28 |  39% [ 21,  57]     57% [ 39,  75]     61% [ 43,  79]   
+VinePPO-style, matched cost, smoothed             861     28 |  61% [ 43,  79]     89% [ 75, 100]     89% [ 75, 100]   
+VinePPO-style K=1                                 209     28 |  11% [  0,  25]     14% [  4,  29]     14% [  4,  29]   
+VinePPO-style K=2                                 422     28 |  25% [ 11,  43]     36% [ 18,  54]     36% [ 18,  54]   
+VinePPO-style K=3                                 628     28 |  39% [ 21,  57]     54% [ 36,  71]     57% [ 39,  75]   
+VinePPO-style K=4                                 843     28 |  32% [ 14,  50]     43% [ 25,  61]     43% [ 25,  61]   
+VinePPO-style K=5                                 957     13 |  38% [ 15,  62]     46% [ 23,  77]     54% [ 31,  77]   
+VinePPO-style K=6                                1384      7 |  29% [  0,  57]     43% [ 14,  86]     43% [ 14,  86]   
+VinePPO-style K=7                                2070      4 |  50% [  0, 100]     75% [ 25, 100]     75% [ 25, 100]   
+VinePPO-style K=8                                2023      1 |   0% [  0,   0]      0% [  0,   0]      0% [  0,   0]   
+
+PRIMARY   [replay] - [VinePPO-style, matched cost]: tol 0 +21 [+0, +43]   tol 1 +14 [-7, +36]   tol 2 +21 [+0, +43]
+secondary [replay] - [VinePPO-style, matched cost, smoothed]: tol 0 +0 [-18, +18]   tol 1 -18 [-32, -4]   tol 2 -7 [-21, +7]
+
+by task kind (exact):
+  mixed        runs  28 (28 tasks) | replay  61% [ 43,  79] | matched  39% [ 21,  57] | diff +21 [+0, +43]
+
+=== GPU type of the draws (descriptive only; lines after hardware_cut.json's count are A5000)
+draws: A6000 11769, A5000 6157, total 17926; prefix hash mismatches: none
+context overflow draws: A6000 0, A5000 1
+gtv        A6000 1632/6848 = 23.8%  A5000 799/3136 = 25.5%
+mv         A6000 415/1768 = 23.5%  A5000 291/1201 = 24.2%
+all value  A6000 2063/8710 = 23.7%  A5000 1097/4407 = 24.9%
+
+=== flip positions
+runs 40, with a ground-truth flip 28 | run length T median 15 (9-30) | earliest flip step median 8 (3-14), flip/T median 0.54

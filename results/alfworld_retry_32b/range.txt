@@ -1,0 +1,51 @@
+ALFWorld 32B, pre-registered secondary (decisive range), run 2026-12-15: analysis/range_report.py alfworld DIR (sha256 92e989b0...7dae)
+
+alfworld decisive (collapse) range: /Users/zhichengzhou/lhca-bench-data/matched_copy/alfworld-W/retry-32b; 28 of 28 runs with a label; replay variant: replay; minimum drop 0.25
+
+=== MAIN: W = ceil(T / 10) ===
+runs with a range 24 of 28 (24 tasks); without: ['052-2', '061-2', '071-1', '077-3']
+W: median 5.0, min 5, max 5; range start: median 21.0; drop: median 0.44
+
+in range                                 | runs with a range            | runs with a range and a flip
+chance (W / T)                           |     24 runs  10% [ 10,  10]    |     17 runs  10% [ 10,  10]   
+replay                                   |     24 runs  12% [  0,  25]    |     17 runs  18% [  0,  41]   
+VinePPO-style, matched cost              |     24 runs  21% [  8,  38]    |     17 runs  18% [  0,  35]   
+VinePPO-style, matched cost, smoothed    |     24 runs  21% [  4,  38]    |     17 runs  24% [  6,  47]   
+VinePPO-style K=1                        |     24 runs  12% [  0,  25]    |     17 runs  12% [  0,  29]   
+VinePPO-style K=2                        |     24 runs  17% [  4,  33]    |     17 runs  18% [  0,  35]   
+VinePPO-style K=3                        |     24 runs  12% [  0,  29]    |     17 runs  18% [  0,  35]   
+VinePPO-style K=4                        |     24 runs  17% [  4,  33]    |     17 runs  18% [  0,  35]   
+VinePPO-style K=5                        |     21 runs   5% [  0,  14]    |     14 runs   7% [  0,  21]   
+VinePPO-style K=6                        |     15 runs  27% [  7,  47]    |      9 runs  11% [  0,  33]   
+VinePPO-style K=7                        |     13 runs  15% [  0,  38]    |      7 runs  14% [  0,  43]   
+VinePPO-style K=8                        |     11 runs   9% [  0,  27]    |      5 runs  20% [  0,  60]   
+VinePPO-style K=9                        |      9 runs  11% [  0,  33]    |      4 runs  25% [  0,  75]   
+VinePPO-style K=10                       |      6 runs  33% [  0,  67]    |      3 runs  33% [  0, 100]   
+
+[replay] - [VinePPO-style, matched cost]: runs with a range -8 [-29, +8]   with a flip too +0 [-24, +24]
+[replay] - [VinePPO-style, matched cost, smoothed]: runs with a range -8 [-29, +12]   with a flip too -6 [-35, +24]
+earliest flip vs range (17 runs with both): inside 4, before 5, after 8
+
+=== sensitivity: W = ceil(T / 5) ===
+runs with a range 23 of 28 (23 tasks); without: ['046-1', '052-2', '061-2', '071-1', '077-3']
+W: median 10, min 10, max 10; range start: median 22; drop: median 0.50
+
+in range                                 | runs with a range            | runs with a range and a flip
+chance (W / T)                           |     23 runs  20% [ 20,  20]    |     17 runs  20% [ 20,  20]   
+replay                                   |     23 runs  35% [ 17,  52]    |     17 runs  35% [ 12,  59]   
+VinePPO-style, matched cost              |     23 runs  26% [  9,  43]    |     17 runs  29% [ 12,  53]   
+VinePPO-style, matched cost, smoothed    |     23 runs  57% [ 35,  78]    |     17 runs  59% [ 35,  82]   
+VinePPO-style K=1                        |     23 runs  17% [  4,  35]    |     17 runs  18% [  0,  35]   
+VinePPO-style K=2                        |     23 runs  26% [  9,  43]    |     17 runs  35% [ 12,  59]   
+VinePPO-style K=3                        |     23 runs  22% [  4,  39]    |     17 runs  24% [  6,  47]   
+VinePPO-style K=4                        |     23 runs  26% [  9,  43]    |     17 runs  24% [  6,  47]   
+VinePPO-style K=5                        |     20 runs  30% [ 10,  50]    |     14 runs  36% [ 14,  64]   
+VinePPO-style K=6                        |     14 runs  50% [ 21,  79]    |      9 runs  56% [ 22,  89]   
+VinePPO-style K=7                        |     12 runs  33% [  8,  58]    |      7 runs  57% [ 29,  86]   
+VinePPO-style K=8                        |     10 runs  30% [  0,  60]    |      5 runs  60% [ 20, 100]   
+VinePPO-style K=9                        |      8 runs  38% [ 12,  75]    |      4 runs  75% [ 25, 100]   
+VinePPO-style K=10                       |      6 runs  50% [ 17,  83]    |      3 runs  67% [  0, 100]   
+
+[replay] - [VinePPO-style, matched cost]: runs with a range +9 [-17, +35]   with a flip too +6 [-24, +35]
+[replay] - [VinePPO-style, matched cost, smoothed]: runs with a range -22 [-48, +4]   with a flip too -24 [-59, +12]
+earliest flip vs range (17 runs with both): inside 10, before 4, after 3

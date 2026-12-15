@@ -17,6 +17,12 @@
 #   SIZE=7b sbatch cluster/nexus/alfworld_sizes.sbatch topup-retry
 # Or both in one job per shard, topping up in place (SHARD=i/n; one shard per GPU):
 #   SIZE=32b SHARD=0/4 sbatch --gres=gpu:rtxa6000:1 cluster/nexus/alfworld_sizes.sbatch formal-topup-retry
+# Host memory and CPUs: the 32B retry pilot peaked at 40.5 GB (MaxRSS), the mix30 formal and top-up jobs at 37 GB, with
+# 1.5-2.7 cores on average. On scavenger, where host memory is often what is short rather than GPUs (2026-12-10):
+#   SIZE=32b SHARD=0/4 sbatch -p scavenger -A scavenger --qos=scavenger --gres=gpu:rtxa6000:1 -c 4 --mem=48G \
+#     cluster/nexus/alfworld_sizes.sbatch formal-topup-retry
+# TP = GPUs for the model (tensor parallel), default 1. The A6000s were rarely free on scavenger (2026-12-11), so the
+# 32B formal run uses two RTX A5000s (24 GB) per shard:  TP=2 ... --gres=gpu:rtxa5000:2 ... formal-topup-retry
 #SBATCH -J alf-S
 #SBATCH -p tron
 #SBATCH -A nexus
@@ -44,6 +50,15 @@ run=$root/alfworld-W/$SIZE
 case ${1:-pilot} in pilot-retry|sample|formal-retry|formal-topup-retry|topup-retry) run=$root/alfworld-W/retry/$SIZE ;; esac
 out=$run/${FORMAL_OUT:-formal}
 name=alfworld-$SIZE
+# Stages of this user's jobs that are no longer running (a preempted scavenger job may not get to remove its own).
+# Kept unless squeue answers that the job is not running (empty answer) or unknown (an old job id).
+for d in /tmp/alfworld-"$USER"-* /dev/shm/alfworld-"$USER"-*; do
+    [[ -e $d ]] || continue
+    id=${d##*/alfworld-$USER-}; id=${id%%.*}
+    if q=$(squeue -h -j "$id" -t RUNNING,COMPLETING 2>&1); then [[ -n $q ]] && continue
+    else [[ $q == *"Invalid job id"* ]] || continue; fi
+    echo "removing stale $d"; rm -rf -- "$d"
+done
 free_gb=$(df -BG --output=avail /tmp | tail -1 | tr -dc 0-9)
 if (( free_gb < 12 )); then echo "$(hostname -s): only ${free_gb} GB free in /tmp (the stage needs ~8 GB)"; exit 3; fi
 stage=$(mktemp -d "/tmp/alfworld-$USER-$SLURM_JOB_ID.XXXXXX")
@@ -73,7 +88,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 "$stage/vllm/bin/python" -m vllm.entrypoints.openai.api_server --model "$model" \
     --served-model-name "$name" --host 127.0.0.1 --port "$port" --max-model-len 4096 \
     --gpu-memory-utilization 0.92 --max-num-seqs 48 --dtype "$dtype" --generation-config vllm \
-    --enforce-eager --disable-log-requests > "$run/logs/vllm-$SLURM_JOB_ID.log" 2>&1 &
+    --enforce-eager --disable-log-requests --tensor-parallel-size "${TP:-1}" > "$run/logs/vllm-$SLURM_JOB_ID.log" 2>&1 &
 pid=$!
 for _ in $(seq 1 240); do
     if curl -fs "http://127.0.0.1:$port/health" >/dev/null; then break; fi

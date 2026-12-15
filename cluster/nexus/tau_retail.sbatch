@@ -9,6 +9,12 @@
 # concurrent requests runs before any episode and stops the job if outputs are garbled.
 #   sbatch cluster/nexus/tau_retail.sbatch pilot            (115 test tasks x 4)
 #   sbatch --export=ALL,RUNS=6,DRAWS=8,SHARD=0/2 cluster/nexus/tau_retail.sbatch vcurve
+# Host memory and CPUs: the 32B formal-topup jobs peaked at 22-30 GB (MaxRSS; 38 GB without prefix caching) and used
+# ~1.5 cores on average; the 32B pilot peaked at 46 GB. On scavenger, where host memory is often what is short rather
+# than GPUs, the 32B formal jobs ask for less (2026-12-10):
+#   sbatch -p scavenger -A scavenger --qos=scavenger -c 4 --mem=40G ... cluster/nexus/tau_retail.sbatch formal-topup
+# On scavenger the A6000s were rarely free (2026-12-11), so the 32B formal jobs moved to RTX A5000s, each model split
+# over two of them:  TP=2 ... sbatch -p scavenger ... --gres=gpu:rtxa5000:4 cluster/nexus/tau_retail.sbatch formal-topup
 #SBATCH -J tau-R
 #SBATCH -p tron
 #SBATCH -A nexus
@@ -52,16 +58,21 @@ nvidia-smi --query-gpu=index,name,memory.total --format=csv,noheader
 pc=(); [[ ${PREFIX_CACHE:-0} == 1 ]] && pc=(--enable-prefix-caching)  # V0 prefix caching; the self-test guards it
 port() { "$py" -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])'; }
 ap=$(port); up=$(port)
-CUDA_VISIBLE_DEVICES=0 VLLM_USE_V1=0 "$py" -m vllm.entrypoints.openai.api_server --model "$root/models/$agent_model" \
+# TP = GPUs per model (tensor parallel): 1 on RTX A6000s (48 GB, the default), 2 on RTX A5000s (24 GB) for the 32B
+# models; ask for 2*TP GPUs. The agent gets GPUs 0..TP-1, the user TP..2TP-1. VLLM_PORT keeps the two servers'
+# distributed-init ports apart.
+tp=${TP:-1}
+agpu=$(seq -s, 0 $((tp - 1))); ugpu=$(seq -s, "$tp" $((2 * tp - 1)))
+CUDA_VISIBLE_DEVICES=$agpu VLLM_PORT=$((ap + 1000)) VLLM_USE_V1=0 "$py" -m vllm.entrypoints.openai.api_server --model "$root/models/$agent_model" \
     --served-model-name agent --host 127.0.0.1 --port "$ap" --enable-auto-tool-choice --tool-call-parser hermes \
     --max-model-len 32768 --gpu-memory-utilization 0.90 --dtype "${AGENT_DTYPE:-bfloat16}" --generation-config vllm \
-    --max-num-seqs 64 --disable-cascade-attn --enforce-eager "${pc[@]}" --disable-log-requests \
+    --max-num-seqs 64 --disable-cascade-attn --enforce-eager "${pc[@]}" --disable-log-requests --tensor-parallel-size "$tp" \
     > "$run/logs/vllm-agent-$SLURM_JOB_ID.log" 2>&1 &
 pids+=($!)
-CUDA_VISIBLE_DEVICES=1 VLLM_USE_V1=0 "$py" -m vllm.entrypoints.openai.api_server --model "$root/models/qwen2.5-32b-instruct-awq" \
+CUDA_VISIBLE_DEVICES=$ugpu VLLM_PORT=$((up + 1000)) VLLM_USE_V1=0 "$py" -m vllm.entrypoints.openai.api_server --model "$root/models/qwen2.5-32b-instruct-awq" \
     --served-model-name user --host 127.0.0.1 --port "$up" --max-model-len 16384 --gpu-memory-utilization 0.90 \
     --dtype float16 --generation-config vllm --max-num-seqs 64 --disable-cascade-attn --enforce-eager "${pc[@]}" --disable-log-requests \
-    > "$run/logs/vllm-user-$SLURM_JOB_ID.log" 2>&1 &
+    --tensor-parallel-size "$tp" > "$run/logs/vllm-user-$SLURM_JOB_ID.log" 2>&1 &
 pids+=($!)
 for p in $ap $up; do
     for _ in $(seq 1 240); do
